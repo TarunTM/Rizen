@@ -4,7 +4,7 @@ Build in order. Tick each box when done. One phase at a time.
 Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 
 ## Phase 1 — Foundation (~1 week)
-- [ ] Create Expo app (TypeScript template) with Expo Router
+- [x] Create Expo app (TypeScript template) with Expo Router
 - [ ] Theme: `src/theme/colors.ts`, `typography.ts`, `spacing.ts` from `docs/design-system.md`
 - [ ] Load Inter fonts; dark background everywhere
 - [ ] Bottom tabs: Home · Plans · Record (centre, raised) · Groups · Profile, with placeholder screens
