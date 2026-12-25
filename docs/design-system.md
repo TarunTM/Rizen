@@ -20,6 +20,7 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | text | #FFFFFF | Primary text |
 | textSecondary | #9CA3AF | Secondary text |
 | textTertiary | #5A637B | Placeholders, column names, inactive tabs |
+| chartMuted | #647089 | Bars of a chart that aren't the one you look at (3.4:1 on a card) |
 | navBar | #10141F | Bottom navigation, keypad |
 | recordSheet | #12171F | The Record sheet |
 
@@ -38,6 +39,7 @@ bottom. Exercise tiles are diagonal, with #0B0F1A at 30% on top. The colour show
 | display | 28 / 900, −1% tracking | "Workout Plans" |
 | title | 22 / 800, −0.5% tracking | "Push Pull Legs" |
 | stat | 22 / 900, −0.5% tracking | "52:18" |
+| statSmall | 18 / 900 | Numbers next to each other: "5,240" on Last Workout |
 | heading | 18 / 700 | "New Plan" |
 | cardTitle | 16 / 700 | Card titles, main buttons |
 | rowTitle | 15 / 700 | Names in a list, big choices |
@@ -64,7 +66,7 @@ bottom. Exercise tiles are diagonal, with #0B0F1A at 30% on top. The colour show
 - **Small button:** pill, lime fill or lime outline (1.5), height 32–35
 - **Round button:** 40, surface, border, one icon
 - **Segmented control:** surface2 track, lime active pill
-- **Progress ring:** lime stroke on surface2 track, % in the centre
+- **Progress ring:** lime stroke on surface2 track, straight ends, % or "2/4" in the centre
 - **XP bar:** lime fill, "3,250 / 4,500 XP" label
 - **Chips:** pill, surface, border, height 34; selected = lime fill, dark text
 - **Choices (goal, days):** height 52, surface, border; selected = lime fill, dark text
@@ -78,4 +80,13 @@ bottom. Exercise tiles are diagonal, with #0B0F1A at 30% on top. The colour show
 - **Keypad:** keys 52 high on surface2, radius 12. + and − in lime text, "Next" as a lime key
 - **Rest bar:** surface, flame line on top that gets shorter, big numbers, two buttons of 48
 - **Number cards (summary):** two in a row, small grey name above a stat in blue, lime, amber or flame
+- **Streak (Home):** flame in a circle of 32 (flame at 16%), number in stat, freezes in blue. Without a
+  streak the flame is grey, next to "Best 33".
+- **Week strip:** 7 circles of 26. Workout done = lime with a check, made up on a rest day = lime
+  outline with a check, rest = moon on surface2, freeze = blue snowflake, moved to the next rest day =
+  arrow, today = lime outline, missed = only a small dot.
+- **Bar chart:** bars 24 wide, rounded 4 at the top, on one thin line. One lime bar, the others in
+  chartMuted. The number of the lime bar is written above the chart, tap another bar to see its own.
+- **Calendar:** 7 columns of at least 48. Day with a workout = lime circle of 36, today = lime outline
+- **Switch:** 48 × 28, lime with a dark dot when on. The whole row can be tapped.
 - **Bottom nav:** 5 tabs; Record in the centre; active = lime icon and label

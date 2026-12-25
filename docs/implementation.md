@@ -34,12 +34,12 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] `pr.ts` + tests
 
 ## Phase 4 — Home, streak, weekly goal, Comeback (~1–1.5 weeks)
-- [ ] `streak.ts` + tests (rest days, swap day, freezes, at least 2 workout days)
-- [ ] Home: streak + freezes, today card (workout / rest / Comeback), week strip, goal ring
-- [ ] Last workout vs last time; recent PRs; weekly volume chart
-- [ ] History calendar + session detail
-- [ ] Comeback: trigger, trimmed session, card
-- [ ] Local notifications: reminder, missed-day nudge (max 1/day)
+- [x] `streak.ts` + tests (rest days, swap day, freezes, at least 2 workout days)
+- [x] Home: streak + freezes, today card (workout / rest / Comeback), week strip, goal ring
+- [x] Last workout vs last time; recent PRs; weekly volume chart
+- [x] History calendar + session detail
+- [x] Comeback: trigger, trimmed session, card
+- [x] Local notifications: reminder, missed-day nudge (max 1/day)
 
 ## Phase 5 — XP, levels, badges (~1 week)
 - [ ] `xp.ts` + tests (values, anti-cheat, level curve)
@@ -65,14 +65,15 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 ## Data model (SQLite now, mirrored in Supabase in Phase 6)
 | Table | Key fields |
 |---|---|
-| users | id, name, goal, experience, weekly_goal, units, level, xp |
+| users | id, name, goal, experience, weekly_goal (empty: as the plan), units, level, xp, reminder_time, nudges |
 | exercises | id, name, muscle, equipment, image, cues, position (common ones first) |
 | plans | id, name, goal, days_per_week, rest_days, is_current, source |
+| rest_schedule | from_day, rest_days (one row for every change of rest days) |
 | plan_days | plan_id, day_index, name |
 | plan_exercises | plan_day_id, exercise_id, position, rest_sec |
 | plan_sets | plan_exercise_id, set_no, reps, weight (one row per set) |
 | workouts | id, plan_day_id, date, started_at, ended_at, rest_started_at, rest_ends_at, volume, xp, is_comeback, rating, notes |
 | sets | workout_id, exercise_id, position, set_no, weight, reps, done, done_at, rest_sec, is_pr |
-| streak_state | current, best, freezes, last_evaluated_date |
+| streak_state | current, best, freezes, last_evaluated_date (empty until Phase 6, see learnings) |
 | user_badges | badge_id, unlocked_at |
 | groups / group_members / checkins / nudges | Phase 6 only |
