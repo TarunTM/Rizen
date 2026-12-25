@@ -66,9 +66,11 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 | Table | Key fields |
 |---|---|
 | users | id, name, goal, experience, weekly_goal, units, level, xp |
-| exercises | id, name, muscle, equipment, image, cues |
+| exercises | id, name, muscle, equipment, image, cues, position (common ones first) |
 | plans | id, name, goal, days_per_week, rest_days, is_current, source |
-| plan_days / plan_exercises | plan_id, day_index, exercise_id, sets, reps, weight, rest_sec |
+| plan_days | plan_id, day_index, name |
+| plan_exercises | plan_day_id, exercise_id, position, rest_sec |
+| plan_sets | plan_exercise_id, set_no, reps, weight (one row per set) |
 | workouts | id, plan_day_id, started_at, ended_at, volume, xp, is_comeback, rating, notes |
 | sets | workout_id, exercise_id, set_no, weight, reps, done, is_pr |
 | streak_state | current, best, freezes, last_evaluated_date |

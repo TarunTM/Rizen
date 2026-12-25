@@ -4,8 +4,11 @@
  *
  * Weights and volumes are always stored in kg. Screens convert them if the user prefers lb.
  */
-import { sql } from 'drizzle-orm';
+import { relations, sql } from 'drizzle-orm';
 import { index, integer, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+
+// Not '@/lib/muscles': the tool that writes the migrations doesn't know our short paths.
+import { MUSCLES } from '../lib/muscles';
 
 /** Random text ids, not 1, 2, 3: rows made offline on two phones can sync later without clashing. */
 const id = () =>
@@ -13,7 +16,21 @@ const id = () =>
     .primaryKey()
     .default(sql`(lower(hex(randomblob(16))))`);
 
-const GOALS = ['strength', 'hypertrophy', 'endurance', 'general'] as const;
+export const GOALS = ['strength', 'hypertrophy', 'endurance', 'general'] as const;
+export type Goal = (typeof GOALS)[number];
+
+export const EQUIPMENT = [
+  'barbell',
+  'dumbbell',
+  'cable',
+  'machine',
+  'smith machine',
+  'bodyweight',
+  'kettlebell',
+  'band',
+  'other',
+] as const;
+export type Equipment = (typeof EQUIPMENT)[number];
 
 export const users = sqliteTable('users', {
   id: id(),
@@ -35,14 +52,19 @@ export const exercises = sqliteTable('exercises', {
   /** Readable and permanent, for example "barbell-bench-press". Plans and history point to it. */
   id: text('id').primaryKey(),
   name: text('name').notNull(),
-  muscle: text('muscle').notNull(),
-  equipment: text('equipment').notNull(),
+  muscle: text('muscle', { enum: MUSCLES }).notNull(),
+  equipment: text('equipment', { enum: EQUIPMENT }).notNull(),
+  /** Name of the drawing in assets/exercises. Empty if there is none. */
   image: text('image'),
   cues: text('cues', { mode: 'json' })
     .$type<string[]>()
     .notNull()
     .default(sql`'[]'`),
+  /** Order in lists. The most common exercises come first. */
+  position: integer('position').notNull().default(0),
 });
+
+export type Exercise = typeof exercises.$inferSelect;
 
 export const plans = sqliteTable(
   'plans',
@@ -96,14 +118,50 @@ export const planExercises = sqliteTable(
       .references(() => exercises.id),
     /** Order within the day, starting at 0 */
     position: integer('position').notNull(),
-    sets: integer('sets').notNull(),
-    reps: integer('reps').notNull(),
-    /** Empty until the user picks a weight */
-    weight: real('weight'),
     restSec: integer('rest_sec').notNull().default(90),
   },
   (table) => [index('plan_exercises_plan_day_id').on(table.planDayId)],
 );
+
+/** One row for each set, so every set can have its own reps and weight. */
+export const planSets = sqliteTable(
+  'plan_sets',
+  {
+    id: id(),
+    planExerciseId: text('plan_exercise_id')
+      .notNull()
+      .references(() => planExercises.id, { onDelete: 'cascade' }),
+    /** Number shown on the row, starting at 1 */
+    setNo: integer('set_no').notNull(),
+    reps: integer('reps').notNull(),
+    /** Empty until the user picks one. Stays empty for bodyweight without extra weight. */
+    weight: real('weight'),
+  },
+  (table) => [
+    uniqueIndex('plan_sets_plan_exercise_id_set_no').on(table.planExerciseId, table.setNo),
+  ],
+);
+
+// These let us load a plan with its days, exercises and sets in one go: db.query.plans…
+export const plansRelations = relations(plans, ({ many }) => ({ days: many(planDays) }));
+
+export const planDaysRelations = relations(planDays, ({ one, many }) => ({
+  plan: one(plans, { fields: [planDays.planId], references: [plans.id] }),
+  exercises: many(planExercises),
+}));
+
+export const planExercisesRelations = relations(planExercises, ({ one, many }) => ({
+  day: one(planDays, { fields: [planExercises.planDayId], references: [planDays.id] }),
+  exercise: one(exercises, { fields: [planExercises.exerciseId], references: [exercises.id] }),
+  sets: many(planSets),
+}));
+
+export const planSetsRelations = relations(planSets, ({ one }) => ({
+  planExercise: one(planExercises, {
+    fields: [planSets.planExerciseId],
+    references: [planExercises.id],
+  }),
+}));
 
 export const workouts = sqliteTable(
   'workouts',
