@@ -16,8 +16,6 @@ export const colors = {
   primary: '#C8FF3D',
   /** Text and icons that sit on lime */
   onPrimary: '#0B0F1A',
-  /** Soft lime glow under the raised Record button */
-  primaryGlow: 'rgba(200, 255, 61, 0.35)',
 
   /** Purple: rank, XP accents */
   secondary: '#7C5CFF',
@@ -30,6 +28,11 @@ export const colors = {
   textSecondary: '#9AA3B5',
   /** Hints and disabled only: too faint for text people need to read */
   textTertiary: '#5C6677',
+
+  // Bottom navigation, exactly as in the "nav wrap" component in Figma.
+  navBar: '#10141F',
+  navBorder: '#2A3142',
+  navInactive: '#5A637B',
 } as const;
 
 export type ColorToken = keyof typeof colors;

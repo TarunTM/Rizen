@@ -25,11 +25,13 @@ export const typography = {
     textTransform: 'uppercase',
   },
 
-  // Two extras the components need. Same sizes as body and label, so the scale stays the same.
+  // Three extras the components need.
   /** Button text */
   button: { fontFamily: fonts.bold, fontSize: 15, lineHeight: 20 },
-  /** Small text in normal case: tab names, captions */
+  /** Small text in normal case: chips, captions */
   caption: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 16 },
+  /** Names in the bottom navigation, from Figma */
+  tabLabel: { fontFamily: fonts.bold, fontSize: 10, lineHeight: 12 },
 } as const satisfies Record<string, TextStyle>;
 
 export type TextVariant = keyof typeof typography;

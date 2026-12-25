@@ -7,7 +7,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] Create Expo app (TypeScript template) with Expo Router
 - [x] Theme: `src/theme/colors.ts`, `typography.ts`, `spacing.ts` from `docs/design-system.md`
 - [x] Load Inter fonts; dark background everywhere
-- [x] Bottom tabs: Home · Plans · Record (centre, raised) · Groups · Profile, with placeholder screens
+- [x] Bottom tabs: Home · Plans · Record (centre) · Groups · Profile, with placeholder screens
 - [x] Shared components: Button (primary / secondary), Card, Chip, ProgressRing, XPBar
 - [x] SQLite + Drizzle setup with the schema from `src/db/schema.ts` (see data model below)
 - [x] Jest set up for `src/lib/`
