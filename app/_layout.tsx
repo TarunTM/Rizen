@@ -11,6 +11,7 @@ import { useEffect } from 'react';
 
 import { DatabaseError } from '@/components/DatabaseError';
 import { useDatabaseSetup } from '@/db/useDatabaseSetup';
+import { useReminders } from '@/hooks/useReminders';
 import { useRestAlarm } from '@/hooks/useRestAlarm';
 import { colors } from '@/theme';
 
@@ -42,6 +43,7 @@ export default function RootLayout() {
 
   const database = useDatabaseSetup();
   useRestAlarm();
+  useReminders(database.status === 'ready');
 
   // If a font can't load, open anyway with the phone's font. A plain-looking app beats a stuck one.
   const fontsReady = fontsLoaded || fontError !== null;

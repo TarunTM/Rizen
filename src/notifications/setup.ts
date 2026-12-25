@@ -20,7 +20,7 @@ Notifications.setNotificationHandler({
 });
 
 /** Android groups notifications in channels. People can switch each one off in their settings. */
-export const CHANNELS = { rest: 'rest-timer' } as const;
+export const CHANNELS = { rest: 'rest-timer', reminders: 'reminders' } as const;
 
 type NotificationAccess = {
   /**
@@ -43,6 +43,10 @@ export async function checkNotificationAccess() {
       name: 'Rest timer',
       importance: Notifications.AndroidImportance.HIGH,
       vibrationPattern: [0, 400, 200, 400],
+    });
+    await Notifications.setNotificationChannelAsync(CHANNELS.reminders, {
+      name: 'Workout reminders',
+      importance: Notifications.AndroidImportance.DEFAULT,
     });
     const access = toAccess(await Notifications.getPermissionsAsync());
     useNotificationAccess.setState({ access });

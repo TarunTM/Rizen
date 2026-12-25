@@ -6,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { HomeHeader } from '@/components/HomeHeader';
 import { LastWorkoutCard } from '@/components/LastWorkoutCard';
 import { RecentRecords } from '@/components/RecentRecords';
+import { ReminderSheet } from '@/components/ReminderSheet';
 import { Screen } from '@/components/Screen';
 import { StreakBadge } from '@/components/StreakBadge';
 import { StreakSheet } from '@/components/StreakSheet';
@@ -25,6 +26,7 @@ import { getUser } from '@/db/user';
 import { useStartWorkout } from '@/hooks/useStartWorkout';
 import { formatComingDay, formatLongDay } from '@/lib/date';
 import { greeting } from '@/lib/today';
+import { useNotificationAccess } from '@/notifications/setup';
 import { startEmpty, useSession } from '@/stores/session';
 import { screenPadding, spacing } from '@/theme';
 
@@ -47,14 +49,19 @@ export default function HomeScreen() {
   const { today, name, greeting, last, records, volumes } = useDatabaseRead(readHome);
   const session = useSession((state) => state.session);
   const { start } = useStartWorkout();
-  const [streakOpen, setStreakOpen] = useState(false);
+  const [sheet, setSheet] = useState<'streak' | 'reminders' | null>(null);
+  const canAsk = useNotificationAccess((state) => state.access === 'can ask');
 
   const { newRestDaysFrom } = today;
   const lifted = volumes.some(({ volume }) => volume > 0);
 
   return (
     <Screen>
-      <HomeHeader onSearch={() => router.push('/exercises')} />
+      <HomeHeader
+        onSearch={() => router.push('/exercises')}
+        onReminders={() => setSheet('reminders')}
+        bellDot={canAsk}
+      />
 
       <View style={styles.top}>
         <View style={styles.greeting}>
@@ -65,7 +72,7 @@ export default function HomeScreen() {
             {name ?? greeting}
           </AppText>
         </View>
-        <StreakBadge streak={today.streak} onPress={() => setStreakOpen(true)} />
+        <StreakBadge streak={today.streak} onPress={() => setSheet('streak')} />
       </View>
 
       <View style={styles.wide}>
@@ -120,11 +127,12 @@ export default function HomeScreen() {
       ) : null}
 
       <StreakSheet
-        open={streakOpen}
-        onClose={() => setStreakOpen(false)}
+        open={sheet === 'streak'}
+        onClose={() => setSheet(null)}
         streak={today.streak}
         today={today.today}
       />
+      <ReminderSheet open={sheet === 'reminders'} onClose={() => setSheet(null)} />
     </Screen>
   );
 }
