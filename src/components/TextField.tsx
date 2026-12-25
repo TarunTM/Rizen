@@ -93,6 +93,8 @@ const styles = StyleSheet.create({
   },
   input: {
     ...typography.input,
+    // A fixed line height can push typed text off-centre on Android.
+    lineHeight: undefined,
     flex: 1,
     minHeight: size.tapTarget,
     padding: 0,

@@ -85,7 +85,7 @@ export function ExerciseListPage({
       top={
         <>
           {top}
-          <View style={styles.search}>
+          <View style={top ? styles.searchBelowTop : styles.search}>
             <TextField
               label="Search exercises"
               placeholder="Search exercises"
@@ -182,6 +182,10 @@ const CHIP_OVERHANG = (size.tapTarget - size.chipHeight) / 2;
 const styles = StyleSheet.create({
   search: {
     paddingTop: spacing.ml,
+  },
+  searchBelowTop: {
+    // The row above it, with the name of the day, already has space of its own.
+    paddingTop: spacing.xs,
   },
   chips: {
     // The chips scroll to the very edge of the screen.

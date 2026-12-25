@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react-native';
 import Check from 'lucide-react-native/icons/check';
-import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { useEffect, type ReactNode } from 'react';
+import { Keyboard, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -19,6 +19,11 @@ type SheetProps = {
 /** Slides up from the bottom, close to your thumb. Closes when you tap outside it or go back. */
 export function Sheet({ open, onClose, title, text, children }: SheetProps) {
   const insets = useSafeAreaInsets();
+
+  // An open keyboard would cover the sheet.
+  useEffect(() => {
+    if (open) Keyboard.dismiss();
+  }, [open]);
 
   return (
     <Modal
@@ -47,6 +52,11 @@ export function Sheet({ open, onClose, title, text, children }: SheetProps) {
   );
 }
 
+/** Holds the buttons of a question, the safest one first. */
+export function SheetButtons({ children }: { children: ReactNode }) {
+  return <View style={styles.buttons}>{children}</View>;
+}
+
 type SheetRowProps = {
   label: string;
   /** Smaller text on the right or a check mark, not both */
@@ -54,19 +64,34 @@ type SheetRowProps = {
   icon?: LucideIcon;
   selected?: boolean;
   danger?: boolean;
+  disabled?: boolean;
   onPress: () => void;
 };
 
 /** One choice inside a sheet. */
-export function SheetRow({ label, hint, icon: Icon, selected, danger, onPress }: SheetRowProps) {
+export function SheetRow({
+  label,
+  hint,
+  icon: Icon,
+  selected,
+  danger,
+  disabled,
+  onPress,
+}: SheetRowProps) {
   const color = danger ? 'danger' : selected ? 'primary' : 'text';
 
   return (
     <Pressable
       role="button"
       aria-selected={selected}
+      aria-disabled={disabled}
+      disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      style={({ pressed }) => [
+        styles.row,
+        pressed && styles.pressed,
+        disabled && styles.disabled,
+      ]}
     >
       {Icon ? <Icon size={size.iconMedium} color={colors[color]} /> : null}
       <AppText variant="rowTitle" color={color} style={styles.rowLabel}>
@@ -113,6 +138,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: screenPadding.page,
     paddingBottom: spacing.sm,
   },
+  buttons: {
+    gap: spacing.ms,
+    paddingTop: spacing.sm,
+  },
   row: {
     minHeight: size.inputHeight,
     flexDirection: 'row',
@@ -124,5 +153,8 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
+  },
+  disabled: {
+    opacity: 0.4,
   },
 });
