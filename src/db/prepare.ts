@@ -2,7 +2,9 @@ import { migrate } from 'drizzle-orm/expo-sqlite/migrator';
 
 import { db, sqlite } from '@/db/client';
 import migrations from '@/db/migrations';
+import { updateSchedule } from '@/db/schedule';
 import { seedLibrary } from '@/db/seed';
+import { createUser } from '@/db/user';
 
 /**
  * Creates or updates the tables, then the exercises and starter plans. Runs at every app start,
@@ -18,5 +20,8 @@ export async function prepareDatabase() {
   await migrate(db, migrations);
   sqlite.execSync('PRAGMA foreign_keys = ON');
 
+  createUser();
   seedLibrary();
+  // For a plan picked in an older version of the app, which didn't note its rest days yet.
+  db.transaction((tx) => updateSchedule(tx));
 }

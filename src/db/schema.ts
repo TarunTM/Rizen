@@ -32,21 +32,28 @@ export const EQUIPMENT = [
 ] as const;
 export type Equipment = (typeof EQUIPMENT)[number];
 
+/** Holds a single row: you. */
 export const users = sqliteTable('users', {
   id: id(),
   // Empty until onboarding asks for them.
   name: text('name'),
   goal: text('goal', { enum: GOALS }),
   experience: text('experience', { enum: ['beginner', 'inconsistent', 'regular'] }),
-  /** Workouts per week */
-  weeklyGoal: integer('weekly_goal').notNull().default(3),
+  /** Workouts per week, if you chose a goal of your own. Empty: the workout days of your plan. */
+  weeklyGoal: integer('weekly_goal'),
   units: text('units', { enum: ['kg', 'lb'] })
     .notNull()
     .default('kg'),
   level: integer('level').notNull().default(1),
   /** Lifetime total */
   xp: integer('xp').notNull().default(0),
+  /** "18:30": when to remind you on workout days. Empty: never. */
+  reminderTime: text('reminder_time'),
+  /** One message on the day after a missed workout */
+  nudges: integer('nudges', { mode: 'boolean' }).notNull().default(true),
 });
+
+export type User = typeof users.$inferSelect;
 
 export const exercises = sqliteTable('exercises', {
   /** Readable and permanent, for example "barbell-bench-press". Plans and history point to it. */
@@ -90,6 +97,17 @@ export const plans = sqliteTable(
       .where(sql`${table.isCurrent} = 1`),
   ],
 );
+
+/**
+ * Which weekdays were rest days, from a day on. A new row for every change, so the streak of last
+ * month still follows the plan you had then. See lib/streak.ts.
+ */
+export const restSchedule = sqliteTable('rest_schedule', {
+  /** "2026-12-28" */
+  from: text('from_day').primaryKey(),
+  /** 0 = Monday to 6 = Sunday. Empty: no plan. */
+  restDays: text('rest_days', { mode: 'json' }).$type<number[]>(),
+});
 
 export const planDays = sqliteTable(
   'plan_days',
@@ -233,7 +251,10 @@ export const setsRelations = relations(sets, ({ one }) => ({
   exercise: one(exercises, { fields: [sets.exerciseId], references: [exercises.id] }),
 }));
 
-/** Holds a single row, with id 1. */
+/**
+ * Holds a single row, with id 1. Not used yet: the app works out the streak from your history.
+ * Phase 6 sends it to your group.
+ */
 export const streakState = sqliteTable('streak_state', {
   id: integer('id').primaryKey().default(1),
   current: integer('current').notNull().default(0),

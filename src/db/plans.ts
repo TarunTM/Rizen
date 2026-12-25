@@ -1,6 +1,7 @@
 import { and, asc, desc, eq, isNotNull, notInArray, sql } from 'drizzle-orm';
 
 import { db, type Transaction } from '@/db/client';
+import { updateSchedule } from '@/db/schedule';
 import { planDays, planExercises, plans, planSets, workouts } from '@/db/schema';
 import {
   countWorkoutDays,
@@ -77,6 +78,7 @@ export function savePlan(draft: PlanDraft, originalId: string | null): string {
     if (original?.source === 'user') {
       tx.update(plans).set(planValues(draft)).where(eq(plans.id, original.id)).run();
       writeDays(tx, original.id, daysToSave(draft));
+      updateSchedule(tx);
       return original.id;
     }
 
@@ -101,7 +103,10 @@ export function setCurrentPlan(id: string) {
 
 /** Days, exercises and sets of the plan go with it. Workouts you did stay in your history. */
 export function deletePlan(id: string) {
-  db.delete(plans).where(eq(plans.id, id)).run();
+  db.transaction((tx) => {
+    tx.delete(plans).where(eq(plans.id, id)).run();
+    updateSchedule(tx);
+  });
 }
 
 function planValues(draft: PlanDraft) {
@@ -135,6 +140,7 @@ function insertPlan(tx: Transaction, draft: PlanDraft): string {
 function makeCurrent(tx: Transaction, id: string) {
   tx.update(plans).set({ isCurrent: false }).where(eq(plans.isCurrent, true)).run();
   tx.update(plans).set({ isCurrent: true }).where(eq(plans.id, id)).run();
+  updateSchedule(tx);
 }
 
 type DayToSave = {
