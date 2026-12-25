@@ -17,9 +17,9 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] Seed the exercise library (~200, open-source dataset) into SQLite
 - [x] Exercise list: search + filter by muscle
 - [x] 4 starter plans seeded
-- [ ] Plans tab: current plan card ("Day 4 of 6"), created by you, starter, saved
-- [ ] Plan builder: Basics (name, goal, days/week, rest days) → Add exercises → Sets & reps → Save
-- [ ] Edit, duplicate, delete, set as current
+- [x] Plans tab: current plan card ("Day 4 of 6"), created by you, starter (saved plans come with "Save plan" in v1.1)
+- [x] Plan builder: Basics (name, goal, days/week, rest days) → Add exercises → Sets & reps → Save
+- [x] Edit, duplicate, delete, set as current
 
 ## Phase 3 — Live logger + summary (~2 weeks) ⭐ core
 - [ ] Record tab: today's session preloaded, Start / Start empty workout

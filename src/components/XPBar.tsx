@@ -1,9 +1,10 @@
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { ProgressBar } from '@/components/ProgressBar';
 import { formatNumber } from '@/lib/format';
 import { toProgress } from '@/lib/progress';
-import { colors, radius, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
 type XPBarProps = {
   /** XP earned so far in this level */
@@ -36,9 +37,7 @@ export function XPBar({ xp, target }: XPBarProps) {
           / {needed} XP
         </AppText>
       </View>
-      <View style={styles.track}>
-        <View style={[styles.fill, { width: `${toProgress(xp, target) * 100}%` }]} />
-      </View>
+      <ProgressBar progress={toProgress(xp, target)} />
     </View>
   );
 }
@@ -51,16 +50,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: spacing.xs,
-  },
-  track: {
-    height: spacing.sm,
-    overflow: 'hidden',
-    borderRadius: radius.full,
-    backgroundColor: colors.surface2,
-  },
-  fill: {
-    height: '100%',
-    borderRadius: radius.full,
-    backgroundColor: colors.primary,
   },
 });
