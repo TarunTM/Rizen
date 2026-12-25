@@ -11,6 +11,8 @@ type ButtonProps = {
   variant?: 'primary' | 'secondary' | 'danger';
   /** Before the label, for example a play icon */
   icon?: LucideIcon;
+  /** Draws the icon as a solid shape, as on the small Start button */
+  solidIcon?: boolean;
   /** After the label: an arrow to the next step */
   iconAfter?: LucideIcon;
   /** Number in a dark circle at the start, for example how many exercises were added */
@@ -31,6 +33,7 @@ export function Button({
   onPress,
   variant = 'primary',
   icon: Icon,
+  solidIcon = false,
   iconAfter: IconAfter,
   count,
   disabled = false,
@@ -60,7 +63,13 @@ export function Button({
           </AppText>
         </View>
       ) : null}
-      {Icon ? <Icon size={size.iconSmall} color={colors[textColor]} /> : null}
+      {Icon ? (
+        <Icon
+          size={size.iconSmall}
+          color={colors[textColor]}
+          fill={solidIcon ? colors[textColor] : 'none'}
+        />
+      ) : null}
       <AppText variant="cardTitle" color={textColor} style={styles.label}>
         {label}
       </AppText>
