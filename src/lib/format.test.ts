@@ -1,4 +1,4 @@
-import { capitalize, formatNumber, listNames, plural } from '@/lib/format';
+import { capitalize, formatNumber, formatShort, listNames, plural } from '@/lib/format';
 
 test('capitalize changes only the first letter', () => {
   expect(capitalize('smith machine')).toBe('Smith machine');
@@ -27,6 +27,23 @@ describe('formatNumber', () => {
 
   test('rounds to a whole number', () => {
     expect(formatNumber(2499.6)).toBe('2,500');
+  });
+});
+
+describe('formatShort', () => {
+  test.each([
+    [0, '0'],
+    [9999, '9,999'],
+    [9999.6, '10K'],
+    [12_480, '12.5K'],
+    [99_940, '99.9K'],
+    [182_400, '182K'],
+    [999_400, '999K'],
+    [999_600, '1M'],
+    [1_240_000, '1.2M'],
+    [123_400_000, '123M'],
+  ])('%p becomes %p', (value, text) => {
+    expect(formatShort(value)).toBe(text);
   });
 });
 

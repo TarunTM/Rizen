@@ -46,6 +46,11 @@ export function bestOf(sets: LoggedSet[]): Records {
   return best;
 }
 
+/** The set to be proud of: the heaviest, and of those the one with the most reps. */
+export function topSet<T extends LoggedSet>(sets: T[]): T | undefined {
+  return [...sets].sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0) || b.reps - a.reps)[0];
+}
+
 export type PersonalRecord = {
   kind: RecordKind;
   value: number;

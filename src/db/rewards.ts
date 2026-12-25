@@ -5,7 +5,13 @@ import { getLifetime, getWorkoutsWithoutXp, type WorkoutSummary } from '@/db/his
 import { getWeeklyGoal, readStreak, readWeekGoal } from '@/db/schedule';
 import { userBadges, users, workouts } from '@/db/schema';
 import type { FullWorkout } from '@/db/workouts';
-import { BADGES, findEarned, type Badge, type BadgeNumbers } from '@/lib/badges';
+import {
+  BADGES,
+  findEarned,
+  progressOf,
+  type Badge,
+  type BadgeNumbers,
+} from '@/lib/badges';
 import { addDays, mondayOf, toDay, type Day } from '@/lib/date';
 import { earnXp, levelOf, sumXp } from '@/lib/xp';
 
@@ -94,6 +100,26 @@ export function readBadgeNumbers(day: Day): BadgeNumbers {
 function unlockBadges(day: Day, unlockedAt: Date) {
   const rows = findEarned(readBadgeNumbers(day)).map((badgeId) => ({ badgeId, unlockedAt }));
   if (rows.length > 0) db.insert(userBadges).values(rows).onConflictDoNothing().run();
+}
+
+export type BadgeStatus = {
+  badge: Badge;
+  /** Null if you don't have it yet */
+  unlockedAt: Date | null;
+  /** How far you are towards the goal of the badge */
+  done: number;
+};
+
+/** All badges, the ones you have and the ones to go. Unlocks what is due first. */
+export function readBadges(): BadgeStatus[] {
+  updateRewards();
+  const numbers = readBadgeNumbers(toDay(new Date()));
+  const rows = db.select().from(userBadges).all();
+  return BADGES.map((badge) => ({
+    badge,
+    unlockedAt: rows.find(({ badgeId }) => badgeId === badge.id)?.unlockedAt ?? null,
+    done: progressOf(badge, numbers),
+  }));
 }
 
 /**

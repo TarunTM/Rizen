@@ -3,6 +3,7 @@ import {
   describeRecord,
   estimateOneRepMax,
   findRecords,
+  topSet,
   type LoggedSet,
 } from '@/lib/pr';
 import { formatWeight, parseWeight } from '@/lib/units';
@@ -45,6 +46,18 @@ describe('bestOf', () => {
 
   it('has no records without sets', () => {
     expect(bestOf([])).toEqual({ weight: null, oneRepMax: null, volume: null, reps: null });
+  });
+});
+
+describe('topSet', () => {
+  it('takes the heaviest set, and of those the one with the most reps', () => {
+    expect(topSet([set(80, 5), set(60, 12), set(80, 8), set(80, 6)])).toEqual(set(80, 8));
+  });
+
+  it('prefers a set with weight, and else takes the most reps', () => {
+    expect(topSet([set(null, 15), set(5, 6)])).toEqual(set(5, 6));
+    expect(topSet([set(null, 12), set(null, 15)])).toEqual(set(null, 15));
+    expect(topSet([])).toBeUndefined();
   });
 });
 

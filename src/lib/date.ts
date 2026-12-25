@@ -1,3 +1,4 @@
+import { formatShort } from '@/lib/format';
 import { WEEKDAYS } from '@/lib/week';
 
 /**
@@ -74,6 +75,11 @@ export function formatDate(day: Day): string {
   return `${date.getDate()} ${short(MONTHS[date.getMonth()])}`;
 }
 
+/** "31 Dec 2026", for something that may be years ago */
+export function formatFullDate(day: Day): string {
+  return `${formatDate(day)} ${day.slice(0, 4)}`;
+}
+
 /** "Saturday 26 December" */
 export function formatLongDay(day: Day): string {
   const date = toDate(day);
@@ -126,4 +132,10 @@ export function formatDuration(ms: number): string {
   const minutes = total % 60;
   if (hours === 0) return `${minutes} min`;
   return minutes === 0 ? `${hours} h` : `${hours} h ${minutes} min`;
+}
+
+/** A long time in hours only: "0.7", "9.5", "128" */
+export function formatHours(ms: number): string {
+  const hours = ms / 3_600_000;
+  return hours < 9.95 ? String(Math.round(hours * 10) / 10) : formatShort(hours);
 }

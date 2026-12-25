@@ -1,8 +1,8 @@
-import type { LucideIcon } from 'lucide-react-native';
 import Bell from 'lucide-react-native/icons/bell';
 import Search from 'lucide-react-native/icons/search';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 
+import { HEADER_BUTTON_PADDING, HeaderButton } from '@/components/HeaderButton';
 import { colors, radius, size } from '@/theme';
 
 type HomeHeaderProps = {
@@ -33,26 +33,8 @@ export function HomeHeader({ onSearch, onReminders, bellDot }: HomeHeaderProps) 
   );
 }
 
-type HeaderButtonProps = { icon: LucideIcon; label: string; onPress: () => void };
-
-function HeaderButton({ icon: Icon, label, onPress }: HeaderButtonProps) {
-  return (
-    <Pressable
-      role="button"
-      aria-label={label}
-      onPress={onPress}
-      style={({ pressed }) => [styles.button, pressed && styles.pressed]}
-    >
-      <Icon size={ICON_SIZE} color={colors.text} />
-    </Pressable>
-  );
-}
-
-const ICON_SIZE = 22;
 /** With a dark line around it, so it stands free from the bell */
 const DOT_SIZE = 10;
-/** Between the edge of a button and its icon */
-const BUTTON_PADDING = (size.tapTarget - ICON_SIZE) / 2;
 
 const styles = StyleSheet.create({
   header: {
@@ -70,18 +52,12 @@ const styles = StyleSheet.create({
   buttons: {
     flexDirection: 'row',
     // The icon, not the invisible frame around it, lines up with the text below.
-    marginRight: -BUTTON_PADDING,
-  },
-  button: {
-    width: size.tapTarget,
-    height: size.tapTarget,
-    alignItems: 'center',
-    justifyContent: 'center',
+    marginRight: -HEADER_BUTTON_PADDING,
   },
   dot: {
     position: 'absolute',
-    top: BUTTON_PADDING - 3,
-    right: BUTTON_PADDING + 1,
+    top: HEADER_BUTTON_PADDING - 3,
+    right: HEADER_BUTTON_PADDING + 1,
     width: DOT_SIZE,
     height: DOT_SIZE,
     borderRadius: radius.full,
@@ -90,8 +66,5 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     // Taps go to the bell below it.
     pointerEvents: 'none',
-  },
-  pressed: {
-    opacity: 0.7,
   },
 });

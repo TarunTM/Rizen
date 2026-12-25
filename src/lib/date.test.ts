@@ -6,6 +6,8 @@ import {
   formatDate,
   formatDay,
   formatDuration,
+  formatFullDate,
+  formatHours,
   formatLongDay,
   formatMoment,
   formatMonth,
@@ -107,5 +109,22 @@ describe('writing dates and times', () => {
     expect(formatDuration(20_000)).toBe('1 min');
     expect(formatDuration(65 * 60_000)).toBe('1 h 5 min');
     expect(formatDuration(120 * 60_000)).toBe('2 h');
+  });
+
+  it('writes a long time in hours', () => {
+    const hours = (count: number) => formatHours(count * 3_600_000);
+    expect([0, 0.71, 1, 9.54, 9.96, 128.4, 1250].map(hours)).toEqual([
+      '0',
+      '0.7',
+      '1',
+      '9.5',
+      '10',
+      '128',
+      '1,250',
+    ]);
+  });
+
+  it('writes a date from another year', () => {
+    expect(formatFullDate('2026-12-09')).toBe('9 Dec 2026');
   });
 });

@@ -15,6 +15,15 @@ export function listNames(names: string[], max = 3): string {
   return rest > 0 ? `${shown} +${rest} more` : shown;
 }
 
+/** Little room for a big number: 12,480 becomes "12.5K" and 1,240,000 becomes "1.2M". */
+export function formatShort(value: number): string {
+  if (Math.round(value) < 10_000) return formatNumber(value);
+  const [short, letter] =
+    Math.round(value / 1000) < 1000 ? [value / 1000, 'K'] : [value / 1_000_000, 'M'];
+  // One decimal says enough, and from 100 on none at all.
+  return `${short < 100 ? Math.round(short * 10) / 10 : Math.round(short)}${letter}`;
+}
+
 /** Whole number with thousands separators: 3250 becomes "3,250". */
 export function formatNumber(value: number): string {
   return Math.round(value)

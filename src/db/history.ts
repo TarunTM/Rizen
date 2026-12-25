@@ -3,6 +3,7 @@ import {
   asc,
   between,
   count,
+  countDistinct,
   desc,
   eq,
   gte,
@@ -17,7 +18,7 @@ import { db } from '@/db/client';
 import { exercises, sets, workouts, type Exercise } from '@/db/schema';
 import { addDays, mondayOf, type Day } from '@/lib/date';
 import type { Muscle } from '@/lib/muscles';
-import type { LoggedSet } from '@/lib/pr';
+import { bestOf, topSet, type LoggedSet } from '@/lib/pr';
 
 const isFinished = isNotNull(workouts.endedAt);
 
@@ -128,6 +129,57 @@ export function getRecentRecords(limit: number): RecentRecord[] {
     latest.set(exercise.id, { exercise, set: { weight, reps: reps ?? 0 }, date, workoutId });
   }
   return [...latest.values()].slice(0, limit);
+}
+
+export type BestSet = {
+  exercise: Exercise;
+  /** Your heaviest set, or the one with the most reps if you never used weight */
+  set: LoggedSet;
+  /** An estimate from all your sets. Null without weight, or with only long sets. */
+  oneRepMax: number | null;
+  /** Where you did that set for the first time */
+  workoutId: string;
+};
+
+/** Your best set of every exercise you ever did, the exercise you do most often first */
+export function getBestSets(): BestSet[] {
+  const done = db
+    .select({ exercise: exercises })
+    .from(sets)
+    .innerJoin(workouts, eq(sets.workoutId, workouts.id))
+    .innerJoin(exercises, eq(sets.exerciseId, exercises.id))
+    .where(isFinished)
+    .groupBy(exercises.id)
+    .orderBy(desc(countDistinct(sets.workoutId)), asc(exercises.name))
+    .all();
+
+  // The same weight and reps only once: after a few years that is ten times less to read.
+  const different = db
+    .select({
+      exerciseId: sets.exerciseId,
+      weight: sets.weight,
+      reps: sql<number>`coalesce(${sets.reps}, 0)`,
+      workoutId: sets.workoutId,
+      // With min(), SQLite takes the workout id from the row with this oldest date.
+      first: min(workouts.startedAt),
+    })
+    .from(sets)
+    .innerJoin(workouts, eq(sets.workoutId, workouts.id))
+    .where(isFinished)
+    .groupBy(sets.exerciseId, sets.weight, sets.reps)
+    .all();
+  const byExercise = new Map<string, typeof different>();
+  for (const set of different) {
+    const own = byExercise.get(set.exerciseId);
+    if (own) own.push(set);
+    else byExercise.set(set.exerciseId, [set]);
+  }
+
+  return done.map(({ exercise }) => {
+    const own = byExercise.get(exercise.id)!;
+    const { weight, reps, workoutId } = topSet(own)!;
+    return { exercise, set: { weight, reps }, oneRepMax: bestOf(own).oneRepMax, workoutId };
+  });
 }
 
 /** Everything you ever did, in numbers */
