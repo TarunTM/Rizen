@@ -7,6 +7,7 @@ import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import Trophy from 'lucide-react-native/icons/trophy';
 import Users from 'lucide-react-native/icons/users';
 import Zap from 'lucide-react-native/icons/zap';
+import { useId } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
@@ -35,7 +36,8 @@ type BadgePictureProps = {
 /** A round badge as in Figma. Grey until you earn it. */
 export function BadgePicture({ id, earned, progress = 0, size = 64 }: BadgePictureProps) {
   const { icon: Icon, tone } = LOOKS[id];
-  const gradient = `badge-${tone}`;
+  // A name of its own: in a browser, names count for the whole page, also for hidden badges.
+  const gradient = useId();
 
   return (
     // Hidden from screen readers: the name is always written next to it.
