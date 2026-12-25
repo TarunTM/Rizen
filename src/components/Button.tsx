@@ -1,51 +1,75 @@
 import type { LucideIcon } from 'lucide-react-native';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { colors, radius, size, spacing, type ColorToken } from '@/theme';
+import { colors, fonts, glow, radius, size, spacing, type ColorToken } from '@/theme';
 
 type ButtonProps = {
   label: string;
   onPress: () => void;
   /** Use one primary button per screen, for its main action. */
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'danger';
+  /** Before the label, for example a play icon */
   icon?: LucideIcon;
+  /** After the label: an arrow to the next step */
+  iconAfter?: LucideIcon;
+  /** Number in a dark circle at the start, for example how many exercises were added */
+  count?: number;
   disabled?: boolean;
+  /** What screen readers say, if the label alone isn't clear */
+  'aria-label'?: string;
 };
+
+const TEXT_COLORS = {
+  primary: 'onPrimary',
+  secondary: 'text',
+  danger: 'danger',
+} as const satisfies Record<string, ColorToken>;
 
 export function Button({
   label,
   onPress,
   variant = 'primary',
   icon: Icon,
+  iconAfter: IconAfter,
+  count,
   disabled = false,
+  'aria-label': ariaLabel,
 }: ButtonProps) {
-  const textColor: ColorToken = disabled
-    ? 'textTertiary'
-    : variant === 'primary'
-      ? 'onPrimary'
-      : 'text';
+  const textColor = disabled ? 'textTertiary' : TEXT_COLORS[variant];
 
   return (
     <Pressable
       role="button"
+      aria-label={ariaLabel}
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
         styles[variant],
+        variant === 'primary' && !disabled && styles.glow,
         disabled && styles.disabled,
         pressed && styles.pressed,
       ]}
     >
+      {count !== undefined ? (
+        <View style={styles.count}>
+          <AppText variant="bodyStrong" color="primary" style={styles.countText}>
+            {count}
+          </AppText>
+        </View>
+      ) : null}
       {Icon ? <Icon size={size.iconSmall} color={colors[textColor]} /> : null}
-      <AppText variant="button" color={textColor} style={styles.label}>
+      <AppText variant="cardTitle" color={textColor} style={styles.label}>
         {label}
       </AppText>
+      {IconAfter ? <IconAfter size={size.iconSmall} color={colors[textColor]} /> : null}
     </Pressable>
   );
 }
+
+const COUNT_SIZE = 28;
 
 const styles = StyleSheet.create({
   base: {
@@ -56,21 +80,42 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
-    borderRadius: radius.control,
-    borderWidth: size.outline,
+    borderRadius: radius.card,
+    borderWidth: 1,
   },
   label: {
     // Lets a long label wrap (large phone text size) instead of pushing the icon out.
     flexShrink: 1,
     textAlign: 'center',
   },
+  count: {
+    position: 'absolute',
+    left: 14,
+    minWidth: COUNT_SIZE,
+    height: COUNT_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.xs,
+    borderRadius: radius.full,
+    backgroundColor: colors.onPrimary,
+  },
+  countText: {
+    fontFamily: fonts.black,
+  },
   primary: {
     backgroundColor: colors.primary,
     borderColor: colors.primary,
   },
+  glow: {
+    boxShadow: glow.button,
+  },
   secondary: {
     backgroundColor: colors.surface,
     borderColor: colors.border,
+  },
+  danger: {
+    backgroundColor: colors.dangerFaint,
+    borderColor: colors.dangerFaint,
   },
   disabled: {
     backgroundColor: colors.surface2,

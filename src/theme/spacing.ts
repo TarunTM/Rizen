@@ -1,34 +1,63 @@
-/** 8-pt grid from docs/design-system.md. */
+/** 4-pt grid from docs/design-system.md. */
 export const spacing = {
-  /** Half step, only for tight pairs such as an icon and its label */
   xs: 4,
   sm: 8,
+  ms: 12,
   md: 16,
+  ml: 20,
   lg: 24,
   xl: 32,
 } as const;
 
 /** Space between the screen edge and its content */
-export const screenPadding = spacing.md;
+export const screenPadding = {
+  /** Text on a tab */
+  tab: spacing.md,
+  /** Cards on a tab sit closer to the edge than the text above them */
+  tabCard: spacing.sm,
+  /** Pages you open from a tab, such as the plan builder */
+  page: spacing.ml,
+} as const;
 
 export const radius = {
-  chip: 10,
-  /** Inputs and buttons */
+  /** Small fields inside a card */
+  field: 8,
+  /** Exercise pictures in a list */
+  tile: 10,
+  /** Number choices, pictures on plan cards */
+  option: 12,
+  /** Text fields, big choices */
   control: 14,
-  card: 18,
+  /** Cards and main buttons */
+  card: 16,
+  /** Cards that hold other controls: current plan, sets */
+  cardLarge: 18,
   sheet: 22,
-  /** Fully round: progress bars, the Record button */
+  /** Fully round: chips, small buttons, progress bars */
   full: 999,
 } as const;
 
 export const size = {
   /** Smallest area a thumb can hit reliably. Nothing tappable goes below this. */
   tapTarget: 48,
-  buttonHeight: 52,
-  /** Drawn height, from Figma. The area you can tap is still tapTarget. */
+  /** Main button */
+  buttonHeight: 56,
+  /** Text field */
+  inputHeight: 56,
+
+  // Drawn heights from Figma, smaller than a thumb needs. The area you can tap is still tapTarget.
   chipHeight: 34,
-  /** Line around secondary buttons and selected chips */
+  pillHeight: 35,
+  pillSmallHeight: 32,
+  fieldHeight: 36,
+  /** Round buttons in a page header */
+  roundButton: 40,
+
+  /** Line around outlined buttons */
   outline: 1.5,
+
   icon: 24,
-  iconSmall: 20,
+  iconMedium: 20,
+  iconSmall: 18,
+  iconTiny: 14,
 } as const;

@@ -20,7 +20,7 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: BottomTab
       {state.routes.map((route, index) => {
         const options = descriptors[route.key]?.options;
         const focused = state.index === index;
-        const color = focused ? 'primary' : 'navInactive';
+        const color = focused ? 'primary' : 'textTertiary';
 
         const onPress = () => {
           const event = emitter.emit({
@@ -45,7 +45,7 @@ export function TabBar({ state, descriptors, emitter, navigateToTab }: BottomTab
             ]}
           >
             {options?.tabBarIcon?.({ focused, color: colors[color], size: size.icon })}
-            <AppText variant="tabLabel" color={color} numberOfLines={1} maxFontSizeMultiplier={1.5}>
+            <AppText variant="tag" color={color} numberOfLines={1} maxFontSizeMultiplier={1.5}>
               {options?.title}
             </AppText>
           </Pressable>
@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
     borderTopWidth: 1,
-    borderTopColor: colors.navBorder,
+    borderTopColor: colors.border,
     backgroundColor: colors.navBar,
   },
   tab: {

@@ -45,6 +45,6 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     gap: spacing.md,
-    paddingHorizontal: screenPadding,
+    paddingHorizontal: screenPadding.tab,
   },
 });

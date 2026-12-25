@@ -1,0 +1,97 @@
+import type { LucideIcon } from 'lucide-react-native';
+import X from 'lucide-react-native/icons/x';
+import { useRef, useState, type RefObject } from 'react';
+import {
+  Pressable,
+  StyleSheet,
+  TextInput,
+  type TextInputInstance,
+  type TextInputProps,
+} from 'react-native';
+
+import { colors, radius, size, spacing, typography } from '@/theme';
+
+type TextFieldProps = Omit<TextInputProps, 'style' | 'value' | 'ref'> & {
+  /** Screen readers say this. The placeholder disappears once you type. */
+  label: string;
+  value: string;
+  icon: LucideIcon;
+  /** Shows a small cross that empties the field */
+  onClear?: () => void;
+  /** Lets a page start typing for the user: ref.current?.focus() */
+  ref?: RefObject<TextInputInstance | null>;
+};
+
+export function TextField({ label, value, icon: Icon, onClear, ref, ...rest }: TextFieldProps) {
+  const ownRef = useRef<TextInputInstance>(null);
+  const inputRef = ref ?? ownRef;
+  const [focused, setFocused] = useState(false);
+
+  return (
+    // Tapping the icon or the edge also starts typing. The field itself is only as big as its text.
+    <Pressable
+      accessible={false}
+      onPress={() => inputRef.current?.focus()}
+      style={[styles.field, focused && styles.focused]}
+    >
+      <Icon size={size.iconSmall} color={colors.textTertiary} />
+      <TextInput
+        {...rest}
+        ref={inputRef}
+        value={value}
+        aria-label={label}
+        placeholderTextColor={colors.textTertiary}
+        selectionColor={colors.primary}
+        cursorColor={colors.primary}
+        keyboardAppearance="dark"
+        onFocus={(event) => {
+          setFocused(true);
+          rest.onFocus?.(event);
+        }}
+        onBlur={(event) => {
+          setFocused(false);
+          rest.onBlur?.(event);
+        }}
+        style={styles.input}
+      />
+      {onClear && value !== '' ? (
+        <Pressable role="button" aria-label="Clear" onPress={onClear} style={styles.clear}>
+          <X size={size.iconSmall} color={colors.textSecondary} />
+        </Pressable>
+      ) : null}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  field: {
+    minHeight: size.inputHeight,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.ms,
+    paddingLeft: spacing.md,
+    borderRadius: radius.control,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+  },
+  focused: {
+    borderColor: colors.primary,
+  },
+  input: {
+    ...typography.input,
+    flex: 1,
+    minHeight: size.tapTarget,
+    padding: 0,
+    paddingRight: spacing.md,
+    color: colors.text,
+    // Browsers draw their own frame around a focused field. Phones ignore this.
+    outlineWidth: 0,
+  },
+  clear: {
+    width: size.tapTarget,
+    height: size.tapTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});

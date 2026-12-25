@@ -5,33 +5,51 @@ import type { TextStyle } from 'react-native';
  * Android would draw a fake bold instead of loading the real bold file.
  */
 export const fonts = {
-  regular: 'Inter_400Regular',
-  semibold: 'Inter_600SemiBold',
+  medium: 'Inter_500Medium',
   bold: 'Inter_700Bold',
+  extraBold: 'Inter_800ExtraBold',
+  black: 'Inter_900Black',
 } as const;
 
-/** Text styles from docs/design-system.md. */
+/** Text styles from docs/design-system.md. Sizes and weights come from the final Figma screens. */
 export const typography = {
-  display: { fontFamily: fonts.bold, fontSize: 34, lineHeight: 41 },
-  title: { fontFamily: fonts.bold, fontSize: 22, lineHeight: 28 },
-  /** Tabular numbers are all the same width, so a running timer doesn't wobble. */
-  stat: { fontFamily: fonts.bold, fontSize: 26, lineHeight: 32, fontVariant: ['tabular-nums'] },
-  body: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 22 },
+  /** Title of a tab: "Workout Plans" */
+  display: { fontFamily: fonts.black, fontSize: 28, lineHeight: 34, letterSpacing: -0.28 },
+  /** Biggest text on a card: "Push Pull Legs" */
+  title: { fontFamily: fonts.extraBold, fontSize: 22, lineHeight: 27, letterSpacing: -0.11 },
+  /** Numbers. Tabular: they are all the same width, so a running timer doesn't wobble. */
+  stat: {
+    fontFamily: fonts.black,
+    fontSize: 22,
+    lineHeight: 27,
+    letterSpacing: -0.11,
+    fontVariant: ['tabular-nums'],
+  },
+  /** Title of a page you opened: "New Plan" */
+  heading: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 22, letterSpacing: -0.05 },
+  /** Card titles and main buttons */
+  cardTitle: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 20 },
+  /** Names in a list, big choices */
+  rowTitle: { fontFamily: fonts.bold, fontSize: 15, lineHeight: 18 },
+  /** Text you type */
+  input: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 18 },
+  /** Normal text. The strong one is for field names and small buttons. */
+  body: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 19 },
+  bodyStrong: { fontFamily: fonts.bold, fontSize: 14, lineHeight: 17 },
+  chip: { fontFamily: fonts.bold, fontSize: 13, lineHeight: 16 },
+  /** Details under a name: "Barbell · Chest" */
+  caption: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 15 },
+  captionStrong: { fontFamily: fonts.bold, fontSize: 12, lineHeight: 15 },
+  /** Names of sections: "CREATED BY YOU" */
   label: {
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.bold,
     fontSize: 12,
-    lineHeight: 16,
-    letterSpacing: 0.96, // 8% of 12
+    lineHeight: 15,
+    letterSpacing: 0.12,
     textTransform: 'uppercase',
   },
-
-  // Three extras the components need.
-  /** Button text */
-  button: { fontFamily: fonts.bold, fontSize: 15, lineHeight: 20 },
-  /** Small text in normal case: chips, captions */
-  caption: { fontFamily: fonts.semibold, fontSize: 12, lineHeight: 16 },
-  /** Names in the bottom navigation, from Figma */
-  tabLabel: { fontFamily: fonts.bold, fontSize: 10, lineHeight: 12 },
+  /** Smallest text: tags, column names, bottom navigation */
+  tag: { fontFamily: fonts.bold, fontSize: 10, lineHeight: 12 },
 } as const satisfies Record<string, TextStyle>;
 
 export type TextVariant = keyof typeof typography;

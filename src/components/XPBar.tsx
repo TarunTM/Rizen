@@ -29,7 +29,7 @@ export function XPBar({ xp, target }: XPBarProps) {
       style={styles.container}
     >
       <View style={styles.numbers}>
-        <AppText variant="button" color="primary">
+        <AppText variant="bodyStrong" color="primary">
           {earned}
         </AppText>
         <AppText variant="caption" color="textSecondary">
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     height: spacing.sm,
     overflow: 'hidden',
     borderRadius: radius.full,
-    backgroundColor: colors.border,
+    backgroundColor: colors.surface2,
   },
   fill: {
     height: '100%',

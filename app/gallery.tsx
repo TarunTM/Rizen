@@ -1,6 +1,11 @@
 import { sql } from 'drizzle-orm';
 import { useRouter } from 'expo-router';
+import ArrowRight from 'lucide-react-native/icons/arrow-right';
+import Check from 'lucide-react-native/icons/check';
+import PenLine from 'lucide-react-native/icons/pen-line';
 import Play from 'lucide-react-native/icons/play';
+import Plus from 'lucide-react-native/icons/plus';
+import Search from 'lucide-react-native/icons/search';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -8,13 +13,21 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
+import { ChoiceTile } from '@/components/ChoiceTile';
+import { IconButton } from '@/components/IconButton';
+import { PillButton } from '@/components/PillButton';
 import { ProgressRing } from '@/components/ProgressRing';
 import { Screen } from '@/components/Screen';
+import { Sheet, SheetRow } from '@/components/Sheet';
+import { StepProgress } from '@/components/StepProgress';
+import { Tag } from '@/components/Tag';
+import { TextField } from '@/components/TextField';
 import { XPBar } from '@/components/XPBar';
 import { db } from '@/db/client';
 import { spacing, typography, type TextVariant } from '@/theme';
 
-const MUSCLES = ['All', 'Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
+const MUSCLES = ['All', 'Chest', 'Back', 'Legs', 'Arms', 'Shoulders', 'Core'];
+const GOALS = ['Strength', 'Hypertrophy'];
 const TEXT_VARIANTS = Object.keys(typography) as TextVariant[];
 const WEEKLY_GOAL = 5;
 const COUNT_TABLES = sql`
@@ -27,50 +40,92 @@ export default function GalleryScreen() {
   const router = useRouter();
   const [workouts, setWorkouts] = useState(3);
   const [muscle, setMuscle] = useState('All');
+  const [goal, setGoal] = useState('Hypertrophy');
+  const [name, setName] = useState('');
+  const [added, setAdded] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [tables] = useState(() => db.get<{ total: number }>(COUNT_TABLES).total);
 
   const goalReached = workouts >= WEEKLY_GOAL;
 
   return (
     <Screen contentStyle={styles.page}>
-      <AppText variant="title">Components</AppText>
+      <AppText variant="display">Components</AppText>
 
-      <Section title="Buttons">
+      <Section title="Main buttons">
         <Button
           label={goalReached ? 'Start again' : 'Add a workout'}
-          icon={Play}
+          iconAfter={ArrowRight}
+          count={workouts}
           onPress={() => setWorkouts(goalReached ? 0 : workouts + 1)}
         />
-        <Button label="Secondary" variant="secondary" onPress={() => {}} />
+        <Button label="Open a sheet" variant="secondary" onPress={() => setSheetOpen(true)} />
+        <Button label="Delete plan" variant="danger" onPress={() => {}} />
         <Button label="Disabled" disabled onPress={() => {}} />
+      </Section>
+
+      <Section title="Small buttons and tags">
+        <View style={styles.row}>
+          <PillButton label="Start" icon={Play} solidIcon onPress={() => {}} />
+          <PillButton
+            size="small"
+            label={added ? 'Added' : 'Add'}
+            icon={added ? Check : Plus}
+            variant={added ? 'filled' : 'outline'}
+            onPress={() => setAdded(!added)}
+          />
+          <IconButton icon={Search} label="Search" onPress={() => {}} />
+          <Tag label="ACTIVE" variant="active" />
+          <Tag label="Strength" />
+        </View>
+      </Section>
+
+      <Section title="Forms">
+        <StepProgress step={1} total={3} name="Basics" />
+        <TextField
+          label="Plan name"
+          icon={PenLine}
+          placeholder="e.g. My Push Pull Legs"
+          value={name}
+          onChangeText={setName}
+          onClear={() => setName('')}
+        />
+        <View style={styles.row}>
+          {GOALS.map((option) => (
+            <ChoiceTile
+              key={option}
+              label={option}
+              icon={Check}
+              selected={option === goal}
+              onPress={() => setGoal(option)}
+            />
+          ))}
+        </View>
+        <View style={styles.chips}>
+          {MUSCLES.map((option) => (
+            <Chip
+              key={option}
+              label={option}
+              selected={option === muscle}
+              onPress={() => setMuscle(option)}
+            />
+          ))}
+        </View>
       </Section>
 
       <Section title="Card, progress ring, XP bar">
         <Card style={styles.goalCard}>
           <ProgressRing value={workouts} max={WEEKLY_GOAL} label="Weekly goal" />
           <View style={styles.goalText}>
-            <AppText variant="title">
+            <AppText variant="cardTitle">
               {workouts} of {WEEKLY_GOAL} workouts
             </AppText>
             <AppText color="textSecondary">Tap the lime button to fill the ring.</AppText>
           </View>
         </Card>
-        <Card>
+        <Card outlined>
           <XPBar xp={3250} target={4500} />
         </Card>
-      </Section>
-
-      <Section title="Chips">
-        <View style={styles.chips}>
-          {MUSCLES.map((name) => (
-            <Chip
-              key={name}
-              label={name}
-              selected={name === muscle}
-              onPress={() => setMuscle(name)}
-            />
-          ))}
-        </View>
       </Section>
 
       <Section title="Text styles">
@@ -83,7 +138,7 @@ export default function GalleryScreen() {
 
       <Section title="Database">
         <Card>
-          <AppText variant="title">{tables} tables ready</AppText>
+          <AppText variant="cardTitle">{tables} tables ready</AppText>
           <AppText color="textSecondary">Saved in a file on this device. Works offline.</AppText>
         </Card>
       </Section>
@@ -93,6 +148,16 @@ export default function GalleryScreen() {
         variant="secondary"
         onPress={() => router.dismissTo('/profile')}
       />
+
+      <Sheet
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        title="Rest between sets"
+        text="Tap outside this sheet to close it."
+      >
+        <SheetRow label="1 min" onPress={() => setSheetOpen(false)} />
+        <SheetRow label="2 min" selected onPress={() => setSheetOpen(false)} />
+      </Sheet>
     </Screen>
   );
 }
@@ -113,7 +178,18 @@ const styles = StyleSheet.create({
     gap: spacing.xl,
   },
   section: {
-    gap: spacing.sm,
+    gap: spacing.ms,
+  },
+  row: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: spacing.ms,
+  },
+  chips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    columnGap: spacing.sm,
   },
   goalCard: {
     flexDirection: 'row',
@@ -123,10 +199,5 @@ const styles = StyleSheet.create({
   goalText: {
     flex: 1,
     gap: spacing.xs,
-  },
-  chips: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    columnGap: spacing.sm,
   },
 });

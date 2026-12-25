@@ -6,7 +6,7 @@ import { toPercent, toProgress } from '@/lib/progress';
 import { colors, type TextVariant } from '@/theme';
 
 const SIZES = {
-  small: { diameter: 72, stroke: 8, text: 'button' },
+  small: { diameter: 72, stroke: 8, text: 'bodyStrong' },
   large: { diameter: 120, stroke: 12, text: 'stat' },
 } as const satisfies Record<string, { diameter: number; stroke: number; text: TextVariant }>;
 
@@ -42,7 +42,7 @@ export function ProgressRing({ value, max, label, size = 'small' }: ProgressRing
           cx={center}
           cy={center}
           r={ringRadius}
-          stroke={colors.border}
+          stroke={colors.surface2}
           strokeWidth={stroke}
           fill="none"
         />

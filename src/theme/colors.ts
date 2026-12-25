@@ -1,38 +1,48 @@
 /**
- * Colour tokens from docs/design-system.md. Dark theme only in v1.
- * Screens and components use these names, never a hex value of their own.
+ * Colour tokens from docs/design-system.md, taken from the final Figma screens. Dark theme only
+ * in v1. Screens and components use these names, never a hex value of their own.
  */
 export const colors = {
   /** App background */
   bg: '#0B0F1A',
-  /** Cards */
-  surface: '#141927',
-  /** Inputs, nested cards */
-  surface2: '#1B2230',
-  /** Dividers, strokes, empty progress tracks */
-  border: '#242B3D',
+  /** Cards, text fields, chips */
+  surface: '#161B2A',
+  /** Fields inside a card, empty progress tracks */
+  surface2: '#1F2638',
+  /** Lines around cards and fields, dividers */
+  border: '#2A3142',
+  /** Fainter line, above the bar that holds the main button */
+  borderFaint: '#1A2130',
 
-  /** Lime: main CTA, active tab, progress */
+  /** Lime: main CTA, active tab, selected chips, progress */
   primary: '#C8FF3D',
+  /** Line around something that is switched on, such as an added exercise */
+  primaryFaint: 'rgba(200, 255, 61, 0.3)',
   /** Text and icons that sit on lime */
   onPrimary: '#0B0F1A',
 
   /** Purple: rank, XP accents */
   secondary: '#7C5CFF',
   /** Streak, alerts */
-  flame: '#DF6032',
+  flame: '#FF6B35',
   /** Badges, warnings */
   amber: '#E0A22A',
+  /** Blue: tags. The faint one is the fill behind the text. */
+  info: '#4DA3FF',
+  infoFaint: 'rgba(77, 163, 255, 0.15)',
+  /** Delete, log out. The faint one is the fill behind the text. */
+  danger: '#FF4D6D',
+  dangerFaint: 'rgba(255, 77, 109, 0.2)',
 
   text: '#FFFFFF',
-  textSecondary: '#9AA3B5',
-  /** Hints and disabled only: too faint for text people need to read */
-  textTertiary: '#5C6677',
+  textSecondary: '#9CA3AF',
+  /** Placeholders, column names, inactive tabs. Too faint for text people must read (3:1). */
+  textTertiary: '#5A637B',
 
-  // Bottom navigation, exactly as in the "nav wrap" component in Figma.
+  /** Bottom navigation */
   navBar: '#10141F',
-  navBorder: '#2A3142',
-  navInactive: '#5A637B',
+  /** Dims the page behind a sheet */
+  backdrop: 'rgba(0, 0, 0, 0.6)',
 } as const;
 
 export type ColorToken = keyof typeof colors;

@@ -1,43 +1,73 @@
 # design-system.md — Rizen
 
-Source: Figma › "The RIZEN Design System" (Milestone 3). Dark theme only in v1.
+Source: the final Figma screens (Home, Workout Plans, Create Plan, Profile). Dark theme only in v1.
+If the older "The RIZEN Design System" page (Milestone 3) says something else, the final screens win.
 
 ## Colour
 | Token | Hex | Use |
 |---|---|---|
 | bg | #0B0F1A | App background |
-| surface | #141927 | Cards |
-| surface2 | #1B2230 | Inputs, nested cards |
-| border | #242B3D | Dividers, strokes |
-| primary (lime) | #C8FF3D | Main CTA, active tab, progress |
+| surface | #161B2A | Cards, text fields, chips |
+| surface2 | #1F2638 | Fields inside a card, empty progress tracks |
+| border | #2A3142 | Lines around cards and fields, dividers |
+| borderFaint | #1A2130 | Line above the bar with the main button |
+| primary (lime) | #C8FF3D | Main CTA, active tab, selected chip, progress |
 | secondary (purple) | #7C5CFF | Rank, XP accents |
-| flame | #DF6032 | Streak, alerts |
+| flame | #FF6B35 | Streak, alerts |
 | amber | #E0A22A | Badges, warnings |
+| info (blue) | #4DA3FF | Tags (on the same blue at 15%) |
+| danger | #FF4D6D | Delete, log out (on the same red at 20%) |
 | text | #FFFFFF | Primary text |
-| textSecondary | #9AA3B5 | Secondary text |
-| textTertiary | #5C6677 | Hints, disabled |
+| textSecondary | #9CA3AF | Secondary text |
+| textTertiary | #5A637B | Placeholders, column names, inactive tabs |
+| navBar | #10141F | Bottom navigation |
 
-Text on lime buttons: #0B0F1A.
+Text on lime: #0B0F1A.
+
+**Gradients:** current plan card #1B2335 → #121726, top to bottom. Exercise tiles are diagonal, with
+#0B0F1A at 30% on top. The colour shows the muscle group:
+
+| Chest | Back | Legs | Arms | Shoulders | Core |
+|---|---|---|---|---|---|
+| #C8FF3D → #4DA3FF | #7C3AED → #4DA3FF | #FF6B35 → #FFC93C | #FF4D6D → #7C3AED | #4DA3FF → #C8FF3D | #FFC93C → #FF6B35 |
 
 ## Typography (Inter)
 | Style | Size / weight | Example |
 |---|---|---|
-| display | 34 / 700 | "Rise." |
-| title | 22 / 700 | "Push Day" |
-| stat | 26 / 700 | "3,250 XP" |
-| body | 15 / 400 | "Log sets, reps and weight." |
-| label | 12 / 600, uppercase, +8% tracking | "TODAY'S WORKOUT" |
+| display | 28 / 900, −1% tracking | "Workout Plans" |
+| title | 22 / 800, −0.5% tracking | "Push Pull Legs" |
+| stat | 22 / 900, −0.5% tracking | "52:18" |
+| heading | 18 / 700 | "New Plan" |
+| cardTitle | 16 / 700 | Card titles, main buttons |
+| rowTitle | 15 / 700 | Names in a list, big choices |
+| input | 15 / 500 | Text you type |
+| body | 14 / 500 | "Log sets, reps and weight." |
+| bodyStrong | 14 / 700 | Field names, small buttons |
+| chip | 13 / 700 | "Chest" |
+| caption | 12 / 500 | "Barbell · Chest" |
+| captionStrong | 12 / 700 | "Day 4 of 6" |
+| label | 12 / 700, uppercase, +1% tracking | "CREATED BY YOU" |
+| tag | 10 / 700 | "ACTIVE", bottom navigation |
 
 ## Spacing and shape
-- 8-pt grid: 8 · 16 · 24 · 32
-- Corner radius: 10 (chips) · 14 (inputs, buttons) · 18 (cards) · 22 (sheets)
-- Tap target ≥ 48dp. Screen padding 16.
+- 4-pt grid: 4 · 8 · 12 · 16 · 20 · 24 · 32
+- Corner radius: 8 (fields in a card) · 10 (exercise tiles) · 12 (number choices) · 14 (text fields,
+  goal choices) · 16 (cards, main buttons) · 18 (current plan, sets card) · 22 (sheets) · full (chips,
+  small buttons)
+- Tap target ≥ 48dp. Things drawn smaller, such as chips, get an invisible frame of 48.
+- Screen padding: on tabs 16 for text and 8 for cards. On pages you open, 20.
 
 ## Components
-- **Primary button:** lime fill, dark text, radius 14, height 52
+- **Main button:** lime fill, dark text, radius 16, height 56, lime glow (0 6 20, 25%)
+- **Secondary button:** surface, border. **Danger button:** danger text on danger at 20%
+- **Small button:** pill, lime fill or lime outline (1.5), height 32–35
+- **Round button:** 40, surface, border, one icon
 - **Segmented control:** surface2 track, lime active pill
-- **Progress ring:** lime stroke on border-colour track, % in the centre
+- **Progress ring:** lime stroke on surface2 track, % in the centre
 - **XP bar:** lime fill, "3,250 / 4,500 XP" label
-- **Chips:** surface2, radius 10; selected = lime outline
-- **Card:** surface, radius 18, 16 padding
+- **Chips:** pill, surface, border, height 34; selected = lime fill, dark text
+- **Choices (goal, days):** height 52, surface, border; selected = lime fill, dark text
+- **Text field:** surface, border, radius 14, height 56, icon at the start
+- **Card:** surface, radius 16, 16 padding. On pages you open it also has a border.
+- **Sheet:** slides up from the bottom, surface, radius 22
 - **Bottom nav:** 5 tabs; Record in the centre; active = lime icon and label
