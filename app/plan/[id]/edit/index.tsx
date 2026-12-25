@@ -27,20 +27,9 @@ import {
   toggleRestDay,
   whyNotToggle,
 } from '@/lib/planDraft';
-import {
-  formatWeekdays,
-  MAX_WORKOUT_DAYS,
-  MIN_WORKOUT_DAYS,
-  toWorkoutDays,
-  WEEKDAYS,
-} from '@/lib/week';
+import { DAYS_PER_WEEK, formatWeekdays, toWorkoutDays, WEEKDAYS } from '@/lib/week';
 import { usePlanBuilder } from '@/stores/planBuilder';
 import { screenPadding, spacing } from '@/theme';
-
-const DAY_CHOICES = Array.from(
-  { length: MAX_WORKOUT_DAYS - MIN_WORKOUT_DAYS + 1 },
-  (_, index) => MIN_WORKOUT_DAYS + index,
-);
 
 /** Step 1: name, goal and the days you train. */
 export default function BasicsStep() {
@@ -134,7 +123,7 @@ export default function BasicsStep() {
 
         <Field label="Days per week">
           <View style={styles.numbers}>
-            {DAY_CHOICES.map((count) => (
+            {DAYS_PER_WEEK.map((count) => (
               <ChoiceTile
                 key={count}
                 label={String(count)}

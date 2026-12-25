@@ -13,6 +13,12 @@ export const WEEKDAYS = [
 export const MIN_WORKOUT_DAYS = 2;
 export const MAX_WORKOUT_DAYS = 6;
 
+/** 2 to 6, to choose from */
+export const DAYS_PER_WEEK = Array.from(
+  { length: MAX_WORKOUT_DAYS - MIN_WORKOUT_DAYS + 1 },
+  (_, index) => MIN_WORKOUT_DAYS + index,
+);
+
 /** Rest is spread over the week, so hard days don't pile up. */
 const SUGGESTED_REST_DAYS: Record<number, number[]> = {
   2: [1, 2, 4, 5, 6],

@@ -34,11 +34,14 @@ export function readStreak(today: Day) {
 }
 
 /** Without a plan, and without a goal of your own */
-const DEFAULT_WEEKLY_GOAL = 3;
+export const DEFAULT_WEEKLY_GOAL = 3;
+
+/** The workout days of your plan in the week of this day. Null without a plan. */
+export const getPlanGoal = (day: Day): number | null => goalOfWeek(getSchedule(db), day);
 
 /** Workouts to do in the week of this day: your own number, or else the workout days of your plan */
 export const getWeeklyGoal = (day: Day): number =>
-  getUser().weeklyGoal ?? goalOfWeek(getSchedule(db), day) ?? DEFAULT_WEEKLY_GOAL;
+  getUser().weeklyGoal ?? getPlanGoal(day) ?? DEFAULT_WEEKLY_GOAL;
 
 export type WeekGoal = { done: number; goal: number };
 
