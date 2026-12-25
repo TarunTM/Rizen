@@ -2,9 +2,14 @@ import {
   addDays,
   daysBetween,
   formatClock,
+  formatComingDay,
+  formatDate,
   formatDay,
   formatDuration,
+  formatLongDay,
   formatMoment,
+  formatMonth,
+  formatPastDay,
   formatTime,
   mondayOf,
   toDate,
@@ -55,6 +60,24 @@ describe('writing dates and times', () => {
   it('writes the day, with the year only if it is another one', () => {
     expect(formatDay('2026-05-17', '2026-12-26')).toBe('Sun 17 May');
     expect(formatDay('2025-05-17', '2026-12-26')).toBe('Sat 17 May 2025');
+  });
+
+  it('writes a day or a month in other ways', () => {
+    expect(formatDate('2026-09-07')).toBe('7 Sep');
+    expect(formatLongDay('2026-12-26')).toBe('Saturday 26 December');
+    expect(formatMonth('2026-12-26')).toBe('December 2026');
+  });
+
+  it('writes a day in the past', () => {
+    expect(formatPastDay('2026-12-26', '2026-12-26')).toBe('Today');
+    expect(formatPastDay('2026-12-25', '2026-12-26')).toBe('Yesterday');
+    expect(formatPastDay('2026-12-24', '2026-12-26')).toBe('Thu 24 Dec');
+  });
+
+  it('writes a day in the week ahead', () => {
+    expect(formatComingDay('2026-12-27', '2026-12-26')).toBe('tomorrow');
+    expect(formatComingDay('2026-12-28', '2026-12-26')).toBe('on Monday');
+    expect(formatComingDay('2027-01-01', '2026-12-31')).toBe('tomorrow');
   });
 
   it('writes the time with AM and PM', () => {

@@ -1,11 +1,27 @@
+import { WEEKDAYS } from '@/lib/week';
+
 /**
  * A calendar day in the user's own time zone: "2026-12-31". As text it has no time that could
  * shift it, and it sorts in the right order.
  */
 export type Day = string;
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+/** "December" becomes "Dec". */
+const short = (name = '') => name.slice(0, 3);
 
 const twoDigits = (value: number) => String(value).padStart(2, '0');
 
@@ -42,9 +58,37 @@ export function mondayOf(day: Day): Day {
 
 /** "Mon 17 May", and "Mon 17 May 2025" if it was another year. */
 export function formatDay(day: Day, today: Day): string {
+  const year = day.slice(0, 4) === today.slice(0, 4) ? '' : ` ${day.slice(0, 4)}`;
+  return `${short(WEEKDAYS[weekdayOf(day)])} ${formatDate(day)}${year}`;
+}
+
+/** A day in the past, on its own: "Today", "Yesterday", "Mon 17 May" */
+export function formatPastDay(day: Day, today: Day): string {
+  if (day === today) return 'Today';
+  return day === addDays(today, -1) ? 'Yesterday' : formatDay(day, today);
+}
+
+/** "17 May" */
+export function formatDate(day: Day): string {
   const date = toDate(day);
-  const year = day.slice(0, 4) === today.slice(0, 4) ? '' : ` ${date.getFullYear()}`;
-  return `${WEEKDAY_NAMES[weekdayOf(day)]} ${date.getDate()} ${MONTHS[date.getMonth()]}${year}`;
+  return `${date.getDate()} ${short(MONTHS[date.getMonth()])}`;
+}
+
+/** "Saturday 26 December" */
+export function formatLongDay(day: Day): string {
+  const date = toDate(day);
+  return `${WEEKDAYS[weekdayOf(day)]} ${date.getDate()} ${MONTHS[date.getMonth()]}`;
+}
+
+/** "December 2026" */
+export function formatMonth(day: Day): string {
+  const date = toDate(day);
+  return `${MONTHS[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+/** A day in the week ahead, for the middle of a sentence: "tomorrow", "on Monday" */
+export function formatComingDay(day: Day, today: Day): string {
+  return day === addDays(today, 1) ? 'tomorrow' : `on ${WEEKDAYS[weekdayOf(day)]}`;
 }
 
 /** "9:12 AM" */

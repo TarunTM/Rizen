@@ -7,17 +7,10 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { LoggedExercises } from '@/components/LoggedExercises';
-import { NotesField } from '@/components/NotesField';
-import { StarRating } from '@/components/StarRating';
-import { StatGrid } from '@/components/StatGrid';
-import {
-  getLoggedExercises,
-  getWorkout,
-  reviewWorkout,
-  type FullWorkout,
-} from '@/db/workouts';
-import { formatDay, formatDuration, toDay } from '@/lib/date';
-import { formatNumber, plural } from '@/lib/format';
+import { WorkoutNumbers } from '@/components/WorkoutNumbers';
+import { WorkoutReview } from '@/components/WorkoutReview';
+import { getLoggedExercises, getWorkout, type FullWorkout } from '@/db/workouts';
+import { formatDay, toDay } from '@/lib/date';
 import { colors, screenPadding, spacing } from '@/theme';
 
 /** What you see right after a workout. It is already saved, so leaving loses nothing. */
@@ -25,21 +18,13 @@ export default function SummaryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [workout] = useState(() => getWorkout(id));
 
-  return workout?.endedAt ? (
-    <Summary workout={workout} endedAt={workout.endedAt} />
-  ) : (
-    <Redirect href="/" />
-  );
+  return workout?.endedAt ? <Summary workout={workout} /> : <Redirect href="/" />;
 }
 
-function Summary({ workout, endedAt }: { workout: FullWorkout; endedAt: Date }) {
+function Summary({ workout }: { workout: FullWorkout }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [exercises] = useState(() => getLoggedExercises(workout));
-  const [rating, setRating] = useState(workout.rating);
-  const [notes, setNotes] = useState(workout.notes ?? '');
-
-  const records = exercises.filter((item) => item.records.length > 0).length;
 
   return (
     <KeyboardAvoidingView behavior="padding" style={[styles.page, { paddingTop: insets.top }]}>
@@ -53,18 +38,7 @@ function Summary({ workout, endedAt }: { workout: FullWorkout; endedAt: Date }) 
           </AppText>
         </View>
 
-        <StatGrid
-          stats={[
-            {
-              label: 'Duration',
-              value: formatDuration(endedAt.getTime() - workout.startedAt.getTime()),
-              color: 'info',
-            },
-            { label: 'Volume', value: `${formatNumber(workout.volume)} kg`, color: 'primary' },
-            { label: 'Sets', value: plural(workout.sets.length, 'set'), color: 'amber' },
-            { label: 'PRs', value: `${records} new`, color: 'flame' },
-          ]}
-        />
+        <WorkoutNumbers workout={workout} exercises={exercises} />
 
         <View style={styles.section}>
           <AppText variant="label" color="textSecondary">
@@ -80,27 +54,7 @@ function Summary({ workout, endedAt }: { workout: FullWorkout; endedAt: Date }) 
           ) : null}
         </View>
 
-        <View style={styles.section}>
-          <AppText variant="label" color="textSecondary">
-            How did it feel?
-          </AppText>
-          <StarRating
-            value={rating}
-            onChange={(value) => {
-              setRating(value);
-              reviewWorkout(workout.id, { rating: value });
-            }}
-          />
-          <NotesField
-            label="Notes"
-            placeholder="Notes for next time (optional)"
-            value={notes}
-            onChange={(text) => {
-              setNotes(text);
-              reviewWorkout(workout.id, { notes: text.trim() || null });
-            }}
-          />
-        </View>
+        <WorkoutReview workout={workout} />
       </ScrollView>
 
       <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, spacing.ml) }]}>

@@ -25,6 +25,13 @@ export const typography = {
     letterSpacing: -0.11,
     fontVariant: ['tabular-nums'],
   },
+  /** Numbers next to each other on a card */
+  statSmall: {
+    fontFamily: fonts.black,
+    fontSize: 18,
+    lineHeight: 22,
+    fontVariant: ['tabular-nums'],
+  },
   /** Title of a page you opened: "New Plan" */
   heading: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 22, letterSpacing: -0.05 },
   /** Card titles and main buttons */
