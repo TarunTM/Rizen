@@ -7,8 +7,10 @@
 import { relations, sql } from 'drizzle-orm';
 import { index, integer, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
 
-// Not '@/lib/muscles': the tool that writes the migrations doesn't know our short paths.
+// Not '@/lib/…': the tool that writes the migrations doesn't know our short paths.
+import type { BadgeId } from '../lib/badges';
 import { MUSCLES } from '../lib/muscles';
+import type { XpPart } from '../lib/xp';
 
 /** Random text ids, not 1, 2, 3: rows made offline on two phones can sync later without clashing. */
 const id = () =>
@@ -202,7 +204,10 @@ export const workouts = sqliteTable(
     restStartedAt: integer('rest_started_at', { mode: 'timestamp_ms' }),
     restEndsAt: integer('rest_ends_at', { mode: 'timestamp_ms' }),
     volume: real('volume').notNull().default(0),
+    /** All of `xpParts` together */
     xp: integer('xp').notNull().default(0),
+    /** What you got XP for. Empty: not worked out yet. See rewards.ts. */
+    xpParts: text('xp_parts', { mode: 'json' }).$type<XpPart[]>(),
     isComeback: integer('is_comeback', { mode: 'boolean' }).notNull().default(false),
     rating: integer('rating'),
     notes: text('notes'),
@@ -264,7 +269,8 @@ export const streakState = sqliteTable('streak_state', {
   lastEvaluatedDate: text('last_evaluated_date'),
 });
 
+/** One row for each badge you earned. Their names and rules are in lib/badges.ts. */
 export const userBadges = sqliteTable('user_badges', {
-  badgeId: text('badge_id').primaryKey(),
+  badgeId: text('badge_id').$type<BadgeId>().primaryKey(),
   unlockedAt: integer('unlocked_at', { mode: 'timestamp_ms' }).notNull(),
 });

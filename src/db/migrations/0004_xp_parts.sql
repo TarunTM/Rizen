@@ -1,0 +1,1 @@
+ALTER TABLE `workouts` ADD `xp_parts` text;

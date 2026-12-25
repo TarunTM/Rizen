@@ -29,6 +29,13 @@
       "when": 1798236622981,
       "tag": "0003_streak_and_reminders",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798238725461,
+      "tag": "0004_xp_parts",
+      "breakpoints": true
     }
   ]
 }

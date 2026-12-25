@@ -1,4 +1,17 @@
-import { and, asc, between, count, desc, eq, gte, isNotNull, lt, min, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  between,
+  count,
+  desc,
+  eq,
+  gte,
+  isNotNull,
+  isNull,
+  lt,
+  min,
+  sql,
+} from 'drizzle-orm';
 
 import { db } from '@/db/client';
 import { exercises, sets, workouts, type Exercise } from '@/db/schema';
@@ -19,6 +32,8 @@ const selectSummaries = () =>
       startedAt: workouts.startedAt,
       endedAt: workouts.endedAt,
       volume: workouts.volume,
+      xp: workouts.xp,
+      isComeback: workouts.isComeback,
       sets: count(sets.id),
       // An exercise counts once, however many of its sets were a record.
       records: sql<number>`count(DISTINCT CASE WHEN ${sets.isPr} THEN ${sets.exerciseId} END)`,
@@ -53,6 +68,14 @@ export function getLastWorkout(): WorkoutSummary | undefined {
   return selectSummaries().where(isFinished).limit(1).get();
 }
 
+/** Finished workouts that still have to get their XP, the oldest first */
+export function getWorkoutsWithoutXp(): WorkoutSummary[] {
+  return selectSummaries()
+    .where(and(isFinished, isNull(workouts.xpParts)))
+    .all()
+    .reverse();
+}
+
 /** The same day of your plan, the time before. A workout without a plan has nothing to compare. */
 export function getTimeBefore({
   planDayId,
@@ -64,7 +87,6 @@ export function getTimeBefore({
     .limit(1)
     .get();
 }
-
 
 /** The muscles you trained, the one with the most sets first */
 export function getMusclesOf(workoutId: string): Muscle[] {
@@ -106,6 +128,31 @@ export function getRecentRecords(limit: number): RecentRecord[] {
     latest.set(exercise.id, { exercise, set: { weight, reps: reps ?? 0 }, date, workoutId });
   }
   return [...latest.values()].slice(0, limit);
+}
+
+/** Everything you ever did, in numbers */
+export function getLifetime() {
+  const totals = db
+    .select({
+      workouts: count(),
+      comebacks: sql<number>`coalesce(sum(${workouts.isComeback}), 0)`,
+      durationMs: sql<number>`coalesce(sum(${workouts.endedAt} - ${workouts.startedAt}), 0)`,
+      volume: sql<number>`coalesce(sum(${workouts.volume}), 0)`,
+    })
+    .from(workouts)
+    .where(isFinished)
+    .get()!;
+  const logged = db
+    .select({
+      sets: count(),
+      // Records in the same exercise count again in another workout, but not twice in the same one.
+      records: sql<number>`count(DISTINCT CASE WHEN ${sets.isPr} THEN ${sets.workoutId} || ${sets.exerciseId} END)`,
+    })
+    .from(sets)
+    .innerJoin(workouts, eq(sets.workoutId, workouts.id))
+    .where(isFinished)
+    .get()!;
+  return { ...totals, ...logged };
 }
 
 export type WeekVolume = { monday: Day; volume: number };

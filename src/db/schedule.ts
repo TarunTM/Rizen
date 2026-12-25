@@ -36,6 +36,10 @@ export function readStreak(today: Day) {
 /** Without a plan, and without a goal of your own */
 const DEFAULT_WEEKLY_GOAL = 3;
 
+/** Workouts to do in the week of this day: your own number, or else the workout days of your plan */
+export const getWeeklyGoal = (day: Day): number =>
+  getUser().weeklyGoal ?? goalOfWeek(getSchedule(db), day) ?? DEFAULT_WEEKLY_GOAL;
+
 export type WeekGoal = { done: number; goal: number };
 
 /** Workouts from Monday to Sunday. Each finished one counts, also without a plan. */
@@ -48,8 +52,7 @@ export function readWeekGoal(today: Day): WeekGoal {
       and(isNotNull(workouts.endedAt), between(workouts.date, monday, addDays(monday, 6))),
     )
     .get()!.count;
-  const goal = getUser().weeklyGoal ?? goalOfWeek(getSchedule(db), today) ?? DEFAULT_WEEKLY_GOAL;
-  return { done, goal };
+  return { done, goal: getWeeklyGoal(today) };
 }
 
 const isSame = (a: number[] | null, b: number[] | null) =>

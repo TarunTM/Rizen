@@ -9,6 +9,7 @@ import {
   saveSession,
   toSessionExercise,
 } from '@/db/workouts';
+import { updateRewards } from '@/db/rewards';
 import type { Exercise } from '@/db/schema';
 import { readToday } from '@/db/today';
 import { trimForComeback } from '@/lib/comeback';
@@ -147,6 +148,7 @@ export function finishSession(): string | null {
     return null;
   }
   open(null);
+  updateRewards();
   return session.id;
 }
 

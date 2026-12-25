@@ -2,6 +2,7 @@ import { migrate } from 'drizzle-orm/expo-sqlite/migrator';
 
 import { db, sqlite } from '@/db/client';
 import migrations from '@/db/migrations';
+import { updateRewards } from '@/db/rewards';
 import { updateSchedule } from '@/db/schedule';
 import { seedLibrary } from '@/db/seed';
 import { createUser } from '@/db/user';
@@ -24,4 +25,6 @@ export async function prepareDatabase() {
   seedLibrary();
   // For a plan picked in an older version of the app, which didn't note its rest days yet.
   db.transaction((tx) => updateSchedule(tx));
+  // For workouts from before the app knew XP, or if something went wrong last time.
+  updateRewards();
 }

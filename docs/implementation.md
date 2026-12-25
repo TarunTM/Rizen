@@ -42,7 +42,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] Local notifications: reminder, missed-day nudge (max 1/day)
 
 ## Phase 5 — XP, levels, badges (~1 week)
-- [ ] `xp.ts` + tests (values, anti-cheat, level curve)
+- [x] `xp.ts` + tests (values, anti-cheat, level curve)
 - [ ] XP + level bar on summary and Profile
 - [ ] 8 badges + unlock logic; inline unlock on summary
 - [ ] Profile: lifetime stats, best streak, badges with progress, all-time PRs, settings
@@ -72,7 +72,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 | plan_days | plan_id, day_index, name |
 | plan_exercises | plan_day_id, exercise_id, position, rest_sec |
 | plan_sets | plan_exercise_id, set_no, reps, weight (one row per set) |
-| workouts | id, plan_day_id, date, started_at, ended_at, rest_started_at, rest_ends_at, volume, xp, is_comeback, rating, notes |
+| workouts | id, plan_day_id, date, started_at, ended_at, rest_started_at, rest_ends_at, volume, xp, xp_parts (what it was for), is_comeback, rating, notes |
 | sets | workout_id, exercise_id, position, set_no, weight, reps, done, done_at, rest_sec, is_pr |
 | streak_state | current, best, freezes, last_evaluated_date (empty until Phase 6, see learnings) |
 | user_badges | badge_id, unlocked_at |
