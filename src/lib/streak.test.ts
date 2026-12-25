@@ -111,7 +111,7 @@ describe('swap day', () => {
     expect(freezes).toBe(1);
   });
 
-  it('gives every missed workout a rest day of its own', () => {
+  it('makes up for one workout on each rest day', () => {
     // Train from Monday to Friday. Tuesday and Thursday were missed.
     const schedule = [{ from: at(0), restDays: [5, 6] }];
     expect(streakOn(5, [0, 2, 4], schedule).open).toEqual({ missed: at(1), catchUp: at(5) });
@@ -119,13 +119,33 @@ describe('swap day', () => {
     expect(streakOn(6, [0, 2, 4, 5, 6], schedule)).toMatchObject({ current: 7, open: null });
   });
 
+  it('can be any of the rest days in a row, but not later', () => {
+    const schedule = [{ from: at(0), restDays: [5, 6] }];
+    // Friday was missed, and nothing happened on Saturday. Sunday is just as good.
+    const week = [0, 1, 2, 3];
+    expect(streakOn(6, week, schedule).open).toEqual({ missed: at(4), catchUp: at(6) });
+    expect(streakOn(6, [...week, 6], schedule).current).toBe(7);
+    expect(streakOn(7, week, schedule)).toMatchObject({ current: 0, best: 5, open: null });
+  });
+
   it('goes on with what came after the miss if the streak ends', () => {
     const schedule = [{ from: at(0), restDays: [5, 6] }];
-    // Tuesday was missed and Saturday wasn't used. Wednesday to Friday are a new streak.
-    const { current, best, days } = streakOn(6, [0, 2, 3, 4], schedule);
+    // Tuesday was missed and the weekend wasn't used. Wednesday to Sunday are a new streak.
+    const { current, best, days } = streakOn(7, [0, 2, 3, 4], schedule);
     expect(days.get(at(1))).toBe('missed');
     expect(current).toBe(5);
     expect(best).toBe(5);
+  });
+
+  it('ends the streak as soon as there are more missed workouts than rest days', () => {
+    // Rest only on Sunday. Tuesday and Thursday were missed: Sunday can make up for one of them.
+    const schedule = [{ from: at(0), restDays: [6] }];
+    expect(streakOn(3, [0, 2], schedule)).toMatchObject({ current: 2, open: { missed: at(1) } });
+    const { current, open, days } = streakOn(4, [0, 2], schedule);
+    expect(days.get(at(1))).toBe('missed');
+    // Wednesday started a new streak, and that one can still be kept on Sunday.
+    expect(current).toBe(1);
+    expect(open).toEqual({ missed: at(3), catchUp: at(6) });
   });
 
   it('forgets a second miss if no workout came between them', () => {
@@ -168,6 +188,31 @@ describe('freezes', () => {
     expect(streakOn(10, [...fullWeek, 7])).toMatchObject({ current: 9, freezes: 1 });
   });
 
+  it('covers what the rest day can not', () => {
+    // Rest only on Sunday, with one freeze. In the second week, Tuesday and Thursday were missed.
+    const schedule = [{ from: at(0), restDays: [6] }];
+    const trained = [0, 1, 2, 3, 4, 5, 7, 9, 11, 12];
+    expect(streakOn(13, trained, schedule)).toMatchObject({
+      current: 11,
+      freezes: 1,
+      open: { missed: at(8), catchUp: at(13) },
+    });
+    const { days, ...after } = streakOn(13, [...trained, 13], schedule);
+    expect(after).toMatchObject({ current: 13, freezes: 0, open: null });
+    expect([days.get(at(8)), days.get(at(10))]).toEqual(['made up', 'frozen']);
+  });
+
+  it('does not keep a streak alive for weeks', () => {
+    // Rest only on Sunday. Two full weeks, then Monday to Thursday, and then nothing any more.
+    const schedule = [{ from: at(0), restDays: [6] }];
+    const trained = [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17];
+    // Friday and Saturday took both freezes.
+    expect(streakOn(21, trained, schedule)).toMatchObject({ current: 19, freezes: 0 });
+    // One missed Monday can wait for Sunday. With Tuesday too, it is over.
+    expect(streakOn(22, trained, schedule).current).toBe(19);
+    expect(streakOn(23, trained, schedule)).toMatchObject({ current: 0, best: 19 });
+  });
+
   it('gives no new one for a week with a frozen day', () => {
     expect(streakOn(13, [...fullWeek, 7, 11]).freezes).toBe(0);
   });
@@ -176,8 +221,9 @@ describe('freezes', () => {
     const { current, best, freezes } = streakOn(21, [...fullWeek, 7, 9, 11]);
     expect(freezes).toBe(0);
     expect(current).toBe(0);
-    // 14 days, then the two rest days after the two frozen workouts
-    expect(best).toBe(16);
+    // 14 days, then the rest days after both frozen workouts. Friday was missed too, but Saturday
+    // still counted, because a workout on Sunday could have saved it.
+    expect(best).toBe(17);
   });
 });
 

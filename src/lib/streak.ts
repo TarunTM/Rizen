@@ -56,40 +56,44 @@ const isOnPlan = (result: DayResult | undefined) =>
  * - Each day on plan adds one: a workout on a workout day, or rest on a rest day.
  * - A streak starts with a workout. Resting alone doesn't start one.
  * - Swap day: a missed workout stays open until your next rest day. Train then, and both count.
+ *   With more rest days in a row, any of them will do. Each one makes up for one workout.
  * - Otherwise a freeze is used by itself. Without one, the streak ends on the day you missed.
  */
 export function getStreak(schedule: Schedule, trained: ReadonlySet<Day>, today: Day): Streak {
   const days = new Map<Day, DayResult>();
   /** Every day since the current streak started */
   let run: Day[] = [];
+  /** The days on plan in it */
+  let current = 0;
   /** Missed workouts you can still make up for, the oldest first */
   let open: Day[] = [];
   let best = 0;
   let freezes = 0;
   const rewardedWeeks = new Set<Day>();
 
-  const countOnPlan = (list: Day[]) => list.filter((day) => isOnPlan(days.get(day))).length;
-
-  /** The rest day to make up for this workout has passed. */
-  const closeMiss = (missed: Day) => {
-    if (freezes > 0) {
-      freezes -= 1;
-      days.set(missed, 'frozen');
-      return;
-    }
-    // The streak ended that day. The next workout after it may already have started a new one.
+  const endStreakOn = (missed: Day) => {
     days.set(missed, 'missed');
-    const end = run.indexOf(missed);
-    best = Math.max(best, countOnPlan(run.slice(0, end)));
-    const after = run.slice(end + 1);
+    // The next workout after it may already have started a new streak.
+    const after = run.slice(run.indexOf(missed) + 1);
     const start = after.findIndex((day) => days.get(day) === 'trained');
     run = start < 0 ? [] : after.slice(start);
+    current = run.filter((day) => isOnPlan(days.get(day))).length;
     // What you missed before that new start belongs to no streak.
     open = open.filter((day) => {
       if (run.includes(day)) return true;
       days.set(day, 'missed');
       return false;
     });
+  };
+
+  /** Decides about missed workouts, as soon as it is certain how they end. */
+  const settle = (day: Day) => {
+    const restDays = restDaysToCatchUp(schedule, day).length;
+    while (open.length > restDays + freezes) endStreakOn(open.shift()!);
+    if (restDays > 0) return;
+    for (const missed of open) days.set(missed, 'frozen');
+    freezes -= open.length;
+    open = [];
   };
 
   /** A freeze for a week with all seven days on plan. After a swap, that can also be a bit later. */
@@ -109,48 +113,58 @@ export function getStreak(schedule: Schedule, trained: ReadonlySet<Day>, today: 
       const missed = rests ? open.shift() : undefined;
       days.set(day, 'trained');
       run.push(day);
+      current += 1;
       if (missed) {
         days.set(missed, 'made up');
+        current += 1;
         rewardWeek(mondayOf(missed));
       }
+    } else if (day === today && (!rests || open.length > 0)) {
+      // There is still time for a workout, so nothing is decided yet.
+      break;
     } else if (rests) {
-      if (open.length > 0) {
-        // Today you can still make up for it, so nothing is decided yet.
-        if (day === today) break;
-        closeMiss(open.shift()!);
-      }
       days.set(day, 'rest');
-      if (run.length > 0) run.push(day);
-    } else if (day < today) {
       if (run.length > 0) {
-        days.set(day, 'open');
-        open.push(day);
         run.push(day);
-      } else {
-        days.set(day, 'missed');
+        current += 1;
       }
+    } else if (run.length > 0) {
+      days.set(day, 'open');
+      open.push(day);
+      run.push(day);
+    } else {
+      days.set(day, 'missed');
     }
     rewardWeek(mondayOf(day));
+    settle(day);
+    // The highest number you ever saw. It never goes down again.
+    best = Math.max(best, current);
   }
 
-  const current = countOnPlan(run);
-  const catchUp = open.length > 0 ? nextRestDay(schedule, trained, today) : null;
+  const isOpenToday = isRestDay(schedule, today) && !trained.has(today);
+  const catchUp = isOpenToday ? today : restDaysToCatchUp(schedule, today)[0];
   return {
     current,
-    best: Math.max(best, current),
+    best,
     freezes,
-    open: catchUp ? { missed: open[0]!, catchUp } : null,
+    open: open[0] && catchUp ? { missed: open[0], catchUp } : null,
     days,
   };
 }
 
-/** The first rest day from today on. If you already trained on it, the one after that. */
-function nextRestDay(schedule: Schedule, trained: ReadonlySet<Day>, today: Day): Day | null {
-  for (let i = 0; i < 14; i++) {
-    const day = addDays(today, i);
-    if (isRestDay(schedule, day) && !trained.has(day)) return day;
+/**
+ * After this day, the rest days on which you can make up for a missed workout: the next ones in a
+ * row. The workout day after them starts a new round.
+ */
+function restDaysToCatchUp(schedule: Schedule, after: Day): Day[] {
+  let day = addDays(after, 1);
+  if (!isRestDay(schedule, after)) {
+    for (let i = 0; i < 6 && !isRestDay(schedule, day); i++) day = addDays(day, 1);
   }
-  return null;
+  const restDays: Day[] = [];
+  // Every plan has at least 2 workout days a week, so this always ends.
+  for (; isRestDay(schedule, day); day = addDays(day, 1)) restDays.push(day);
+  return restDays;
 }
 
 // ───────────────────────── The week ─────────────────────────
@@ -195,8 +209,8 @@ const COMEBACK_AFTER_DAYS = 3;
 
 /**
  * Is it time for a shorter workout to get back in? Yes if your last workout was 3 or more days ago
- * and you missed one since: on some plans, 3 days off are just as planned. After a broken streak
- * both are always true.
+ * and you missed one since: on some plans, 3 days off are just as planned. If your streak ended
+ * and you haven't trained since, both are always true.
  */
 export function needsComeback({ days }: Streak, lastTrained: Day | null, today: Day): boolean {
   if (lastTrained === null || daysBetween(lastTrained, today) < COMEBACK_AFTER_DAYS) return false;
