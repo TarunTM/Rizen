@@ -35,15 +35,11 @@ describe('whatToDo', () => {
 
   test('on the rest day after a missed workout you can catch up', () => {
     // Trained on Monday and missed Wednesday.
-    expect(look('2026-12-10', [MONDAY]).todo).toBe('comeback');
+    expect(look('2026-12-10', [MONDAY]).todo).toBe('catch up');
     expect(look('2026-12-10', [MONDAY, '2026-12-09']).todo).toBe('rest');
-
-    // Tuesday to Thursday and Saturday, rest on Monday, Friday and Sunday: 2 days after a workout.
-    const other: Schedule = [{ from: MONDAY, restDays: [0, 4, 6] }];
-    expect(look('2026-12-11', ['2026-12-08', '2026-12-09'], other).todo).toBe('catch up');
-    expect(
-      look('2026-12-11', ['2026-12-08', '2026-12-09', '2026-12-11'], other).todo,
-    ).toBe('done');
+    expect(look('2026-12-10', [MONDAY, '2026-12-10']).todo).toBe('done');
+    // Friday: the rest day has passed, and with it the streak.
+    expect(look('2026-12-11', [MONDAY]).todo).toBe('comeback');
   });
 
   test('after more than a few days off, a Comeback comes first', () => {

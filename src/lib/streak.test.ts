@@ -299,10 +299,20 @@ describe('needsComeback', () => {
     expect(comebackOn(2, [0])).toBe(false);
   });
 
-  it('comes 3 days after the last workout if you missed one', () => {
-    // Monday was the last workout, Wednesday was missed.
-    expect(comebackOn(2, [0])).toBe(false);
-    expect(comebackOn(3, [0])).toBe(true);
+  it('comes after 3 days without a workout, if one of them was missed', () => {
+    // Two full weeks give two freezes, so the streak goes on.
+    const twoWeeks = [0, 2, 4, 7, 9, 11, 14];
+    // The last workout was on Monday, and Wednesday was missed. On Thursday you can catch up.
+    expect(comebackOn(17, twoWeeks)).toBe(false);
+    expect(comebackOn(18, twoWeeks)).toBe(true);
+    expect(streakOn(18, twoWeeks).current).toBeGreaterThan(0);
+  });
+
+  it('comes sooner if the streak ended', () => {
+    // Rest on Wednesday and Sunday. Tuesday was missed, and Wednesday wasn't used.
+    const schedule = [{ from: at(0), restDays: [2, 6] }];
+    expect(comebackOn(2, [0], schedule)).toBe(false);
+    expect(comebackOn(3, [0], schedule)).toBe(true);
   });
 
   it('comes whenever the streak ended', () => {
@@ -317,11 +327,6 @@ describe('needsComeback', () => {
         }
       }
     }
-  });
-
-  it('also comes if a freeze saved the streak', () => {
-    expect(streakOn(11, [0, 2, 4, 7]).current).toBeGreaterThan(0);
-    expect(comebackOn(11, [0, 2, 4, 7])).toBe(true);
   });
 
   it('does not come if the days off were planned', () => {

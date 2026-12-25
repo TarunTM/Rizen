@@ -46,7 +46,7 @@ export function isRestDay(schedule: Schedule, day: Day): boolean {
 }
 
 /** These add one to the streak. A frozen day only keeps it alive. */
-const isOnPlan = (result: DayResult | undefined) =>
+export const isOnPlan = (result: DayResult | undefined) =>
   result === 'trained' || result === 'rest' || result === 'made up';
 
 /**
@@ -205,19 +205,21 @@ export function getWeekDays(
 
 // ───────────────────────── Comeback ─────────────────────────
 
+/** Whole days without a workout */
 const COMEBACK_AFTER_DAYS = 3;
 
 /**
- * Is it time for a shorter workout to get back in? Yes if your last workout was 3 or more days ago
- * and you missed one since: on some plans, 3 days off are just as planned. If your streak ended
- * and you haven't trained since, both are always true.
+ * Is it time for a shorter workout to get back in? Yes if your streak ended and you haven't trained
+ * since. Also after 3 days without a workout, unless all of them were planned rest days.
  */
 export function needsComeback({ days }: Streak, lastTrained: Day | null, today: Day): boolean {
-  if (lastTrained === null || daysBetween(lastTrained, today) < COMEBACK_AFTER_DAYS) return false;
+  if (lastTrained === null) return false;
 
-  for (let day = addDays(lastTrained, 1); day < today; day = addDays(day, 1)) {
-    const result = days.get(day);
-    if (result && !isOnPlan(result)) return true;
-  }
-  return false;
+  const daysOff = Math.max(daysBetween(lastTrained, today) - 1, 0);
+  const results = Array.from({ length: daysOff }, (_, i) => days.get(addDays(lastTrained, i + 1)));
+  if (results.includes('missed')) return true;
+  return (
+    daysOff >= COMEBACK_AFTER_DAYS &&
+    results.some((result) => result !== undefined && !isOnPlan(result))
+  );
 }
