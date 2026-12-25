@@ -9,3 +9,5 @@ Things learned while building. Claude Code adds a line after any surprise, bug o
 | 2026-12-26 | `overrides` in `package.json` pins `react-dom` to the same version as `react`. Expo Router pulls it in for web, npm picked a newer one, and every install after that failed. When upgrading Expo, change it to match `react`. |
 | 2026-12-26 | `textTertiary` is only 3.3:1 on our background (readable text needs 4.5:1), so it is for hints and disabled items only. Inactive tabs use `textSecondary`, although Figma shows them fainter. |
 | 2026-12-26 | Import icons and fonts one at a time (`lucide-react-native/icons/house`, `@expo-google-fonts/inter/700Bold`). Importing from the package root loads every icon and all 18 font files. |
+| 2026-12-26 | Two text styles are not in `design-system.md`: `button` (15 / 700) and `caption` (12 / 600, normal case), for button labels and tab names. The 40-high chip and the 1.5 outline come from Figma. Add them to the design system if you agree. |
+| 2026-12-26 | New page and TypeScript says its link is wrong? The list of pages is generated. `npm run typecheck` refreshes it first; so does starting the app. |

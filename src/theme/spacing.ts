@@ -25,6 +25,9 @@ export const size = {
   /** Smallest area a thumb can hit reliably. Nothing tappable goes below this. */
   tapTarget: 48,
   buttonHeight: 52,
+  chipHeight: 40,
+  /** Line around secondary buttons and selected chips */
+  outline: 1.5,
   icon: 24,
   iconSmall: 20,
 } as const;

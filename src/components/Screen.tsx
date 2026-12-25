@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { BottomTabBarHeightContext } from 'expo-router/js-tabs';
+import { use, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,16 +11,24 @@ type ScreenProps = {
   contentStyle?: StyleProp<ViewStyle>;
 };
 
-/** Page frame: dark background, standard padding, clear of the status bar. Scrolls when needed. */
+/**
+ * Page frame: dark background and standard padding. Scrolls when needed.
+ * Keeps content clear of the camera cut-out and of the phone's own navigation bar.
+ */
 export function Screen({ children, contentStyle }: ScreenProps) {
   const insets = useSafeAreaInsets();
+  // Our tab bar already leaves room for the phone's navigation bar. Pages without tabs add it here.
+  const insideTabs = use(BottomTabBarHeightContext) !== undefined;
 
   return (
     <ScrollView
       style={styles.scroll}
       contentContainerStyle={[
         styles.content,
-        { paddingTop: insets.top + spacing.md },
+        {
+          paddingTop: insets.top + spacing.md,
+          paddingBottom: spacing.xl + (insideTabs ? 0 : insets.bottom),
+        },
         contentStyle,
       ]}
     >
@@ -37,6 +46,5 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     gap: spacing.md,
     paddingHorizontal: screenPadding,
-    paddingBottom: spacing.xl,
   },
 });
