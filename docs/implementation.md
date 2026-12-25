@@ -44,7 +44,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 ## Phase 5 — XP, levels, badges (~1 week)
 - [x] `xp.ts` + tests (values, anti-cheat, level curve)
 - [ ] XP + level bar on summary and Profile
-- [ ] 8 badges + unlock logic; inline unlock on summary
+- [x] 8 badges + unlock logic; inline unlock on summary
 - [ ] Profile: lifetime stats, best streak, badges with progress, all-time PRs, settings
 
 ## Phase 6 — Auth, sync, basic Groups (~1.5–2 weeks)

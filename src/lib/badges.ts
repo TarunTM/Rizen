@@ -14,8 +14,8 @@ export type BadgeNumbers = {
 type BadgeRule = {
   id: string;
   name: string;
-  /** What to do for it, and what you did once you have it */
-  task: string;
+  /** What it takes. As a fact, so it reads well before and after you have it. */
+  text: string;
   counts: keyof BadgeNumbers;
   goal: number;
 };
@@ -25,50 +25,56 @@ export const BADGES = [
   {
     id: 'first-rep',
     name: 'First Rep',
-    task: 'Finish your first workout',
+    text: 'First workout completed',
     counts: 'workouts',
     goal: 1,
   },
   {
     id: 'week-one',
     name: 'Week One',
-    task: 'Reach your weekly goal for the first time',
+    text: 'First weekly goal reached',
     counts: 'weeklyGoals',
     goal: 1,
   },
   {
     id: 'iron-habit',
     name: 'Iron Habit',
-    task: 'Keep a streak of 30 days',
+    text: '30-day streak',
     counts: 'bestStreak',
     goal: 30,
   },
   {
     id: 'comeback-kid',
     name: 'Comeback Kid',
-    task: 'Finish your first Comeback workout',
+    text: 'First Comeback completed',
     counts: 'comebacks',
     goal: 1,
   },
   {
     id: 'pr-hunter',
     name: 'PR Hunter',
-    task: 'Set your first personal record',
+    text: 'First personal record',
     counts: 'records',
     goal: 1,
   },
-  { id: 'ten-down', name: 'Ten Down', task: 'Finish 10 workouts', counts: 'workouts', goal: 10 },
+  {
+    id: 'ten-down',
+    name: 'Ten Down',
+    text: '10 workouts completed',
+    counts: 'workouts',
+    goal: 10,
+  },
   {
     id: 'fifty-strong',
     name: 'Fifty Strong',
-    task: 'Finish 50 workouts',
+    text: '50 workouts completed',
     counts: 'workouts',
     goal: 50,
   },
   {
     id: 'crew-starter',
     name: 'Crew Starter',
-    task: 'Create or join a group',
+    text: 'First group created or joined',
     counts: 'groups',
     goal: 1,
   },

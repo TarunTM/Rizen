@@ -7,8 +7,14 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { LoggedExercises } from '@/components/LoggedExercises';
+import { NewBadges } from '@/components/NewBadges';
+import { SummaryProgress } from '@/components/SummaryProgress';
 import { WorkoutNumbers } from '@/components/WorkoutNumbers';
 import { WorkoutReview } from '@/components/WorkoutReview';
+import { XpCard } from '@/components/XpCard';
+import { getNewBadges } from '@/db/rewards';
+import { readWeekGoal } from '@/db/schedule';
+import { getUser } from '@/db/user';
 import { getLoggedExercises, getWorkout, type FullWorkout } from '@/db/workouts';
 import { formatDay, toDay } from '@/lib/date';
 import { colors, screenPadding, spacing } from '@/theme';
@@ -21,10 +27,17 @@ export default function SummaryScreen() {
   return workout?.endedAt ? <Summary workout={workout} /> : <Redirect href="/" />;
 }
 
+const readSummary = (workout: FullWorkout) => ({
+  exercises: getLoggedExercises(workout),
+  badges: getNewBadges(workout),
+  lifetimeXp: getUser().xp,
+  week: readWeekGoal(workout.date),
+});
+
 function Summary({ workout }: { workout: FullWorkout }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const [exercises] = useState(() => getLoggedExercises(workout));
+  const [{ exercises, badges, lifetimeXp, week }] = useState(() => readSummary(workout));
 
   return (
     <KeyboardAvoidingView behavior="padding" style={[styles.page, { paddingTop: insets.top }]}>
@@ -39,6 +52,9 @@ function Summary({ workout }: { workout: FullWorkout }) {
         </View>
 
         <WorkoutNumbers workout={workout} exercises={exercises} />
+        {badges.length > 0 ? <NewBadges badges={badges} /> : null}
+        <XpCard parts={workout.xpParts ?? []} />
+        <SummaryProgress lifetimeXp={lifetimeXp} earned={workout.xp} week={week} />
 
         <View style={styles.section}>
           <AppText variant="label" color="textSecondary">

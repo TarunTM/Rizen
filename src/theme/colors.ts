@@ -45,6 +45,9 @@ export const colors = {
   /** Bars of a chart that aren't the one you look at. Just light enough to see on a card (3:1). */
   chartMuted: '#647089',
 
+  /** The disc behind the icon of a badge */
+  badgeDisc: '#050C14',
+
   /** Bottom navigation */
   navBar: '#10141F',
   /** The Record sheet, a little darker than a card so the workout card stands out */

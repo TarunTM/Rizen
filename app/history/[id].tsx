@@ -32,6 +32,7 @@ function PastWorkout({ workout }: { workout: FullWorkout }) {
           </AppText>
           <AppText color="textSecondary">
             {formatDay(workout.date, toDay(new Date()))} · {formatTime(workout.startedAt)}
+            {workout.xp > 0 ? ` · +${workout.xp} XP` : ''}
           </AppText>
           {workout.isComeback ? (
             <View style={styles.tag}>

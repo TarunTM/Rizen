@@ -1,4 +1,5 @@
 import Clock from 'lucide-react-native/icons/clock';
+import Zap from 'lucide-react-native/icons/zap';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -17,12 +18,14 @@ type WorkoutCardProps = {
   text?: string;
   /** Leave them out on a day without a workout. */
   exercises?: { exercise: { name: string }; restSec: number; sets: unknown[] }[];
+  /** What you get for finishing it */
+  xp?: number;
   /** Below the facts: the progress of your week, or the Start button */
   children?: ReactNode;
 };
 
 /** The big card on Home and Record: what you do next, and how long it takes. */
-export function WorkoutCard({ label, title, text, exercises, children }: WorkoutCardProps) {
+export function WorkoutCard({ label, title, text, exercises, xp, children }: WorkoutCardProps) {
   const description = text ?? (exercises && describe(exercises));
 
   return (
@@ -48,6 +51,15 @@ export function WorkoutCard({ label, title, text, exercises, children }: Workout
             <PlansIcon size={ICON_SIZE} color={colors.textSecondary} />
             <AppText variant="captionStrong">{plural(exercises.length, 'Exercise')}</AppText>
           </View>
+          {xp ? (
+            <>
+              <View style={styles.line} />
+              <View style={styles.fact}>
+                <Zap size={ICON_SIZE} color={colors.textSecondary} fill={colors.textSecondary} />
+                <AppText variant="captionStrong">+{xp} XP</AppText>
+              </View>
+            </>
+          ) : null}
         </View>
       ) : null}
 

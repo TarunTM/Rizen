@@ -27,7 +27,7 @@ export function LastWorkoutCard({
   today,
   onPress,
 }: LastWorkoutCardProps) {
-  const { name, date, startedAt, endedAt, volume, sets, records } = workout;
+  const { name, date, startedAt, endedAt, volume, sets, xp } = workout;
   const duration = (endedAt ?? startedAt).getTime() - startedAt.getTime();
   const trained = muscles.slice(0, 2).map(capitalize).join(' & ');
 
@@ -54,7 +54,7 @@ export function LastWorkoutCard({
         <Fact label="Time" value={formatClock(duration)} />
         <Fact label="Volume (kg)" value={formatNumber(volume)} />
         <Fact label="Sets" value={String(sets)} />
-        <Fact label="PRs" value={String(records)} />
+        <Fact label="XP" value={xp > 0 ? `+${xp}` : '0'} />
       </View>
 
       {before ? <Comparison volume={volume} before={before.volume} /> : null}

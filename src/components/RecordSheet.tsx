@@ -23,6 +23,7 @@ import { readToday } from '@/db/today';
 import { useBackButton } from '@/hooks/useBackButton';
 import { plural } from '@/lib/format';
 import { toPercent, toProgress } from '@/lib/progress';
+import { xpToEarn } from '@/lib/xp';
 import { startEmpty, startPlanned } from '@/stores/session';
 import { colors, radius, shadow, size, spacing } from '@/theme';
 
@@ -133,6 +134,7 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
                 label={isComeback ? 'Welcome back' : label}
                 title={next.day.name}
                 exercises={exercises}
+                xp={xpToEarn({ planned: true, comeback: isComeback })}
               >
                 <View style={styles.week}>
                   <ProgressBar progress={weekProgress} />

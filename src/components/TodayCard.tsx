@@ -8,6 +8,7 @@ import type { Today } from '@/db/today';
 import { formatComingDay, weekdayOf } from '@/lib/date';
 import { estimateMinutes, type Session } from '@/lib/session';
 import { WEEKDAYS } from '@/lib/week';
+import { xpToEarn } from '@/lib/xp';
 import { spacing } from '@/theme';
 
 type TodayCardProps = {
@@ -29,8 +30,14 @@ export function TodayCard({
   onChoosePlan,
 }: TodayCardProps) {
   if (session) {
+    const { name, planDayId, isComeback, exercises: started } = session;
     return (
-      <WorkoutCard label="In progress" title={session.name} exercises={session.exercises}>
+      <WorkoutCard
+        label="In progress"
+        title={name}
+        exercises={started}
+        xp={xpToEarn({ planned: planDayId !== null, comeback: isComeback })}
+      >
         <Button label="Resume Workout" icon={Play} solidIcon compact flat onPress={onStart} />
       </WorkoutCard>
     );
@@ -91,6 +98,7 @@ export function TodayCard({
         title="Welcome back"
         text={`Here’s a ${minutes}-min version of ${next.day.name}. ${catchUp}`}
         exercises={exercises}
+        xp={xpToEarn({ planned: true, comeback: true })}
       >
         <View style={styles.buttons}>
           <Button
@@ -113,6 +121,7 @@ export function TodayCard({
       title={next.day.name}
       text={catchUp || undefined}
       exercises={exercises}
+      xp={xpToEarn({ planned: true, comeback: false })}
     >
       <Button label="Start Workout" icon={Play} solidIcon compact flat onPress={onStart} />
     </WorkoutCard>

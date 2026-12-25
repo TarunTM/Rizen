@@ -10,6 +10,7 @@ import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { BadgePicture } from '@/components/BadgePicture';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
@@ -24,6 +25,7 @@ import { Tag } from '@/components/Tag';
 import { TextField } from '@/components/TextField';
 import { XPBar } from '@/components/XPBar';
 import { db } from '@/db/client';
+import { BADGES } from '@/lib/badges';
 import { spacing, typography, type TextVariant } from '@/theme';
 
 const MUSCLES = ['All', 'Chest', 'Back', 'Legs', 'Arms', 'Shoulders', 'Core'];
@@ -126,6 +128,17 @@ export default function GalleryScreen() {
         <Card outlined>
           <XPBar xp={3250} target={4500} />
         </Card>
+      </Section>
+
+      <Section title="Badges: earned, and halfway there">
+        <View style={styles.row}>
+          {BADGES.map(({ id }) => (
+            <BadgePicture key={id} id={id} earned />
+          ))}
+          {BADGES.map(({ id }) => (
+            <BadgePicture key={id} id={id} earned={false} progress={0.5} />
+          ))}
+        </View>
       </Section>
 
       <Section title="Text styles">

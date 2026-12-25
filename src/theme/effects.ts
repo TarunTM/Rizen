@@ -29,3 +29,19 @@ export const gradients = {
 } as const;
 
 export type GradientToken = keyof typeof gradients;
+
+/**
+ * Rings and icons of the badges, from top to bottom. The first four are measured from the badges in
+ * Figma, the others follow the same recipe with our own flame, amber and purple.
+ */
+export const badgeTones = {
+  silver: ['#F8F8F9', '#A9B3C0', '#676D75'],
+  green: ['#F0FBE5', '#79E686', '#429D56'],
+  lime: ['#F8FDE1', '#96EF4A', '#5DAF3C'],
+  blue: ['#DAF4F9', '#3A9FF3', '#235086'],
+  flame: ['#FFEDE4', '#FF6B35', '#A33D17'],
+  amber: ['#FFF4DB', '#E0A22A', '#8A6116'],
+  purple: ['#EFEBFF', '#7C5CFF', '#45309E'],
+} as const;
+
+export type BadgeTone = keyof typeof badgeTones;
