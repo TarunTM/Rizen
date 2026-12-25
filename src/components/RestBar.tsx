@@ -10,6 +10,7 @@ import { extendRest, nextSet, stopRest, type Session } from '@/lib/session';
 import { formatSet } from '@/lib/sets';
 import { askForNotifications, useNotificationAccess } from '@/notifications/setup';
 import { changeSession } from '@/stores/session';
+import { useUnits } from '@/stores/units';
 import { colors, radius, size, spacing } from '@/theme';
 
 type RestBarProps = {
@@ -22,6 +23,7 @@ type RestBarProps = {
 /** Counts down between two sets. Below the list, so you can already set up the next one. */
 export function RestBar({ rest, session, openId }: RestBarProps) {
   const now = useNow(250);
+  const units = useUnits();
   const canAsk = useNotificationAccess((state) => state.access === 'can ask');
 
   const left = Math.max(rest.endsAt - now, 0);
@@ -47,7 +49,7 @@ export function RestBar({ rest, session, openId }: RestBarProps) {
                 {next.item.exercise.name}
               </AppText>
               <AppText variant="caption" color="textSecondary" numberOfLines={1}>
-                Set {next.number} · {formatSet(next.set)}
+                Set {next.number} · {formatSet(next.set, units)}
               </AppText>
             </>
           ) : null}

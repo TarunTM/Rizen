@@ -7,6 +7,8 @@ import type { WorkoutSummary } from '@/db/history';
 import { formatClock, formatPastDay, type Day } from '@/lib/date';
 import { capitalize, formatNumber } from '@/lib/format';
 import type { Muscle } from '@/lib/muscles';
+import { formatVolume, toUnits } from '@/lib/units';
+import { useUnits } from '@/stores/units';
 import { colors, radius, size, spacing } from '@/theme';
 
 type LastWorkoutCardProps = {
@@ -27,6 +29,7 @@ export function LastWorkoutCard({
   today,
   onPress,
 }: LastWorkoutCardProps) {
+  const units = useUnits();
   const { name, date, startedAt, endedAt, volume, sets, xp } = workout;
   const duration = (endedAt ?? startedAt).getTime() - startedAt.getTime();
   const trained = muscles.slice(0, 2).map(capitalize).join(' & ');
@@ -52,7 +55,7 @@ export function LastWorkoutCard({
 
       <View style={styles.numbers}>
         <Fact label="Time" value={formatClock(duration)} />
-        <Fact label="Volume (kg)" value={formatNumber(volume)} />
+        <Fact label={`Volume (${units})`} value={formatNumber(toUnits(volume, units))} />
         <Fact label="Sets" value={String(sets)} />
         <Fact label="XP" value={xp > 0 ? `+${xp}` : '0'} />
       </View>
@@ -77,15 +80,16 @@ function Fact({ label, value }: { label: string; value: string }) {
 
 /** More is worth a cheer. Less is just a number: a lighter day is fine. */
 function Comparison({ volume, before }: { volume: number; before: number }) {
+  const units = useUnits();
   if (before === 0) return null;
-  const more = Math.round(volume - before);
-  return more > 0 ? (
+  const more = volume - before;
+  return Math.round(toUnits(more, units)) > 0 ? (
     <AppText variant="captionStrong" color="primary">
-      {formatNumber(more)} kg more than last time
+      {formatVolume(more, units)} more than last time
     </AppText>
   ) : (
     <AppText variant="caption" color="textSecondary">
-      Last time: {formatNumber(before)} kg
+      Last time: {formatVolume(before, units)}
     </AppText>
   );
 }

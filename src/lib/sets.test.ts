@@ -1,12 +1,5 @@
-import {
-  formatRest,
-  formatSet,
-  formatSets,
-  formatWeight,
-  parseReps,
-  parseWeight,
-  REST_OPTIONS,
-} from '@/lib/sets';
+import { formatRest, formatSet, formatSets, parseReps, REST_OPTIONS } from '@/lib/sets';
+import { parseWeight } from '@/lib/units';
 
 test('formatRest', () => {
   expect(REST_OPTIONS.map(formatRest)).toEqual([
@@ -21,8 +14,16 @@ test('formatRest', () => {
   expect(formatRest(0)).toBe('0 sec');
 });
 
-test('formatWeight leaves out decimals that say nothing', () => {
-  expect([60, 62.5, 1.25, 0.1 + 0.2].map(formatWeight)).toEqual(['60', '62.5', '1.25', '0.3']);
+describe('formatSet', () => {
+  it('writes one set, with or without weight', () => {
+    expect(formatSet({ weight: 62.5, reps: 8 }, 'kg')).toBe('62.5 kg × 8');
+    expect(formatSet({ weight: null, reps: 12 }, 'kg')).toBe('12 reps');
+  });
+
+  it('writes pounds if you prefer those', () => {
+    expect(formatSet({ weight: 60, reps: 8 }, 'lb')).toBe('132.3 lb × 8');
+    expect(formatSet({ weight: null, reps: 12 }, 'lb')).toBe('12 reps');
+  });
 });
 
 describe('formatSets', () => {
@@ -38,7 +39,20 @@ describe('formatSets', () => {
     ['2 × 5 · 100 kg', sets([5, null], [5, 100])],
     ['1 × 30', sets([30, null])],
   ])('%s', (expected, list) => {
-    expect(formatSets(list)).toBe(expected);
+    expect(formatSets(list, 'kg')).toBe(expected);
+  });
+
+  it('writes pounds if you prefer those', () => {
+    const lb = (text: string) => parseWeight(text, 'lb')!;
+    expect(formatSets(sets([10, lb('135')], [8, lb('155')]), 'lb')).toBe('2 × 8–10 · 135–155 lb');
+    expect(formatSets(sets([10, null]), 'lb')).toBe('1 × 10');
+  });
+
+  it('shows one weight if two of them read the same', () => {
+    // The first one was typed in kg, the second one in lb.
+    expect(formatSets(sets([10, 60], [10, parseWeight('132.3', 'lb')!]), 'lb')).toBe(
+      '2 × 10 · 132.3 lb',
+    );
   });
 });
 
@@ -56,31 +70,4 @@ describe('parseReps', () => {
   ])('"%s" is %p', (text, expected) => {
     expect(parseReps(text)).toBe(expected);
   });
-});
-
-describe('parseWeight', () => {
-  test.each([
-    ['60', 60],
-    ['62.5', 62.5],
-    ['62,5', 62.5],
-    // While you are still typing "62.5"
-    ['62.', 62],
-    ['.5', 0.5],
-    ['1.256', 1.26],
-    ['', null],
-    ['  ', null],
-    ['0', null],
-    ['.', undefined],
-    ['1.2.3', undefined],
-    ['12345', undefined],
-    ['-20', undefined],
-    ['60 kg', undefined],
-  ])('"%s" is %p', (text, expected) => {
-    expect(parseWeight(text)).toBe(expected);
-  });
-});
-
-test('formatSet writes one set, with or without weight', () => {
-  expect(formatSet({ weight: 62.5, reps: 8 })).toBe('62.5 kg × 8');
-  expect(formatSet({ weight: null, reps: 12 })).toBe('12 reps');
 });

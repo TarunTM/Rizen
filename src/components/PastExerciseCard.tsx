@@ -8,10 +8,12 @@ import type { LoggedExercise } from '@/db/workouts';
 import { capitalize } from '@/lib/format';
 import { describeRecord } from '@/lib/pr';
 import { formatSet } from '@/lib/sets';
+import { useUnits } from '@/stores/units';
 import { size, spacing } from '@/theme';
 
 /** One exercise of a past workout, with every set you did. */
 export function PastExerciseCard({ item }: { item: LoggedExercise }) {
+  const units = useUnits();
   const { exercise, sets, records, firstTime } = item;
 
   return (
@@ -34,7 +36,7 @@ export function PastExerciseCard({ item }: { item: LoggedExercise }) {
             <AppText variant="bodyStrong" color="textSecondary" style={styles.number}>
               {index + 1}
             </AppText>
-            <AppText variant="bodyStrong">{formatSet(set)}</AppText>
+            <AppText variant="bodyStrong">{formatSet(set, units)}</AppText>
           </View>
         ))}
       </View>
@@ -43,7 +45,7 @@ export function PastExerciseCard({ item }: { item: LoggedExercise }) {
         <View>
           {records.map((record) => (
             <AppText key={record.kind} variant="caption" color="amber">
-              {describeRecord(record)}
+              {describeRecord(record, units)}
             </AppText>
           ))}
         </View>

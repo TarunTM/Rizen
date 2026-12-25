@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { prepareDatabase } from '@/db/prepare';
 import { restoreSession } from '@/stores/session';
+import { restoreUnits } from '@/stores/units';
 
 /**
  * Prepares the database when the app opens and finds a workout you didn't finish. If that fails,
@@ -13,7 +14,10 @@ export function useDatabaseSetup() {
   const prepare = useCallback(() => {
     setStatus('loading');
     prepareDatabase()
-      .then(restoreSession)
+      .then(() => {
+        restoreUnits();
+        restoreSession();
+      })
       .then(
         () => setStatus('ready'),
         (error: unknown) => {

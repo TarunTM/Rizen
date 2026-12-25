@@ -10,6 +10,8 @@ import { formatClock } from '@/lib/date';
 import { formatNumber } from '@/lib/format';
 import { toProgress } from '@/lib/progress';
 import { totalsOf, type Session } from '@/lib/session';
+import { toUnits } from '@/lib/units';
+import { useUnits } from '@/stores/units';
 import { screenPadding, spacing } from '@/theme';
 
 type LoggerHeaderProps = {
@@ -21,6 +23,7 @@ type LoggerHeaderProps = {
 
 /** Name, time, volume and sets. Stays in place while the exercises scroll. */
 export function LoggerHeader({ session, onLeave, onFinish }: LoggerHeaderProps) {
+  const units = useUnits();
   const { done, total, volume } = totalsOf(session);
 
   return (
@@ -35,7 +38,7 @@ export function LoggerHeader({ session, onLeave, onFinish }: LoggerHeaderProps) 
 
       <View style={styles.stats}>
         <Clock startedAt={session.startedAt} />
-        <Stat value={formatNumber(volume)} label="Volume (kg)" />
+        <Stat value={formatNumber(toUnits(volume, units))} label={`Volume (${units})`} />
         <Stat value={`${done} / ${total}`} label="Sets" />
       </View>
       <ProgressBar progress={toProgress(done, total)} thin />

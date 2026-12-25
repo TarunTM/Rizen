@@ -7,8 +7,9 @@ import { useKeepInView } from '@/components/KeepInView';
 import type { NumberKind } from '@/lib/keypad';
 import type { LoggedSet } from '@/lib/pr';
 import { isDone, type SessionSet } from '@/lib/session';
-import { formatWeight } from '@/lib/sets';
+import { formatWeight, type Units } from '@/lib/units';
 import { editField, pressCheck, useLogger } from '@/stores/logger';
+import { useUnits } from '@/stores/units';
 import { colors, radius, size, spacing } from '@/theme';
 
 type LoggerSetRowProps = {
@@ -29,7 +30,9 @@ export const LoggerSetRow = memo(function LoggerSetRow({
   bodyweight,
   current,
 }: LoggerSetRowProps) {
+  const units = useUnits();
   const done = isDone(set);
+  const last = lastTime && describe(lastTime, units);
   // The keypad takes away room. The row you are typing in stays visible.
   const ref = useKeepInView(useLogger((state) => state.editing?.setId === set.id));
 
@@ -48,18 +51,18 @@ export const LoggerSetRow = memo(function LoggerSetRow({
         color="textSecondary"
         numberOfLines={1}
         style={styles.lastColumn}
-        aria-label={lastTime ? `Last time ${describe(lastTime)}` : 'No last time'}
+        aria-label={last ? `Last time ${last}` : 'No last time'}
       >
-        {lastTime ? describe(lastTime) : '–'}
+        {last ?? '–'}
       </AppText>
 
       <NumberCell
         set={set}
         field="weight"
         label={`Set ${number}, weight`}
-        text={set.weight === null ? '' : formatWeight(set.weight)}
+        text={set.weight === null ? '' : formatWeight(set.weight, units)}
         // BW: only your own bodyweight. You can still add weight.
-        placeholder={bodyweight ? 'BW' : 'kg'}
+        placeholder={bodyweight ? 'BW' : units}
       />
       <NumberCell
         set={set}
@@ -90,8 +93,8 @@ export const LoggerSetRow = memo(function LoggerSetRow({
   );
 });
 
-const describe = ({ weight, reps }: LoggedSet) =>
-  weight === null ? `${reps} reps` : `${formatWeight(weight)} × ${reps}`;
+const describe = ({ weight, reps }: LoggedSet, units: Units) =>
+  weight === null ? `${reps} reps` : `${formatWeight(weight, units)} × ${reps}`;
 
 type NumberCellProps = {
   set: SessionSet;
@@ -137,12 +140,13 @@ function NumberCell({ set, field, label, text, placeholder }: NumberCellProps) {
 
 /** Names of the columns, above the first row */
 export function LoggerColumns() {
+  const units = useUnits();
   return (
     // Every field already says what it is.
     <View aria-hidden style={styles.columns}>
       <ColumnName style={styles.setColumn}>SET</ColumnName>
       <ColumnName style={styles.lastColumn}>LAST TIME</ColumnName>
-      <ColumnName style={styles.weightColumn}>KG</ColumnName>
+      <ColumnName style={styles.weightColumn}>{units.toUpperCase()}</ColumnName>
       <ColumnName style={styles.repsColumn}>REPS</ColumnName>
       <View style={styles.noCheck} />
     </View>

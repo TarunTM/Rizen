@@ -5,18 +5,21 @@ import { AppText } from '@/components/AppText';
 import { Tag } from '@/components/Tag';
 import type { WorkoutSummary } from '@/db/history';
 import { formatDuration, weekdayOf } from '@/lib/date';
-import { formatNumber, plural } from '@/lib/format';
+import { plural } from '@/lib/format';
+import { formatVolume } from '@/lib/units';
 import { WEEKDAYS } from '@/lib/week';
+import { useUnits } from '@/stores/units';
 import { colors, radius, size, spacing } from '@/theme';
 
 type WorkoutRowProps = { workout: WorkoutSummary; onPress: () => void };
 
 /** One workout in the history. */
 export function WorkoutRow({ workout, onPress }: WorkoutRowProps) {
+  const units = useUnits();
   const { name, date, startedAt, endedAt, volume, sets, records } = workout;
   const facts = [
     formatDuration((endedAt ?? startedAt).getTime() - startedAt.getTime()),
-    volume > 0 ? `${formatNumber(volume)} kg` : plural(sets, 'set'),
+    volume > 0 ? formatVolume(volume, units) : plural(sets, 'set'),
   ];
 
   return (

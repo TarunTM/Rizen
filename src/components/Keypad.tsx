@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { useBackButton } from '@/hooks/useBackButton';
-import { STEPS } from '@/lib/keypad';
+import { stepOf } from '@/lib/keypad';
 import {
   closeKeypad,
   pressDelete,
@@ -14,6 +14,7 @@ import {
   pressStep,
   type Editing,
 } from '@/stores/logger';
+import { useUnits } from '@/stores/units';
 import { colors, radius, size, spacing } from '@/theme';
 
 type KeypadProps = {
@@ -29,7 +30,7 @@ type KeypadProps = {
 export function Keypad({ field, done }: KeypadProps) {
   useBackButton(true, closeKeypad);
 
-  const step = STEPS[field];
+  const step = stepOf(field, useUnits());
   const nextLabel = field === 'weight' ? 'Next' : done ? 'OK' : 'Done';
 
   return (

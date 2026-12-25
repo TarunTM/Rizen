@@ -1,4 +1,11 @@
-import { bestOf, estimateOneRepMax, findRecords, type LoggedSet } from '@/lib/pr';
+import {
+  bestOf,
+  describeRecord,
+  estimateOneRepMax,
+  findRecords,
+  type LoggedSet,
+} from '@/lib/pr';
+import { formatWeight, parseWeight } from '@/lib/units';
 
 const set = (weight: number | null, reps: number): LoggedSet => ({ weight, reps });
 const kinds = (before: LoggedSet[], now: LoggedSet[]) =>
@@ -80,4 +87,38 @@ describe('findRecords', () => {
   it('names the first set that reached the record', () => {
     expect(findRecords([set(60, 5)], [set(65, 5), set(65, 5)])[0]?.setIndex).toBe(0);
   });
+
+  it('is not fooled by switching between kg and lb', () => {
+    // Type every weight again exactly as the app shows it in the other units.
+    for (const [from, to] of [
+      ['kg', 'lb'],
+      ['lb', 'kg'],
+    ] as const) {
+      for (let typed = 2.5; typed <= 300; typed += 2.5) {
+        const lifted = parseWeight(String(typed), from)!;
+        const again = parseWeight(formatWeight(lifted, to), to)!;
+        expect(findRecords([set(lifted, 12)], [set(again, 12)])).toEqual([]);
+        // One more rep still counts, also with a very light weight.
+        expect(kinds([set(lifted, 20)], [set(again, 21)])).toEqual(['volume']);
+      }
+    }
+  });
+
+  it('counts the smallest step up in both units', () => {
+    expect(kinds([set(60, 1)], [set(60.25, 1)])).toEqual(['weight', 'oneRepMax', 'volume']);
+    const [before, now] = [parseWeight('135', 'lb')!, parseWeight('135.5', 'lb')!];
+    expect(kinds([set(before, 1)], [set(now, 1)])).toEqual(['weight', 'oneRepMax', 'volume']);
+  });
+});
+
+test('describeRecord says what you broke, in your units', () => {
+  expect(describeRecord({ kind: 'weight', value: 62.5 }, 'kg')).toBe('Heaviest weight: 62.5 kg');
+  expect(describeRecord({ kind: 'weight', value: 100 }, 'lb')).toBe('Heaviest weight: 220.5 lb');
+  expect(describeRecord({ kind: 'oneRepMax', value: 93.333 }, 'kg')).toBe(
+    'Estimated 1-rep max: 93.3 kg',
+  );
+  expect(describeRecord({ kind: 'volume', value: 1200 }, 'lb')).toBe(
+    'Best set: 2,646 lb in total',
+  );
+  expect(describeRecord({ kind: 'reps', value: 15 }, 'lb')).toBe('Most reps: 15');
 });

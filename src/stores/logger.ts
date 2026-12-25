@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import type { Exercise } from '@/db/schema';
-import { stepValue, toValue, typeKey, type NumberKind } from '@/lib/keypad';
+import { stepText, toValue, typeKey, type NumberKind } from '@/lib/keypad';
 import {
   changeSet,
   currentExerciseId,
@@ -11,9 +11,11 @@ import {
   nextSet,
   tickSet,
   untickSet,
+  type SessionSet,
 } from '@/lib/session';
-import { formatWeight } from '@/lib/sets';
+import { formatWeight } from '@/lib/units';
 import { addToSession, changeSession, swapInSession, useSession } from '@/stores/session';
+import { getUnits } from '@/stores/units';
 
 /** The number you are changing with the keypad */
 export type Editing = {
@@ -67,13 +69,18 @@ export function swapAndOpen(exerciseId: string, exercise: Exercise) {
 
 // ───────────────────────── Keypad ─────────────────────────
 
+/** The saved number, as the field shows it */
+function textOf(set: SessionSet, field: NumberKind): string {
+  if (field === 'reps') return String(set.reps);
+  return set.weight === null ? '' : formatWeight(set.weight, getUnits());
+}
+
 export function editField(setId: string, field: NumberKind) {
   closeKeypad();
   const set = getSet(setId);
   if (!set) return;
-  const text = field === 'reps' ? String(set.reps) : set.weight ? formatWeight(set.weight) : '';
   useLogger.setState({
-    editing: { setId, field, text, fresh: true, oldWeight: set.weight },
+    editing: { setId, field, text: textOf(set, field), fresh: true, oldWeight: set.weight },
   });
 }
 
@@ -81,7 +88,7 @@ export function editField(setId: string, field: NumberKind) {
 function showAndSave(editing: Editing, text: string, fresh: boolean) {
   const { setId, field } = editing;
   useLogger.setState({ editing: { ...editing, text, fresh } });
-  const value = toValue(text, field);
+  const value = toValue(text, field, getUnits());
   if (field === 'weight') {
     if (value !== undefined) changeSession((s) => changeSet(s, setId, { weight: value }));
   } else if (value) {
@@ -105,8 +112,8 @@ export function pressStep(direction: -1 | 1) {
   const { editing } = useLogger.getState();
   const set = editing && getSet(editing.setId);
   if (!set) return;
-  const value = stepValue(set[editing.field], editing.field, direction);
-  showAndSave(editing, value === null ? '' : formatWeight(value), true);
+  const text = textOf(set, editing.field);
+  showAndSave(editing, stepText(text, editing.field, direction, getUnits()), true);
 }
 
 /** From weight to reps, and from reps to done. */

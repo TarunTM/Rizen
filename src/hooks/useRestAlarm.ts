@@ -6,6 +6,7 @@ import { formatSet } from '@/lib/sets';
 import { removeRestAlert, scheduleRestAlert } from '@/notifications/restAlert';
 import { checkNotificationAccess, useNotificationAccess } from '@/notifications/setup';
 import { changeSession, useSession } from '@/stores/session';
+import { getUnits } from '@/stores/units';
 
 /** Later than this, the notification has already told you. */
 const ON_TIME_MS = 1500;
@@ -14,7 +15,8 @@ const ON_TIME_MS = 1500;
 function describeNextSet(): string {
   const { session } = useSession.getState();
   const next = session && nextSet(session, currentExerciseId(session));
-  return next ? `${next.item.exercise.name}, set ${next.number}: ${formatSet(next.set)}` : '';
+  if (!next) return '';
+  return `${next.item.exercise.name}, set ${next.number}: ${formatSet(next.set, getUnits())}`;
 }
 
 /**

@@ -6,6 +6,7 @@ import { Tag } from '@/components/Tag';
 import type { RecentRecord } from '@/db/history';
 import { formatPastDay, type Day } from '@/lib/date';
 import { formatSet } from '@/lib/sets';
+import { useUnits } from '@/stores/units';
 import { colors, radius, spacing } from '@/theme';
 
 type RecentRecordsProps = {
@@ -17,6 +18,8 @@ type RecentRecordsProps = {
 
 /** Your latest personal records, one line each. */
 export function RecentRecords({ records, today, onOpen }: RecentRecordsProps) {
+  const units = useUnits();
+
   return (
     <View style={styles.card}>
       {records.map(({ exercise, set, date, workoutId }) => (
@@ -32,7 +35,7 @@ export function RecentRecords({ records, today, onOpen }: RecentRecordsProps) {
               {exercise.name}
             </AppText>
             <AppText variant="caption" color="textSecondary">
-              {formatSet(set)} · {formatPastDay(date, today)}
+              {formatSet(set, units)} · {formatPastDay(date, today)}
             </AppText>
           </View>
           <Tag label="PR" variant="record" />

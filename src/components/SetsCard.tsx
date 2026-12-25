@@ -10,6 +10,7 @@ import { ExerciseTile } from '@/components/ExerciseTile';
 import { NumberField } from '@/components/NumberField';
 import { addSet, changeSet, MAX_SETS, removeSet, type DraftExercise } from '@/lib/planDraft';
 import { formatRest } from '@/lib/sets';
+import { useUnits } from '@/stores/units';
 import { colors, radius, size, spacing } from '@/theme';
 
 type SetsCardProps = {
@@ -32,6 +33,7 @@ export const SetsCard = memo(function SetsCard({
   onRest,
 }: SetsCardProps) {
   const { exercise, sets, restSec } = item;
+  const units = useUnits();
   // Reps and weight of set 1, then of set 2, and so on. The "next" key walks through them.
   const fields = useRef<(TextInputInstance | null)[]>([]);
   const focusField = (index: number) => () => fields.current[index]?.focus();
@@ -89,9 +91,9 @@ export const SetsCard = memo(function SetsCard({
           <View style={styles.weightColumn}>
             <NumberField
               kind="weight"
-              label={`Set ${index + 1}, weight in kg`}
+              label={`Set ${index + 1}, weight in ${units}`}
               // BW: your own bodyweight. You can still type extra weight.
-              placeholder={bodyweight ? 'BW' : 'kg'}
+              placeholder={bodyweight ? 'BW' : units}
               placeholderColor={bodyweight ? 'primary' : 'textTertiary'}
               value={set.weight}
               onChange={(weight) =>

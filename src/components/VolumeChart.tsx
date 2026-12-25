@@ -4,15 +4,17 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import type { WeekVolume } from '@/db/history';
 import { formatDate, type Day } from '@/lib/date';
-import { formatNumber } from '@/lib/format';
 import { toProgress } from '@/lib/progress';
+import { formatVolume } from '@/lib/units';
+import { useUnits } from '@/stores/units';
 import { colors, radius, size, spacing } from '@/theme';
 
 /** More would make the columns too narrow for a thumb. */
 export const WEEKS_IN_CHART = 6;
 
-/** Kilos lifted per week, this week last. Tap a bar to see its number at the top. */
+/** Weight lifted per week, this week last. Tap a bar to see its number at the top. */
 export function VolumeChart({ weeks }: { weeks: WeekVolume[] }) {
+  const units = useUnits();
   const thisWeek = weeks.length - 1;
   const [selected, setSelected] = useState(thisWeek);
   const most = Math.max(...weeks.map(({ volume }) => volume));
@@ -23,7 +25,7 @@ export function VolumeChart({ weeks }: { weeks: WeekVolume[] }) {
   return (
     <View style={styles.card}>
       <View style={styles.heading}>
-        <AppText variant="stat">{formatNumber(weeks[selected]!.volume)} kg</AppText>
+        <AppText variant="stat">{formatVolume(weeks[selected]!.volume, units)}</AppText>
         <AppText variant="caption" color="textSecondary">
           {nameOf(selected)}
         </AppText>
@@ -34,7 +36,7 @@ export function VolumeChart({ weeks }: { weeks: WeekVolume[] }) {
           <Pressable
             key={monday}
             role="button"
-            aria-label={`${nameOf(index)}: ${formatNumber(volume)} kg`}
+            aria-label={`${nameOf(index)}: ${formatVolume(volume, units)}`}
             aria-selected={index === selected}
             onPress={() => setSelected(index)}
             style={styles.column}

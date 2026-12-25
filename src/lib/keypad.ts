@@ -1,4 +1,5 @@
-import { parseReps, parseWeight } from '@/lib/sets';
+import { parseReps } from '@/lib/sets';
+import { parseWeight, type Units } from '@/lib/units';
 
 export type NumberKind = 'weight' | 'reps';
 
@@ -15,17 +16,29 @@ export function typeKey(text: string, key: string, kind: NumberKind): string {
   return ALLOWED[kind].test(next) ? next : text;
 }
 
-/** The number the text stands for. `undefined`: not a number yet, so the old one stays. */
-export function toValue(text: string, kind: NumberKind): number | null | undefined {
-  return kind === 'weight' ? parseWeight(text) : parseReps(text);
+/**
+ * The number to save for this text, a weight in kg. `undefined`: not a number yet, so the old one
+ * stays.
+ */
+export function toValue(text: string, kind: NumberKind, units: Units): number | null | undefined {
+  return kind === 'weight' ? parseWeight(text, units) : parseReps(text);
 }
 
-/** What one press on + or − changes */
-export const STEPS: Record<NumberKind, number> = { weight: 2.5, reps: 1 };
+/** What one press on + or − changes: the smallest pair of plates in most gyms. */
+export function stepOf(kind: NumberKind, units: Units): number {
+  if (kind === 'reps') return 1;
+  return units === 'kg' ? 2.5 : 5;
+}
 
-export function stepValue(value: number | null, kind: NumberKind, direction: -1 | 1) {
-  const next = (value ?? 0) + direction * STEPS[kind];
-  if (kind === 'reps') return Math.min(Math.max(next, 1), 999);
+/** The text after pressing + or −. Counts on from the number you see, in kg or lb. */
+export function stepText(
+  text: string,
+  kind: NumberKind,
+  direction: -1 | 1,
+  units: Units,
+): string {
+  const next = Number(text) + direction * stepOf(kind, units);
+  if (kind === 'reps') return String(Math.min(Math.max(next, 1), 999));
   // Below zero there is nothing to lift: no weight.
-  return next > 0 ? Math.min(next, 9999) : null;
+  return next > 0 ? String(Math.round(Math.min(next, 9999) * 100) / 100) : '';
 }

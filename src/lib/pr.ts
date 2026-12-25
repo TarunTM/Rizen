@@ -1,7 +1,6 @@
-import { formatNumber } from '@/lib/format';
-import { formatWeight } from '@/lib/sets';
+import { formatEstimate, formatVolume, formatWeight, type Units } from '@/lib/units';
 
-/** One set as you did it. The weight is empty if you only used your own body. */
+/** One set as you did it. The weight is in kg, and empty if you only used your own body. */
 export type LoggedSet = { weight: number | null; reps: number };
 
 export const RECORD_KINDS = ['weight', 'oneRepMax', 'volume', 'reps'] as const;
@@ -19,6 +18,9 @@ export type Records = Record<RecordKind, number | null>;
 
 /** With more reps than this, the estimate says little about strength. */
 const MAX_REPS_FOR_ESTIMATE = 12;
+
+/** 85 lb is 38.56 kg but reads as 38.6 kg. Typing what you see can differ this much. */
+const ROUNDING_KG = 0.06;
 
 /** Epley's formula, the usual one in training apps: 60 kg × 10 is about 80 kg × 1. */
 export function estimateOneRepMax(weight: number, reps: number): number | null {
@@ -51,31 +53,44 @@ export type PersonalRecord = {
   setIndex: number;
 };
 
+/** A weight you lifted before stays exactly that weight, also if you switched from kg to lb. */
+function asBefore(weight: number | null, before: LoggedSet[]): number | null {
+  if (weight === null) return null;
+  const same = before.find(
+    (set) => set.weight !== null && Math.abs(set.weight - weight) < ROUNDING_KG,
+  );
+  return same?.weight ?? weight;
+}
+
 /**
  * The records you broke in one exercise. `before` holds everything you did earlier.
  * The first time sets the bar, so it is never a record itself. Doing the same again isn't either.
  */
 export function findRecords(before: LoggedSet[], now: LoggedSet[]): PersonalRecord[] {
   const old = bestOf(before);
-  const best = bestOf(now);
+  const done = now.map(({ weight, reps }) => ({ weight: asBefore(weight, before), reps }));
+  const best = bestOf(done);
 
   return RECORD_KINDS.flatMap((kind) => {
     const value = best[kind];
     const previous = old[kind];
     if (value === null || previous === null || value <= previous) return [];
-    return [{ kind, value, setIndex: now.findIndex((set) => valuesOf(set)[kind] === value) }];
+    return [{ kind, value, setIndex: done.findIndex((set) => valuesOf(set)[kind] === value) }];
   });
 }
 
 /** "Heaviest weight: 62.5 kg" */
-export function describeRecord({ kind, value }: Pick<PersonalRecord, 'kind' | 'value'>): string {
+export function describeRecord(
+  { kind, value }: Pick<PersonalRecord, 'kind' | 'value'>,
+  units: Units,
+): string {
   switch (kind) {
     case 'weight':
-      return `Heaviest weight: ${formatWeight(value)} kg`;
+      return `Heaviest weight: ${formatWeight(value, units)} ${units}`;
     case 'oneRepMax':
-      return `Estimated 1-rep max: ${formatWeight(Math.round(value * 10) / 10)} kg`;
+      return `Estimated 1-rep max: ${formatEstimate(value, units)}`;
     case 'volume':
-      return `Best set: ${formatNumber(value)} kg in total`;
+      return `Best set: ${formatVolume(value, units)} in total`;
     case 'reps':
       return `Most reps: ${value}`;
   }

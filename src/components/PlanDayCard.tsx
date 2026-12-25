@@ -6,6 +6,7 @@ import { ExerciseTile } from '@/components/ExerciseTile';
 import { Tag } from '@/components/Tag';
 import type { FullPlan } from '@/db/plans';
 import { formatRest, formatSets } from '@/lib/sets';
+import { useUnits } from '@/stores/units';
 import { size, spacing } from '@/theme';
 
 type PlanDayCardProps = {
@@ -17,6 +18,7 @@ type PlanDayCardProps = {
 
 /** One day of a plan with everything you do on it. */
 export function PlanDayCard({ day, next, onOpenExercise }: PlanDayCardProps) {
+  const units = useUnits();
   const number = `Day ${day.dayIndex + 1}`;
 
   return (
@@ -50,7 +52,7 @@ export function PlanDayCard({ day, next, onOpenExercise }: PlanDayCardProps) {
               <View style={styles.text}>
                 <AppText variant="bodyStrong">{exercise.name}</AppText>
                 <AppText variant="caption" color="textSecondary">
-                  {formatSets(sets)} · Rest {formatRest(restSec)}
+                  {formatSets(sets, units)} · Rest {formatRest(restSec)}
                 </AppText>
               </View>
             </Pressable>

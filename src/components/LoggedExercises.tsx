@@ -6,10 +6,13 @@ import { Tag } from '@/components/Tag';
 import type { LoggedExercise } from '@/db/workouts';
 import { describeRecord } from '@/lib/pr';
 import { formatSets } from '@/lib/sets';
+import { useUnits } from '@/stores/units';
 import { colors, size, spacing } from '@/theme';
 
 /** What you did, one exercise per line, with the records you broke. */
 export function LoggedExercises({ exercises }: { exercises: LoggedExercise[] }) {
+  const units = useUnits();
+
   return (
     <View style={styles.list}>
       {exercises.map(({ exercise, sets, records, firstTime }) => (
@@ -23,12 +26,12 @@ export function LoggedExercises({ exercises }: { exercises: LoggedExercise[] }) 
           <View style={styles.text}>
             <AppText variant="bodyStrong">{exercise.name}</AppText>
             <AppText variant="caption" color="textSecondary">
-              {formatSets(sets)}
+              {formatSets(sets, units)}
               {firstTime ? ' · First time' : ''}
             </AppText>
             {records.map((record) => (
               <AppText key={record.kind} variant="caption" color="amber">
-                {describeRecord(record)}
+                {describeRecord(record, units)}
               </AppText>
             ))}
           </View>

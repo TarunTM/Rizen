@@ -21,6 +21,7 @@ import {
 import { formatRest, formatSets } from '@/lib/sets';
 import { closeKeypad, openExercise } from '@/stores/logger';
 import { addOneSet, changeSession } from '@/stores/session';
+import { useUnits } from '@/stores/units';
 import { colors, radius, size, spacing } from '@/theme';
 
 type LoggerExerciseProps = {
@@ -40,11 +41,12 @@ export const LoggerExercise = memo(function LoggerExercise({
   const finished = done.length === sets.length;
   const currentIndex = sets.findIndex((set) => !isDone(set));
   const ref = useKeepInView(open);
+  const units = useUnits();
 
   if (!open) {
     const summary =
       finished || done.length === 0
-        ? formatSets(finished ? done : sets)
+        ? formatSets(finished ? done : sets, units)
         : `${done.length} of ${plural(sets.length, 'set')} done`;
 
     return (
