@@ -1,0 +1,72 @@
+/**
+ * A calendar day in the user's own time zone: "2026-12-31". As text it has no time that could
+ * shift it, and it sorts in the right order.
+ */
+export type Day = string;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const WEEKDAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+const twoDigits = (value: number) => String(value).padStart(2, '0');
+
+export function toDay(date: Date): Day {
+  return `${date.getFullYear()}-${twoDigits(date.getMonth() + 1)}-${twoDigits(date.getDate())}`;
+}
+
+/** At noon, so switching to summer time can't push it into another day. */
+export function toDate(day: Day): Date {
+  const [year = 0, month = 1, date = 1] = day.split('-').map(Number);
+  return new Date(year, month - 1, date, 12);
+}
+
+export function addDays(day: Day, count: number): Day {
+  const date = toDate(day);
+  date.setDate(date.getDate() + count);
+  return toDay(date);
+}
+
+/** How many days `to` lies after `from` */
+export function daysBetween(from: Day, to: Day): number {
+  return Math.round((toDate(to).getTime() - toDate(from).getTime()) / (24 * 60 * 60 * 1000));
+}
+
+/** 0 = Monday to 6 = Sunday, as in the database. JavaScript's own getDay() starts on Sunday. */
+export function weekdayOf(day: Day): number {
+  return (toDate(day).getDay() + 6) % 7;
+}
+
+/** The Monday that starts the week of this day */
+export function mondayOf(day: Day): Day {
+  return addDays(day, -weekdayOf(day));
+}
+
+/** "Mon 17 May", and "Mon 17 May 2025" if it was another year. */
+export function formatDay(day: Day, today: Day): string {
+  const date = toDate(day);
+  const year = day.slice(0, 4) === today.slice(0, 4) ? '' : ` ${date.getFullYear()}`;
+  return `${WEEKDAY_NAMES[weekdayOf(day)]} ${date.getDate()} ${MONTHS[date.getMonth()]}${year}`;
+}
+
+/** "9:12 AM" */
+export function formatTime(date: Date): string {
+  const hours = date.getHours();
+  return `${hours % 12 || 12}:${twoDigits(date.getMinutes())} ${hours < 12 ? 'AM' : 'PM'}`;
+}
+
+/** A running clock: "0:42", "52:18", "1:04:09" */
+export function formatClock(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor(total / 60) % 60;
+  const seconds = twoDigits(total % 60);
+  return hours > 0 ? `${hours}:${twoDigits(minutes)}:${seconds}` : `${minutes}:${seconds}`;
+}
+
+/** A length of time in words: "42 min", "1 h 5 min". Less than a minute counts as one. */
+export function formatDuration(ms: number): string {
+  const total = Math.max(1, Math.round(ms / 60_000));
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  if (hours === 0) return `${minutes} min`;
+  return minutes === 0 ? `${hours} h` : `${hours} h ${minutes} min`;
+}

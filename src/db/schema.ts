@@ -171,9 +171,18 @@ export const workouts = sqliteTable(
     planDayId: text('plan_day_id').references(() => planDays.id, { onDelete: 'set null' }),
     /** Copied from the plan day at the start, so history keeps its title if the plan changes. */
     name: text('name').notNull(),
+    /**
+     * The user's own calendar day at the start, "2026-12-31". Saved next to the time, so flying to
+     * another time zone can't move an old workout to the day before.
+     */
+    date: text('date').notNull().default(''),
     startedAt: integer('started_at', { mode: 'timestamp_ms' }).notNull(),
     /** Empty while the workout is in progress. This is how we find it after the app was killed. */
     endedAt: integer('ended_at', { mode: 'timestamp_ms' }),
+    // The rest timer, only while it runs. Two moments instead of a countdown: it stays right while
+    // the app is closed.
+    restStartedAt: integer('rest_started_at', { mode: 'timestamp_ms' }),
+    restEndsAt: integer('rest_ends_at', { mode: 'timestamp_ms' }),
     volume: real('volume').notNull().default(0),
     xp: integer('xp').notNull().default(0),
     isComeback: integer('is_comeback', { mode: 'boolean' }).notNull().default(false),
@@ -182,6 +191,7 @@ export const workouts = sqliteTable(
   },
   (table) => [
     index('workouts_started_at').on(table.startedAt),
+    index('workouts_date').on(table.date),
     index('workouts_plan_day_id').on(table.planDayId),
   ],
 );
@@ -204,6 +214,10 @@ export const sets = sqliteTable(
     weight: real('weight'),
     reps: integer('reps'),
     done: integer('done', { mode: 'boolean' }).notNull().default(false),
+    /** When it was ticked */
+    doneAt: integer('done_at', { mode: 'timestamp_ms' }),
+    /** Rest after this set. The same for all sets of an exercise. */
+    restSec: integer('rest_sec').notNull().default(90),
     isPr: integer('is_pr', { mode: 'boolean' }).notNull().default(false),
   },
   (table) => [
@@ -211,6 +225,13 @@ export const sets = sqliteTable(
     index('sets_exercise_id').on(table.exerciseId),
   ],
 );
+
+export const workoutsRelations = relations(workouts, ({ many }) => ({ sets: many(sets) }));
+
+export const setsRelations = relations(sets, ({ one }) => ({
+  workout: one(workouts, { fields: [sets.workoutId], references: [workouts.id] }),
+  exercise: one(exercises, { fields: [sets.exerciseId], references: [exercises.id] }),
+}));
 
 /** Holds a single row, with id 1. */
 export const streakState = sqliteTable('streak_state', {

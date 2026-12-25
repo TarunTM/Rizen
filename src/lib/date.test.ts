@@ -1,0 +1,80 @@
+import {
+  addDays,
+  daysBetween,
+  formatClock,
+  formatDay,
+  formatDuration,
+  formatTime,
+  mondayOf,
+  toDate,
+  toDay,
+  weekdayOf,
+} from '@/lib/date';
+
+describe('days', () => {
+  it('turns a moment into the calendar day of the user', () => {
+    expect(toDay(new Date(2026, 11, 31, 23, 59))).toBe('2026-12-31');
+    expect(toDay(new Date(2027, 0, 1, 0, 0))).toBe('2027-01-01');
+  });
+
+  it('goes back and forth without changing the day', () => {
+    expect(toDay(toDate('2026-03-01'))).toBe('2026-03-01');
+  });
+
+  it('counts across months, years and leap days', () => {
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+    expect(addDays('2028-02-28', 1)).toBe('2028-02-29');
+    expect(addDays('2026-03-01', -1)).toBe('2026-02-28');
+    expect(daysBetween('2026-12-26', '2027-01-02')).toBe(7);
+    expect(daysBetween('2026-12-26', '2026-12-26')).toBe(0);
+    expect(daysBetween('2026-12-26', '2026-12-25')).toBe(-1);
+  });
+
+  it('never skips or repeats a day in a whole year, whatever the clocks do', () => {
+    let day = '2026-01-01';
+    const seen = new Set<string>();
+    for (let count = 0; count < 365; count++) {
+      seen.add(day);
+      day = addDays(day, 1);
+    }
+    expect(seen.size).toBe(365);
+    expect(day).toBe('2027-01-01');
+  });
+
+  it('starts the week on Monday', () => {
+    // 26 December 2026 is a Saturday.
+    expect(weekdayOf('2026-12-26')).toBe(5);
+    expect(mondayOf('2026-12-26')).toBe('2026-12-21');
+    expect(mondayOf('2026-12-21')).toBe('2026-12-21');
+    expect(mondayOf('2026-12-27')).toBe('2026-12-21');
+  });
+});
+
+describe('writing dates and times', () => {
+  it('writes the day, with the year only if it is another one', () => {
+    expect(formatDay('2026-05-17', '2026-12-26')).toBe('Sun 17 May');
+    expect(formatDay('2025-05-17', '2026-12-26')).toBe('Sat 17 May 2025');
+  });
+
+  it('writes the time with AM and PM', () => {
+    expect(formatTime(new Date(2026, 0, 1, 9, 12))).toBe('9:12 AM');
+    expect(formatTime(new Date(2026, 0, 1, 0, 5))).toBe('12:05 AM');
+    expect(formatTime(new Date(2026, 0, 1, 12, 0))).toBe('12:00 PM');
+    expect(formatTime(new Date(2026, 0, 1, 18, 30))).toBe('6:30 PM');
+  });
+
+  it('writes a running clock', () => {
+    expect(formatClock(0)).toBe('0:00');
+    expect(formatClock(42_900)).toBe('0:42');
+    expect(formatClock((52 * 60 + 18) * 1000)).toBe('52:18');
+    expect(formatClock((3600 + 4 * 60 + 9) * 1000)).toBe('1:04:09');
+    expect(formatClock(-5000)).toBe('0:00');
+  });
+
+  it('writes a length of time in words', () => {
+    expect(formatDuration(42 * 60_000)).toBe('42 min');
+    expect(formatDuration(20_000)).toBe('1 min');
+    expect(formatDuration(65 * 60_000)).toBe('1 h 5 min');
+    expect(formatDuration(120 * 60_000)).toBe('2 h');
+  });
+});

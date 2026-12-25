@@ -15,6 +15,13 @@
       "when": 1798230084011,
       "tag": "0001_plan_sets_and_exercise_order",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798234664737,
+      "tag": "0002_live_workout",
+      "breakpoints": true
     }
   ]
 }
