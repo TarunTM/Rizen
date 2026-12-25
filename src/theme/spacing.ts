@@ -44,6 +44,7 @@ export const size = {
   buttonHeight: 56,
   /** Text field */
   inputHeight: 56,
+  searchHeight: 50,
 
   // Drawn heights from Figma, smaller than a thumb needs. The area you can tap is still tapTarget.
   chipHeight: 34,
@@ -52,6 +53,9 @@ export const size = {
   fieldHeight: 36,
   /** Round buttons in a page header */
   roundButton: 40,
+  /** Exercise pictures: in a list, and in front of a card title */
+  tile: 48,
+  tileSmall: 32,
 
   /** Line around outlined buttons */
   outline: 1.5,

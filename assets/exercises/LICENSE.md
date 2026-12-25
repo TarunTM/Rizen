@@ -6,8 +6,9 @@ Source: github.com/everkinetic/data, an open data project by Greg Priday.
 Licence: **Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0)**
 https://creativecommons.org/licenses/by-sa/4.0/
 
-**What we changed:** white lines on a transparent background, start and finish next to each other,
-cropped and resized. `pictures/` has both positions, `tiles/` has one position for lists.
+**What we changed:** white lines on a transparent background, thin lines made thicker, start and
+finish next to each other, cropped and resized. `pictures/` has both positions, `tiles/` has one
+position for lists.
 
 **What this means for Rizen**
 - The app must show the credit wherever it shows the drawings.

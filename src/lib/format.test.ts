@@ -1,4 +1,9 @@
-import { formatNumber } from '@/lib/format';
+import { capitalize, formatNumber } from '@/lib/format';
+
+test('capitalize changes only the first letter', () => {
+  expect(capitalize('smith machine')).toBe('Smith machine');
+  expect(capitalize('')).toBe('');
+});
 
 describe('formatNumber', () => {
   test.each([

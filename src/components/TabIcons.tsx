@@ -7,7 +7,7 @@ import { colors } from '@/theme';
 type TabIconProps = {
   color: ColorValue;
   size: number;
-  focused: boolean;
+  focused?: boolean;
 };
 
 export function HomeIcon({ color, size }: TabIconProps) {

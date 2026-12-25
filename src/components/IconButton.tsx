@@ -7,17 +7,19 @@ type IconButtonProps = {
   icon: LucideIcon;
   /** Screen readers say this, because there is no text. */
   label: string;
+  /** Turns the button lime, for example while a filter is on */
+  active?: boolean;
   onPress: () => void;
 };
 
 /** Round button with only an icon, used in page headers. */
-export function IconButton({ icon: Icon, label, onPress }: IconButtonProps) {
+export function IconButton({ icon: Icon, label, active = false, onPress }: IconButtonProps) {
   return (
     // Drawn 40 round as in Figma, inside an invisible frame that makes it 48 to tap.
     <Pressable role="button" aria-label={label} onPress={onPress} style={styles.touchArea}>
       {({ pressed }) => (
-        <View style={[styles.circle, pressed && styles.pressed]}>
-          <Icon size={size.iconMedium} color={colors.text} />
+        <View style={[styles.circle, active && styles.active, pressed && styles.pressed]}>
+          <Icon size={size.iconMedium} color={active ? colors.primary : colors.text} />
         </View>
       )}
     </Pressable>
@@ -44,6 +46,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface,
+  },
+  active: {
+    borderColor: colors.primary,
   },
   pressed: {
     opacity: 0.7,

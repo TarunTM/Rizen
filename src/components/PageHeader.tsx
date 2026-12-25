@@ -17,10 +17,13 @@ type PageHeaderProps = {
 export function PageHeader({ title, action }: PageHeaderProps) {
   const router = useRouter();
 
+  // Without a page before this one (opened from a link), going back leads to Home.
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
+
   return (
     <View style={styles.header}>
       <View style={styles.side}>
-        <IconButton icon={ChevronLeft} label="Back" onPress={() => router.back()} />
+        <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
       </View>
       <AppText variant="heading" role="heading" numberOfLines={1} style={styles.title}>
         {title}

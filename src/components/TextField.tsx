@@ -16,13 +16,23 @@ type TextFieldProps = Omit<TextInputProps, 'style' | 'value' | 'ref'> & {
   label: string;
   value: string;
   icon: LucideIcon;
+  /** A little lower, for a search field above a list */
+  compact?: boolean;
   /** Shows a small cross that empties the field */
   onClear?: () => void;
   /** Lets a page start typing for the user: ref.current?.focus() */
   ref?: RefObject<TextInputInstance | null>;
 };
 
-export function TextField({ label, value, icon: Icon, onClear, ref, ...rest }: TextFieldProps) {
+export function TextField({
+  label,
+  value,
+  icon: Icon,
+  compact = false,
+  onClear,
+  ref,
+  ...rest
+}: TextFieldProps) {
   const ownRef = useRef<TextInputInstance>(null);
   const inputRef = ref ?? ownRef;
   const [focused, setFocused] = useState(false);
@@ -32,7 +42,7 @@ export function TextField({ label, value, icon: Icon, onClear, ref, ...rest }: T
     <Pressable
       accessible={false}
       onPress={() => inputRef.current?.focus()}
-      style={[styles.field, focused && styles.focused]}
+      style={[styles.field, compact && styles.compact, focused && styles.focused]}
     >
       <Icon size={size.iconSmall} color={colors.textTertiary} />
       <TextInput
@@ -75,6 +85,9 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.surface,
   },
+  compact: {
+    minHeight: size.searchHeight,
+  },
   focused: {
     borderColor: colors.primary,
   },
@@ -85,8 +98,6 @@ const styles = StyleSheet.create({
     padding: 0,
     paddingRight: spacing.md,
     color: colors.text,
-    // Browsers draw their own frame around a focused field. Phones ignore this.
-    outlineWidth: 0,
   },
   clear: {
     width: size.tapTarget,
