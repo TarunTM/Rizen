@@ -25,7 +25,8 @@ export const size = {
   /** Smallest area a thumb can hit reliably. Nothing tappable goes below this. */
   tapTarget: 48,
   buttonHeight: 52,
-  chipHeight: 40,
+  /** Drawn height, from Figma. The area you can tap is still tapTarget. */
+  chipHeight: 34,
   /** Line around secondary buttons and selected chips */
   outline: 1.5,
   icon: 24,

@@ -12,7 +12,7 @@ type ChipProps = {
 /** Small choice, for example a muscle filter. Selected chips get a lime outline. */
 export function Chip({ label, selected = false, onPress }: ChipProps) {
   return (
-    // The chip is drawn 40 high. This invisible frame around it makes 48 to tap.
+    // The chip is drawn smaller than a thumb needs, so an invisible frame makes it 48 to tap.
     <Pressable role="button" aria-selected={selected} onPress={onPress} style={styles.touchArea}>
       {({ pressed }) => (
         <View style={[styles.chip, selected && styles.selected, pressed && styles.pressed]}>
