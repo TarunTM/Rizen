@@ -18,6 +18,8 @@ type ButtonProps = {
   /** Number in a dark circle at the start, for example how many exercises were added */
   count?: number;
   disabled?: boolean;
+  /** A bit lower with sharper corners: inside a card or the Record sheet */
+  compact?: boolean;
   /** What screen readers say, if the label alone isn't clear */
   'aria-label'?: string;
 };
@@ -37,6 +39,7 @@ export function Button({
   iconAfter: IconAfter,
   count,
   disabled = false,
+  compact = false,
   'aria-label': ariaLabel,
 }: ButtonProps) {
   const textColor = disabled ? 'textTertiary' : TEXT_COLORS[variant];
@@ -50,6 +53,7 @@ export function Button({
       onPress={onPress}
       style={({ pressed }) => [
         styles.base,
+        compact && styles.compact,
         styles[variant],
         variant === 'primary' && !disabled && styles.glow,
         disabled && styles.disabled,
@@ -91,6 +95,10 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.sm,
     borderRadius: radius.card,
     borderWidth: 1,
+  },
+  compact: {
+    minHeight: size.buttonCompactHeight,
+    borderRadius: radius.option,
   },
   label: {
     // Lets a long label wrap (large phone text size) instead of pushing the icon out.

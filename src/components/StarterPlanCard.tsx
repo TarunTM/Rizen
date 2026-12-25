@@ -1,20 +1,12 @@
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { PlanPicture } from '@/components/PlanPicture';
 import { Tag } from '@/components/Tag';
 import type { PlanSummary } from '@/db/plans';
 import { capitalize, plural } from '@/lib/format';
 import { colors, radius, spacing } from '@/theme';
-
-const FULL_BODY = require('../../assets/plans/full-body.jpg');
-const UPPER_BODY = require('../../assets/plans/upper-body.jpg');
-
-/** By plan id. All other plans show the full body. */
-const PICTURES: Record<string, typeof FULL_BODY> = {
-  'starter-upper-lower': UPPER_BODY,
-  'starter-push-pull-legs': UPPER_BODY,
-};
 
 type StarterPlanCardProps = {
   plan: PlanSummary;
@@ -28,7 +20,7 @@ export function StarterPlanCard({ plan, onOpen }: StarterPlanCardProps) {
       onPress={onOpen}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
-      <Image source={PICTURES[plan.id] ?? FULL_BODY} style={styles.picture} />
+      <PlanPicture planId={plan.id} style={styles.picture} />
       <View style={styles.text}>
         <AppText variant="cardTitle">{plan.name}</AppText>
         <AppText variant="caption" color="textSecondary">

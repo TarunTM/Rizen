@@ -16,11 +16,19 @@ type CurrentPlanCardProps = {
   /** Index of the day that was finished last, null if none */
   lastDone: number | null;
   onOpen: () => void;
+  /** "Start", or "Resume" during a workout */
+  startLabel: string;
   onStart: () => void;
 };
 
 /** The plan you are following, and which day comes next. */
-export function CurrentPlanCard({ plan, lastDone, onOpen, onStart }: CurrentPlanCardProps) {
+export function CurrentPlanCard({
+  plan,
+  lastDone,
+  onOpen,
+  startLabel,
+  onStart,
+}: CurrentPlanCardProps) {
   const { next, progress } = planProgress(lastDone, plan.days.length);
 
   return (
@@ -48,7 +56,7 @@ export function CurrentPlanCard({ plan, lastDone, onOpen, onStart }: CurrentPlan
           {toPercent(progress)}% complete · Next: {plan.days[next]?.name}
         </AppText>
         <View style={styles.start}>
-          <PillButton label="Start" icon={Play} solidIcon onPress={onStart} />
+          <PillButton label={startLabel} icon={Play} solidIcon onPress={onStart} />
         </View>
       </View>
     </View>

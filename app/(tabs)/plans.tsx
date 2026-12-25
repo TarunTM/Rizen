@@ -14,6 +14,7 @@ import { Screen } from '@/components/Screen';
 import { StarterPlanCard } from '@/components/StarterPlanCard';
 import { getLastDoneDay, getPlans } from '@/db/plans';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
+import { useStartWorkout } from '@/hooks/useStartWorkout';
 import { screenPadding, size, spacing } from '@/theme';
 
 function readPlans() {
@@ -34,6 +35,7 @@ function readPlans() {
 export default function PlansScreen() {
   const router = useRouter();
   const { current, lastDone, own, starters } = useDatabaseRead(readPlans);
+  const { label, start } = useStartWorkout();
 
   const open = (id: string) => router.push({ pathname: '/plan/[id]', params: { id } });
   const edit = (id: string) => router.push({ pathname: '/plan/[id]/edit', params: { id } });
@@ -58,7 +60,8 @@ export default function PlansScreen() {
               plan={current}
               lastDone={lastDone}
               onOpen={() => open(current.id)}
-              onStart={() => router.navigate('/record')}
+              startLabel={label}
+              onStart={start}
             />
           ) : (
             <Card>

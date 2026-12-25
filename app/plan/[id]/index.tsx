@@ -12,6 +12,7 @@ import { PlanMenu } from '@/components/PlanMenu';
 import { Tag } from '@/components/Tag';
 import { getLastDoneDay, getPlan, setCurrentPlan } from '@/db/plans';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
+import { useStartWorkout } from '@/hooks/useStartWorkout';
 import { capitalize, plural } from '@/lib/format';
 import { planProgress } from '@/lib/planProgress';
 import { formatWeekdays, toWorkoutDays } from '@/lib/week';
@@ -25,6 +26,8 @@ export default function PlanScreen() {
   const { plan, lastDone } = useDatabaseRead(
     useCallback(() => ({ plan: getPlan(id), lastDone: getLastDoneDay(id) }), [id]),
   );
+
+  const { label, start } = useStartWorkout();
 
   if (!plan) return <Redirect href="/plans" />;
 
@@ -42,7 +45,7 @@ export default function PlanScreen() {
       action={<PlanMenu plan={plan} />}
       bottom={
         plan.isCurrent ? (
-          <Button label="Start" icon={Play} solidIcon onPress={() => router.dismissTo('/record')} />
+          <Button label={label} icon={Play} solidIcon onPress={start} />
         ) : (
           <Button label="Set as current plan" icon={Check} onPress={follow} />
         )
