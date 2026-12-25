@@ -20,6 +20,8 @@ type ButtonProps = {
   disabled?: boolean;
   /** A bit lower with sharper corners: inside a card or the Record sheet */
   compact?: boolean;
+  /** Without the lime light around it, on a card that already stands out */
+  flat?: boolean;
   /** What screen readers say, if the label alone isn't clear */
   'aria-label'?: string;
 };
@@ -40,6 +42,7 @@ export function Button({
   count,
   disabled = false,
   compact = false,
+  flat = false,
   'aria-label': ariaLabel,
 }: ButtonProps) {
   const textColor = disabled ? 'textTertiary' : TEXT_COLORS[variant];
@@ -55,7 +58,7 @@ export function Button({
         styles.base,
         compact && styles.compact,
         styles[variant],
-        variant === 'primary' && !disabled && styles.glow,
+        variant === 'primary' && !disabled && !flat && styles.glow,
         disabled && styles.disabled,
         pressed && styles.pressed,
       ]}

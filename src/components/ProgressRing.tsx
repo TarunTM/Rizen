@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
@@ -16,9 +17,11 @@ type ProgressRingProps = {
   /** What the ring measures. Screen readers say it, for example "Weekly goal". */
   label: string;
   size?: keyof typeof SIZES;
+  /** In the middle, instead of the percentage */
+  children?: ReactNode;
 };
 
-export function ProgressRing({ value, max, label, size = 'small' }: ProgressRingProps) {
+export function ProgressRing({ value, max, label, size = 'small', children }: ProgressRingProps) {
   const { diameter, stroke, text } = SIZES[size];
   const progress = toProgress(value, max);
   const percent = toPercent(progress);
@@ -46,26 +49,24 @@ export function ProgressRing({ value, max, label, size = 'small' }: ProgressRing
           strokeWidth={stroke}
           fill="none"
         />
-        {/* At 0 the round end would still draw a dot, so the lime ring is left out. */}
-        {progress > 0 ? (
-          <Circle
-            cx={center}
-            cy={center}
-            r={ringRadius}
-            stroke={colors.primary}
-            strokeWidth={stroke}
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={circumference * (1 - progress)}
-            // Circles start at 3 o'clock. Turn it back to start at 12.
-            transform={`rotate(-90 ${center} ${center})`}
-            fill="none"
-          />
-        ) : null}
+        <Circle
+          cx={center}
+          cy={center}
+          r={ringRadius}
+          stroke={colors.primary}
+          strokeWidth={stroke}
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - progress)}
+          // Circles start at 3 o'clock. Turn it back to start at 12.
+          transform={`rotate(-90 ${center} ${center})`}
+          fill="none"
+        />
       </Svg>
-      <AppText variant={text} maxFontSizeMultiplier={1.2}>
-        {percent}%
-      </AppText>
+      {children ?? (
+        <AppText variant={text} maxFontSizeMultiplier={1.2}>
+          {percent}%
+        </AppText>
+      )}
     </View>
   );
 }

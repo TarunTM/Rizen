@@ -1,9 +1,9 @@
-import { and, asc, count, desc, eq, inArray, isNotNull, isNull, lt, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNotNull, isNull, lt, sql } from 'drizzle-orm';
 
 import { db, type Transaction } from '@/db/client';
 import { getLastDoneDay, getPlan } from '@/db/plans';
 import { plans, sets, workouts, type Exercise } from '@/db/schema';
-import { addDays, mondayOf, toDay, type Day } from '@/lib/date';
+import { toDay } from '@/lib/date';
 import { planProgress } from '@/lib/planProgress';
 import { findRecords, type LoggedSet, type PersonalRecord } from '@/lib/pr';
 import {
@@ -32,33 +32,6 @@ export function getNextWorkout() {
 }
 
 export type NextWorkout = NonNullable<ReturnType<typeof getNextWorkout>>;
-
-/** Finished workouts in the week (Monday to Sunday) of this day */
-export function countWorkoutsInWeek(day: Day): number {
-  const monday = mondayOf(day);
-  return (
-    db
-      .select({ count: count() })
-      .from(workouts)
-      .where(
-        and(
-          isNotNull(workouts.endedAt),
-          sql`${workouts.date} BETWEEN ${monday} AND ${addDays(monday, 6)}`,
-        ),
-      )
-      .get()?.count ?? 0
-  );
-}
-
-export function hasWorkoutOn(day: Day): boolean {
-  const workout = db
-    .select({ id: workouts.id })
-    .from(workouts)
-    .where(and(eq(workouts.date, day), isNotNull(workouts.endedAt)))
-    .limit(1)
-    .get();
-  return workout !== undefined;
-}
 
 /** One workout with its sets, in the order you did them. */
 export function getWorkout(id: string) {

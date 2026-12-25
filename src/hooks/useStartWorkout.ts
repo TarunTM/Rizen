@@ -7,8 +7,8 @@ export function useStartWorkout() {
   const router = useRouter();
   const running = useSession((state) => state.session !== null);
 
-  const start = () => {
-    startPlanned();
+  const start = (options?: { short?: boolean }) => {
+    startPlanned(options);
     router.navigate('/workout');
   };
 

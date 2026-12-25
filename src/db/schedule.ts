@@ -1,20 +1,22 @@
-import { asc, eq, gte, isNotNull } from 'drizzle-orm';
+import { and, asc, between, count, eq, gte, isNotNull } from 'drizzle-orm';
 
 import { db, type Transaction } from '@/db/client';
 import { plans, restSchedule, workouts } from '@/db/schema';
+import { getUser } from '@/db/user';
 import { addDays, mondayOf, toDay, type Day } from '@/lib/date';
-import { getStreak, type Schedule } from '@/lib/streak';
+import { getStreak, goalOfWeek, restDaysOn, type Schedule } from '@/lib/streak';
 
 function getSchedule(tx: Transaction | typeof db): Schedule {
   return tx.select().from(restSchedule).orderBy(asc(restSchedule.from)).all();
 }
 
-/** Every day with a finished workout */
+/** Every day with a finished workout, the oldest first */
 function getTrainedDays(tx: Transaction | typeof db): Set<Day> {
   const rows = tx
     .selectDistinct({ day: workouts.date })
     .from(workouts)
     .where(isNotNull(workouts.endedAt))
+    .orderBy(asc(workouts.date))
     .all();
   return new Set(rows.map(({ day }) => day));
 }
@@ -23,7 +25,31 @@ function getTrainedDays(tx: Transaction | typeof db): Set<Day> {
 export function readStreak(today: Day) {
   const schedule = getSchedule(db);
   const trained = getTrainedDays(db);
-  return { schedule, trained, streak: getStreak(schedule, trained, today) };
+  return {
+    schedule,
+    trained,
+    lastTrained: [...trained].at(-1) ?? null,
+    streak: getStreak(schedule, trained, today),
+  };
+}
+
+/** Without a plan, and without a goal of your own */
+const DEFAULT_WEEKLY_GOAL = 3;
+
+export type WeekGoal = { done: number; goal: number };
+
+/** Workouts from Monday to Sunday. Each finished one counts, also without a plan. */
+export function readWeekGoal(today: Day): WeekGoal {
+  const monday = mondayOf(today);
+  const done = db
+    .select({ count: count() })
+    .from(workouts)
+    .where(
+      and(isNotNull(workouts.endedAt), between(workouts.date, monday, addDays(monday, 6))),
+    )
+    .get()!.count;
+  const goal = getUser().weeklyGoal ?? goalOfWeek(getSchedule(db), today) ?? DEFAULT_WEEKLY_GOAL;
+  return { done, goal };
 }
 
 const isSame = (a: number[] | null, b: number[] | null) =>
@@ -31,8 +57,8 @@ const isSame = (a: number[] | null, b: number[] | null) =>
 
 /**
  * Notes the rest days of your current plan if they changed. During a streak they count from next
- * Monday, so switching plans can't save or break a week that is under way. Without a streak, or for
- * your first plan, they count from today.
+ * Monday, so switching plans can't save or break a week that is under way. Without a streak, or
+ * while no plan counts, they count from today.
  */
 export function updateSchedule(tx: Transaction, today = toDay(new Date())) {
   const plan = tx
@@ -46,7 +72,8 @@ export function updateSchedule(tx: Transaction, today = toDay(new Date())) {
   if (isSame(before.at(-1)?.restDays ?? null, restDays)) return;
 
   const { current } = getStreak(before, getTrainedDays(tx), today);
-  const from = current > 0 ? addDays(mondayOf(today), 7) : today;
+  const weekUnderWay = current > 0 && restDaysOn(before, today) !== null;
+  const from = weekUnderWay ? addDays(mondayOf(today), 7) : today;
 
   // Changed your mind before Monday? Then only the last choice counts.
   tx.delete(restSchedule).where(gte(restSchedule.from, from)).run();

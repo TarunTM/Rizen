@@ -5,12 +5,13 @@ import {
   deleteWorkout,
   finishWorkout,
   getActiveSession,
-  getNextWorkout,
   newId,
   saveSession,
   toSessionExercise,
 } from '@/db/workouts';
 import type { Exercise } from '@/db/schema';
+import { readToday } from '@/db/today';
+import { trimForComeback } from '@/lib/comeback';
 import {
   addExercises,
   addSet,
@@ -76,19 +77,31 @@ export function restoreSession() {
   open(getActiveSession());
 }
 
-/** Starts the next workout of your plan. If one is already running, that one goes on. */
-export function startPlanned() {
+/**
+ * Starts the next workout of your plan, or only the main part of it. If one is already running,
+ * that one goes on.
+ */
+export function startPlanned({ short = false } = {}) {
   if (useSession.getState().session) return;
-  const next = getNextWorkout();
+  const { next, todo } = readToday();
   if (!next) return;
   const { id, name, exercises } = next.day;
-  saveAndShow(createSession({ planDayId: id, name, isComeback: false, exercises }));
+  saveAndShow(
+    createSession({
+      planDayId: id,
+      name,
+      // Getting back in is what counts, not how long the workout is.
+      isComeback: todo === 'comeback',
+      exercises: short ? trimForComeback(exercises) : exercises,
+    }),
+  );
 }
 
 export function startEmpty() {
   if (useSession.getState().session) return;
+  const isComeback = readToday().todo === 'comeback';
   const name = emptyWorkoutName(new Date());
-  saveAndShow(createSession({ planDayId: null, name, isComeback: false, exercises: [] }));
+  saveAndShow(createSession({ planDayId: null, name, isComeback, exercises: [] }));
 }
 
 export function addOneSet(exerciseId: string) {

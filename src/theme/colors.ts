@@ -25,8 +25,9 @@ export const colors = {
 
   /** Purple: rank, XP accents */
   secondary: '#7C5CFF',
-  /** Streak, alerts */
+  /** Streak, alerts. The faint one is the circle behind the flame. */
   flame: '#FF6B35',
+  flameFaint: 'rgba(255, 107, 53, 0.16)',
   /** Badges, warnings */
   amber: '#E0A22A',
   /** Blue: tags. The faint one is the fill behind the text. */
@@ -40,6 +41,9 @@ export const colors = {
   textSecondary: '#9CA3AF',
   /** Placeholders, column names, inactive tabs. Too faint for text people must read (3:1). */
   textTertiary: '#5A637B',
+
+  /** Bars of a chart that aren't the one you look at. Just light enough to see on a card (3:1). */
+  chartMuted: '#647089',
 
   /** Bottom navigation */
   navBar: '#10141F',

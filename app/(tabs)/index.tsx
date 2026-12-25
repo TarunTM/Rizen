@@ -1,5 +1,159 @@
-import { PlaceholderScreen } from '@/components/PlaceholderScreen';
+import { useRouter } from 'expo-router';
+import { useState, type ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
 
-export default function HomeScreen() {
-  return <PlaceholderScreen title="Home" question="What do I do today?" phase={4} />;
+import { AppText } from '@/components/AppText';
+import { HomeHeader } from '@/components/HomeHeader';
+import { LastWorkoutCard } from '@/components/LastWorkoutCard';
+import { RecentRecords } from '@/components/RecentRecords';
+import { Screen } from '@/components/Screen';
+import { StreakBadge } from '@/components/StreakBadge';
+import { StreakSheet } from '@/components/StreakSheet';
+import { TodayCard } from '@/components/TodayCard';
+import { VolumeChart, WEEKS_IN_CHART } from '@/components/VolumeChart';
+import { WeekCard } from '@/components/WeekCard';
+import {
+  getLastWorkout,
+  getMusclesOf,
+  getRecentRecords,
+  getTimeBefore,
+  getWeeklyVolumes,
+} from '@/db/history';
+import { readToday } from '@/db/today';
+import { useDatabaseRead } from '@/db/useDatabaseRead';
+import { getUser } from '@/db/user';
+import { useStartWorkout } from '@/hooks/useStartWorkout';
+import { formatComingDay, formatLongDay } from '@/lib/date';
+import { greeting } from '@/lib/today';
+import { startEmpty, useSession } from '@/stores/session';
+import { screenPadding, spacing } from '@/theme';
+
+function readHome() {
+  const today = readToday();
+  const last = getLastWorkout();
+  return {
+    today,
+    name: getUser().name,
+    greeting: greeting(new Date()),
+    last: last && { workout: last, muscles: getMusclesOf(last.id), before: getTimeBefore(last) },
+    records: getRecentRecords(3),
+    volumes: getWeeklyVolumes(today.today, WEEKS_IN_CHART),
+  };
 }
+
+/** What do I do today? */
+export default function HomeScreen() {
+  const router = useRouter();
+  const { today, name, greeting, last, records, volumes } = useDatabaseRead(readHome);
+  const session = useSession((state) => state.session);
+  const { start } = useStartWorkout();
+  const [streakOpen, setStreakOpen] = useState(false);
+
+  const { newRestDaysFrom } = today;
+  const lifted = volumes.some(({ volume }) => volume > 0);
+
+  return (
+    <Screen>
+      <HomeHeader onSearch={() => router.push('/exercises')} />
+
+      <View style={styles.top}>
+        <View style={styles.greeting}>
+          <AppText color="textSecondary">
+            {name ? `${greeting},` : formatLongDay(today.today)}
+          </AppText>
+          <AppText variant="display" role="heading" numberOfLines={1} adjustsFontSizeToFit>
+            {name ?? greeting}
+          </AppText>
+        </View>
+        <StreakBadge streak={today.streak} onPress={() => setStreakOpen(true)} />
+      </View>
+
+      <View style={styles.wide}>
+        <WeekCard
+          week={today.week}
+          note={
+            newRestDaysFrom
+              ? `Your new rest days start ${formatComingDay(newRestDaysFrom, today.today)}.`
+              : undefined
+          }
+          onPress={() => router.push('/history')}
+        />
+      </View>
+
+      <View style={styles.wide}>
+        <TodayCard
+          today={today}
+          session={session}
+          onStart={start}
+          onStartEmpty={() => {
+            startEmpty();
+            router.navigate('/workout');
+          }}
+          onChoosePlan={() => router.navigate('/plans')}
+        />
+      </View>
+
+      {last ? (
+        <Section title="Last Workout">
+          <LastWorkoutCard
+            {...last}
+            today={today.today}
+            onPress={() => router.push(`/history/${last.workout.id}`)}
+          />
+        </Section>
+      ) : null}
+
+      {records.length > 0 ? (
+        <Section title="Recent PRs">
+          <RecentRecords
+            records={records}
+            today={today.today}
+            onOpen={(id) => router.push(`/history/${id}`)}
+          />
+        </Section>
+      ) : null}
+
+      {lifted ? (
+        <Section title="Weekly volume">
+          <VolumeChart weeks={volumes} />
+        </Section>
+      ) : null}
+
+      <StreakSheet
+        open={streakOpen}
+        onClose={() => setStreakOpen(false)}
+        streak={today.streak}
+        today={today.today}
+      />
+    </Screen>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <View style={styles.section}>
+      <AppText variant="cardTitle" role="heading">
+        {title}
+      </AppText>
+      {children}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  top: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  greeting: {
+    flex: 1,
+  },
+  // These two cards sit closer to the edge of the screen than text.
+  wide: {
+    marginHorizontal: screenPadding.tabCard - screenPadding.tab,
+  },
+  section: {
+    gap: spacing.ms,
+  },
+});

@@ -11,14 +11,20 @@ import { colors, gradients, radius, spacing } from '@/theme';
 type WorkoutCardProps = {
   /** "Today's workout" */
   label: string;
-  name: string;
-  exercises: { exercise: { name: string }; restSec: number; sets: unknown[] }[];
+  /** "Push Day" */
+  title: string;
+  /** Without this, the card names the exercises. */
+  text?: string;
+  /** Leave them out on a day without a workout. */
+  exercises?: { exercise: { name: string }; restSec: number; sets: unknown[] }[];
   /** Below the facts: the progress of your week, or the Start button */
   children?: ReactNode;
 };
 
-/** The workout you do next, with how long it takes. */
-export function WorkoutCard({ label, name, exercises, children }: WorkoutCardProps) {
+/** The big card on Home and Record: what you do next, and how long it takes. */
+export function WorkoutCard({ label, title, text, exercises, children }: WorkoutCardProps) {
+  const description = text ?? (exercises && describe(exercises));
+
   return (
     <View style={styles.card}>
       <View style={styles.text}>
@@ -26,16 +32,12 @@ export function WorkoutCard({ label, name, exercises, children }: WorkoutCardPro
           {label}
         </AppText>
         <AppText variant="display" role="heading" numberOfLines={2}>
-          {name}
+          {title}
         </AppText>
-        <AppText color="textSecondary" numberOfLines={2}>
-          {exercises.length > 0
-            ? listNames(exercises.map(({ exercise }) => exercise.name))
-            : 'No exercises yet. Add them as you go.'}
-        </AppText>
+        {description ? <AppText color="textSecondary">{description}</AppText> : null}
       </View>
 
-      {exercises.length > 0 ? (
+      {exercises && exercises.length > 0 ? (
         <View style={styles.facts}>
           <View style={styles.fact}>
             <Clock size={ICON_SIZE} color={colors.textSecondary} />
@@ -53,6 +55,11 @@ export function WorkoutCard({ label, name, exercises, children }: WorkoutCardPro
     </View>
   );
 }
+
+const describe = (exercises: { exercise: { name: string } }[]) =>
+  exercises.length > 0
+    ? listNames(exercises.map(({ exercise }) => exercise.name))
+    : 'No exercises yet. Add them as you go.';
 
 const ICON_SIZE = 16;
 

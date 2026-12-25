@@ -15,12 +15,12 @@ import {
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { LinkButton } from '@/components/LinkButton';
 import { PlanPicture } from '@/components/PlanPicture';
 import { ProgressBar } from '@/components/ProgressBar';
 import { WorkoutCard } from '@/components/WorkoutCard';
-import { countWorkoutsInWeek, getNextWorkout, hasWorkoutOn } from '@/db/workouts';
+import { readToday } from '@/db/today';
 import { useBackButton } from '@/hooks/useBackButton';
-import { toDay, weekdayOf } from '@/lib/date';
 import { plural } from '@/lib/format';
 import { toPercent, toProgress } from '@/lib/progress';
 import { startEmpty, startPlanned } from '@/stores/session';
@@ -34,22 +34,16 @@ type RecordSheetProps = {
   onClosed: () => void;
 };
 
-function readRecord() {
-  const today = toDay(new Date());
-  const next = getNextWorkout();
-  return {
-    next,
-    weekProgress: next ? toProgress(countWorkoutsInWeek(today), next.plan.daysPerWeek) : 0,
-    // On a rest day, or after today's workout, this one is for later. You can still start it.
-    isForToday: !next?.plan.restDays.includes(weekdayOf(today)) && !hasWorkoutOn(today),
-  };
-}
-
 /** Today's workout, ready to start. Slides up over the page you are on. */
 export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
   const router = useRouter();
   const { height } = useWindowDimensions();
-  const [{ next, weekProgress, isForToday }] = useState(readRecord);
+  const [{ todo, next, exercises, week }] = useState(readToday);
+  const isComeback = todo === 'comeback';
+  // On a rest day, or after today's workout, this one is for later. You can still start it.
+  const isForLater = todo === 'rest' || todo === 'done';
+  const label = isForLater ? 'Next workout' : "Today's workout";
+  const weekProgress = toProgress(week.done, week.goal);
 
   const [shown] = useState(() => new Animated.Value(0));
   useEffect(() => {
@@ -81,16 +75,11 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
   };
 
   const emptyWorkout = (
-    <Pressable
-      role="button"
+    <LinkButton
+      label={isComeback ? 'Empty workout' : 'Start an empty workout'}
+      icon={Zap}
       onPress={() => start(startEmpty)}
-      style={({ pressed }) => [styles.empty, pressed && styles.pressed]}
-    >
-      <Zap size={ICON_SIZE} color={colors.primary} fill={colors.primary} />
-      <AppText variant="bodyStrong" color="primary">
-        Start an empty workout
-      </AppText>
-    </Pressable>
+    />
   );
 
   return (
@@ -141,9 +130,9 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
               </View>
 
               <WorkoutCard
-                label={isForToday ? "Today's workout" : 'Next workout'}
-                name={next.day.name}
-                exercises={next.day.exercises}
+                label={isComeback ? 'Welcome back' : label}
+                title={next.day.name}
+                exercises={exercises}
               >
                 <View style={styles.week}>
                   <ProgressBar progress={weekProgress} />
@@ -154,13 +143,20 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
               </WorkoutCard>
 
               <View style={styles.buttons}>
-                {emptyWorkout}
+                {isComeback ? (
+                  <View style={styles.links}>
+                    <LinkButton label="Full workout" onPress={() => start(startPlanned)} />
+                    {emptyWorkout}
+                  </View>
+                ) : (
+                  emptyWorkout
+                )}
                 <Button
-                  label="Start Workout"
+                  label={isComeback ? 'Start Comeback' : 'Start Workout'}
                   icon={Play}
                   solidIcon
                   compact
-                  onPress={() => start(startPlanned)}
+                  onPress={() => start(() => startPlanned({ short: isComeback }))}
                 />
               </View>
             </>
@@ -187,7 +183,6 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
   );
 }
 
-const ICON_SIZE = 16;
 /** How far the invisible frame around "Change plan" sticks out above and below the row */
 const CHANGE_OVERHANG = -4;
 
@@ -264,12 +259,9 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingHorizontal: spacing.sm,
   },
-  empty: {
-    minHeight: size.tapTarget,
+  links: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: spacing.sm,
+    justifyContent: 'space-evenly',
   },
   noPlan: {
     gap: spacing.sm,
