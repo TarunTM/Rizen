@@ -6,6 +6,7 @@ import PenLine from 'lucide-react-native/icons/pen-line';
 import Play from 'lucide-react-native/icons/play';
 import Plus from 'lucide-react-native/icons/plus';
 import Search from 'lucide-react-native/icons/search';
+import Target from 'lucide-react-native/icons/target';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -16,9 +17,12 @@ import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
 import { ChoiceTile } from '@/components/ChoiceTile';
 import { IconButton } from '@/components/IconButton';
+import { LevelCard } from '@/components/LevelCard';
+import { LifetimeStats } from '@/components/LifetimeStats';
 import { PillButton } from '@/components/PillButton';
 import { ProgressRing } from '@/components/ProgressRing';
 import { Screen } from '@/components/Screen';
+import { SettingsRow } from '@/components/SettingsRow';
 import { Sheet, SheetRow } from '@/components/Sheet';
 import { StepProgress } from '@/components/StepProgress';
 import { Tag } from '@/components/Tag';
@@ -32,6 +36,14 @@ const MUSCLES = ['All', 'Chest', 'Back', 'Legs', 'Arms', 'Shoulders', 'Core'];
 const GOALS = ['Strength', 'Hypertrophy'];
 const TEXT_VARIANTS = Object.keys(typography) as TextVariant[];
 const WEEKLY_GOAL = 5;
+const LIFETIME = {
+  workouts: 57,
+  comebacks: 2,
+  durationMs: 41 * 3_600_000,
+  volume: 182_400,
+  sets: 912,
+  records: 64,
+};
 const COUNT_TABLES = sql`
   SELECT count(*) AS total FROM sqlite_master
   WHERE type = 'table' AND name NOT IN ('sqlite_sequence', '__drizzle_migrations')
@@ -130,6 +142,11 @@ export default function GalleryScreen() {
         </Card>
       </Section>
 
+      <Section title="Level and lifetime numbers">
+        <LevelCard lifetimeXp={3250} />
+        <LifetimeStats lifetime={LIFETIME} bestStreak={33} />
+      </Section>
+
       <Section title="Badges: earned, and halfway there">
         <View style={styles.row}>
           {BADGES.map(({ id }) => (
@@ -139,6 +156,15 @@ export default function GalleryScreen() {
             <BadgePicture key={id} id={id} earned={false} progress={0.5} />
           ))}
         </View>
+      </Section>
+
+      <Section title="Settings">
+        <SettingsRow
+          icon={Target}
+          label="Weekly goal"
+          value={`${workouts} workouts`}
+          onPress={() => setSheetOpen(true)}
+        />
       </Section>
 
       <Section title="Text styles">

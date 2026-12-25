@@ -26,7 +26,7 @@ export function HeaderButton({ icon: Icon, label, onPress }: HeaderButtonProps) 
 
 const ICON_SIZE = 22;
 
-/** Between the edge of a button and its icon. Pull the last button back by this much to align it. */
+/** From the edge of a button to its icon. Pull the button back by this much to align the icon. */
 export const HEADER_BUTTON_PADDING = (size.tapTarget - ICON_SIZE) / 2;
 
 const styles = StyleSheet.create({

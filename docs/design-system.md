@@ -23,6 +23,7 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | chartMuted | #647089 | Bars of a chart that aren't the one you look at (3.4:1 on a card) |
 | navBar | #10141F | Bottom navigation, keypad |
 | recordSheet | #12171F | The Record sheet |
+| badgeDisc | #050C14 | The disc behind the icon of a badge |
 
 Text on lime: #0B0F1A.
 
@@ -32,6 +33,19 @@ bottom. Exercise tiles are diagonal, with #0B0F1A at 30% on top. The colour show
 | Chest | Back | Legs | Arms | Shoulders | Core |
 |---|---|---|---|---|---|
 | #C8FF3D → #4DA3FF | #7C3AED → #4DA3FF | #FF6B35 → #FFC93C | #FF4D6D → #7C3AED | #4DA3FF → #C8FF3D | #FFC93C → #FF6B35 |
+
+**Badges:** ring and icon share one gradient, from top to bottom. The first four are measured from the
+badges in Figma, the other three follow the same recipe with our own colours.
+
+| Tone | Gradient | Badges |
+|---|---|---|
+| silver | #F8F8F9 → #A9B3C0 → #676D75 | First Rep |
+| green | #F0FBE5 → #79E686 → #429D56 | Week One |
+| lime | #F8FDE1 → #96EF4A → #5DAF3C | Iron Habit |
+| blue | #DAF4F9 → #3A9FF3 → #235086 | PR Hunter, Ten Down |
+| flame | #FFEDE4 → #FF6B35 → #A33D17 | Comeback Kid |
+| amber | #FFF4DB → #E0A22A → #8A6116 | Fifty Strong |
+| purple | #EFEBFF → #7C5CFF → #45309E | Crew Starter |
 
 ## Typography (Inter)
 | Style | Size / weight | Example |
@@ -88,5 +102,13 @@ bottom. Exercise tiles are diagonal, with #0B0F1A at 30% on top. The colour show
 - **Bar chart:** bars 24 wide, rounded 4 at the top, on one thin line. One lime bar, the others in
   chartMuted. The number of the lime bar is written above the chart, tap another bar to see its own.
 - **Calendar:** 7 columns of at least 48. Day with a workout = lime circle of 36, today = lime outline
+- **XP card (summary):** "+325 XP" as a lime title in the centre, below it one line for each reason
+- **Level card (Profile):** ring of 72 with LEVEL and the number, "750 XP to level 3", XP bar
+- **Lifetime numbers (Profile):** 3 in a row, stat above a tag in grey, thin lines of 1 × 40 between
+  them. The best streak has the flame in a circle of 24.
+- **Badge:** 64, four in a row, name below it. Not earned yet = grey, and its ring fills up in colour.
+- **Best set:** exercise tile, name and estimated 1-rep max, the weight as statSmall on the right
+- **Settings row:** height 56, icon of 24, cardTitle, the current choice in grey, white chevron, faint
+  line below it. Opens a sheet or a page.
 - **Switch:** 48 × 28, lime with a dark dot when on. The whole row can be tapped.
 - **Bottom nav:** 5 tabs; Record in the centre; active = lime icon and label
