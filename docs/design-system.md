@@ -20,12 +20,13 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | text | #FFFFFF | Primary text |
 | textSecondary | #9CA3AF | Secondary text |
 | textTertiary | #5A637B | Placeholders, column names, inactive tabs |
-| navBar | #10141F | Bottom navigation |
+| navBar | #10141F | Bottom navigation, keypad |
+| recordSheet | #12171F | The Record sheet |
 
 Text on lime: #0B0F1A.
 
-**Gradients:** current plan card #1B2335 → #121726, top to bottom. Exercise tiles are diagonal, with
-#0B0F1A at 30% on top. The colour shows the muscle group:
+**Gradients:** current plan card #1B2335 → #121726 and today's workout #28324A → #10141F, top to
+bottom. Exercise tiles are diagonal, with #0B0F1A at 30% on top. The colour shows the muscle group:
 
 | Chest | Back | Legs | Arms | Shoulders | Core |
 |---|---|---|---|---|---|
@@ -52,8 +53,8 @@ Text on lime: #0B0F1A.
 ## Spacing and shape
 - 4-pt grid: 4 · 8 · 12 · 16 · 20 · 24 · 32
 - Corner radius: 8 (fields in a card) · 10 (exercise tiles) · 12 (number choices) · 14 (text fields,
-  goal choices) · 16 (cards, main buttons) · 18 (current plan, sets card) · 22 (sheets) · full (chips,
-  small buttons)
+  goal choices) · 16 (cards, main buttons) · 18 (current plan, sets card) · 22 (sheets) · 28 (Record
+  sheet) · full (chips, small buttons)
 - Tap target ≥ 48dp. Things drawn smaller, such as chips, get an invisible frame of 48.
 - Screen padding: on tabs 16 for text and 8 for cards. On pages you open, 20.
 
@@ -70,4 +71,11 @@ Text on lime: #0B0F1A.
 - **Text field:** surface, border, radius 14, height 56, icon at the start
 - **Card:** surface, radius 16, 16 padding. On pages you open it also has a border.
 - **Sheet:** slides up from the bottom, surface, radius 22
+- **Record sheet:** recordSheet, radius 28, dark shadow (0 −14 52, 72%). The page behind it is dimmed
+  and blurred.
+- **Set row (logger):** height 56, number fields 44 high on bg with a line of 1.5. The set to do now
+  sits on surface2. Ticked = lime numbers, lime line, lime check.
+- **Keypad:** keys 52 high on surface2, radius 12. + and − in lime text, "Next" as a lime key
+- **Rest bar:** surface, flame line on top that gets shorter, big numbers, two buttons of 48
+- **Number cards (summary):** two in a row, small grey name above a stat in blue, lime, amber or flame
 - **Bottom nav:** 5 tabs; Record in the centre; active = lime icon and label

@@ -22,16 +22,16 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] Edit, duplicate, delete, set as current
 
 ## Phase 3 — Live logger + summary (~2 weeks) ⭐ core
-- [ ] Record tab: today's session preloaded, Start / Start empty workout
-- [ ] Active session store (Zustand), persisted to SQLite on every change
-- [ ] Set rows: previous, weight, reps, ✓; prefilled from last time
-- [ ] Steppers + numeric keypad
-- [ ] Rest timer that auto-starts on tick, +30s / skip, background notification
-- [ ] Add / remove set, add / swap / reorder exercise
-- [ ] Resume the session after the app is killed
-- [ ] Finish flow (unticked-set confirm, discard)
-- [ ] One-screen summary: duration, sets, volume, PRs
-- [ ] `pr.ts` + tests
+- [x] Record: a sheet with today's session preloaded, Start / Start empty workout
+- [x] Active session store (Zustand), persisted to SQLite on every change
+- [x] Set rows: previous, weight, reps, ✓; prefilled from last time
+- [x] Steppers + numeric keypad
+- [x] Rest timer that auto-starts on tick, +30s / skip, background notification
+- [x] Add / remove set, add / swap / reorder exercise
+- [x] Resume the session after the app is killed
+- [x] Finish flow (unticked-set confirm, discard)
+- [x] One-screen summary: duration, sets, volume, PRs
+- [x] `pr.ts` + tests
 
 ## Phase 4 — Home, streak, weekly goal, Comeback (~1–1.5 weeks)
 - [ ] `streak.ts` + tests (rest days, swap day, freezes, at least 2 workout days)
@@ -71,8 +71,8 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 | plan_days | plan_id, day_index, name |
 | plan_exercises | plan_day_id, exercise_id, position, rest_sec |
 | plan_sets | plan_exercise_id, set_no, reps, weight (one row per set) |
-| workouts | id, plan_day_id, started_at, ended_at, volume, xp, is_comeback, rating, notes |
-| sets | workout_id, exercise_id, set_no, weight, reps, done, is_pr |
+| workouts | id, plan_day_id, date, started_at, ended_at, rest_started_at, rest_ends_at, volume, xp, is_comeback, rating, notes |
+| sets | workout_id, exercise_id, position, set_no, weight, reps, done, done_at, rest_sec, is_pr |
 | streak_state | current, best, freezes, last_evaluated_date |
 | user_badges | badge_id, unlocked_at |
 | groups / group_members / checkins / nudges | Phase 6 only |
