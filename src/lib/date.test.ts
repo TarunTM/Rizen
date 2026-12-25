@@ -4,6 +4,7 @@ import {
   formatClock,
   formatDay,
   formatDuration,
+  formatMoment,
   formatTime,
   mondayOf,
   toDate,
@@ -61,6 +62,13 @@ describe('writing dates and times', () => {
     expect(formatTime(new Date(2026, 0, 1, 0, 5))).toBe('12:05 AM');
     expect(formatTime(new Date(2026, 0, 1, 12, 0))).toBe('12:00 PM');
     expect(formatTime(new Date(2026, 0, 1, 18, 30))).toBe('6:30 PM');
+  });
+
+  it('writes a moment in the past', () => {
+    const now = new Date(2026, 11, 26, 10, 0);
+    expect(formatMoment(new Date(2026, 11, 26, 9, 12), now)).toBe('today at 9:12 AM');
+    expect(formatMoment(new Date(2026, 11, 25, 18, 40), now)).toBe('yesterday at 6:40 PM');
+    expect(formatMoment(new Date(2026, 11, 21, 18, 40), now)).toBe('on Mon 21 Dec at 6:40 PM');
   });
 
   it('writes a running clock', () => {

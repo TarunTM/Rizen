@@ -1,13 +1,13 @@
 import { create } from 'zustand';
 
 import {
+  createSession,
   deleteWorkout,
   finishWorkout,
   getActiveSession,
   getNextWorkout,
   newId,
   saveSession,
-  startWorkout,
   toSessionExercise,
 } from '@/db/workouts';
 import type { Exercise } from '@/db/schema';
@@ -46,23 +46,29 @@ function open(session: Session | null) {
   useSession.setState({ session, saveFailed: false });
 }
 
+/** Runs a step that writes to the database. If that fails, the workout goes on in memory. */
+function trySaving(save: () => void): boolean {
+  try {
+    save();
+    return true;
+  } catch (error) {
+    console.error('Could not save the workout:', error);
+    return false;
+  }
+}
+
+function saveAndShow(session: Session) {
+  const isSaved = trySaving(() => saveSession(saved, session));
+  if (isSaved) saved = session;
+  useSession.setState({ session, saveFailed: !isSaved });
+}
+
 /** Changes the workout with one of the functions from lib/session.ts, and saves it. */
 export function changeSession(change: (session: Session) => Session) {
   const { session } = useSession.getState();
-  if (!session || !saved) return;
-
+  if (!session) return;
   const next = change(session);
-  if (next === session) return;
-
-  let saveFailed = false;
-  try {
-    saveSession(saved, next);
-    saved = next;
-  } catch (error) {
-    console.error('Could not save the workout:', error);
-    saveFailed = true;
-  }
-  useSession.setState({ session: next, saveFailed });
+  if (next !== session) saveAndShow(next);
 }
 
 /** Finds the workout again after the phone closed the app. */
@@ -76,13 +82,13 @@ export function startPlanned() {
   const next = getNextWorkout();
   if (!next) return;
   const { id, name, exercises } = next.day;
-  open(startWorkout({ planDayId: id, name, isComeback: false, exercises }));
+  saveAndShow(createSession({ planDayId: id, name, isComeback: false, exercises }));
 }
 
 export function startEmpty() {
   if (useSession.getState().session) return;
   const name = emptyWorkoutName(new Date());
-  open(startWorkout({ planDayId: null, name, isComeback: false, exercises: [] }));
+  saveAndShow(createSession({ planDayId: null, name, isComeback: false, exercises: [] }));
 }
 
 export function addOneSet(exerciseId: string) {
@@ -119,11 +125,14 @@ export function swapInSession(exerciseId: string, exercise: Exercise) {
   });
 }
 
-/** Ends the workout and returns its id, for the summary. */
+/** Ends the workout and returns its id, for the summary. Null if it couldn't be saved. */
 export function finishSession(): string | null {
   const { session } = useSession.getState();
   if (!session) return null;
-  finishWorkout(session, endOf(session, Date.now()));
+  if (!trySaving(() => finishWorkout(session, endOf(session, Date.now())))) {
+    useSession.setState({ saveFailed: true });
+    return null;
+  }
   open(null);
   return session.id;
 }

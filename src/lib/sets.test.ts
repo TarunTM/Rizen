@@ -1,4 +1,12 @@
-import { formatRest, formatSets, formatWeight, parseReps, parseWeight, REST_OPTIONS } from '@/lib/sets';
+import {
+  formatRest,
+  formatSet,
+  formatSets,
+  formatWeight,
+  parseReps,
+  parseWeight,
+  REST_OPTIONS,
+} from '@/lib/sets';
 
 test('formatRest', () => {
   expect(REST_OPTIONS.map(formatRest)).toEqual([
@@ -70,4 +78,9 @@ describe('parseWeight', () => {
   ])('"%s" is %p', (text, expected) => {
     expect(parseWeight(text)).toBe(expected);
   });
+});
+
+test('formatSet writes one set, with or without weight', () => {
+  expect(formatSet({ weight: 62.5, reps: 8 })).toBe('62.5 kg × 8');
+  expect(formatSet({ weight: null, reps: 12 })).toBe('12 reps');
 });

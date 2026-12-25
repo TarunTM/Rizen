@@ -1,4 +1,4 @@
-import { capitalize, formatNumber, plural } from '@/lib/format';
+import { capitalize, formatNumber, listNames, plural } from '@/lib/format';
 
 test('capitalize changes only the first letter', () => {
   expect(capitalize('smith machine')).toBe('Smith machine');
@@ -27,5 +27,15 @@ describe('formatNumber', () => {
 
   test('rounds to a whole number', () => {
     expect(formatNumber(2499.6)).toBe('2,500');
+  });
+});
+
+describe('listNames', () => {
+  it('names the first three and counts the others', () => {
+    expect(listNames(['Bench Press', 'Squat', 'Row', 'Curl', 'Plank'])).toBe(
+      'Bench Press · Squat · Row +2 more',
+    );
+    expect(listNames(['Bench Press', 'Squat', 'Row'])).toBe('Bench Press · Squat · Row');
+    expect(listNames([])).toBe('');
   });
 });

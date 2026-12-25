@@ -27,26 +27,35 @@ type ExerciseListPageProps = {
   /** The main button */
   bottom?: ReactNode;
   onOpen: (exercise: Exercise) => void;
-  /** With these two, every row has an Add button. */
-  addedIds?: ReadonlySet<string>;
+  /** With this, every row has an Add button. */
   onToggle?: (exercise: Exercise) => void;
+  addedIds?: ReadonlySet<string>;
+  /** Another word for "Add" */
+  toggleLabel?: string;
+  /** Already in the workout, so these have no button */
+  takenIds?: ReadonlySet<string>;
+  /** Shows only this muscle group until you choose another one */
+  startGroup?: MuscleGroup;
 };
 
-/** All exercises with search and filters. Used by the library and by the plan builder. */
+/** All exercises with search and filters: the library, the plan builder and the live workout. */
 export function ExerciseListPage({
   title,
   top,
   bottom,
   onOpen,
-  addedIds,
   onToggle,
+  addedIds,
+  toggleLabel,
+  takenIds,
+  startGroup,
 }: ExerciseListPageProps) {
   const insets = useSafeAreaInsets();
   const list = useRef<FlatList<Exercise>>(null);
 
   const [exercises] = useState(getExercises);
   const [query, setQuery] = useState('');
-  const [group, setGroup] = useState<MuscleGroup | null>(null);
+  const [group, setGroup] = useState<MuscleGroup | null>(startGroup ?? null);
   const [equipment, setEquipment] = useState<Equipment | null>(null);
   const [choosingEquipment, setChoosingEquipment] = useState(false);
 
@@ -129,7 +138,9 @@ export function ExerciseListPage({
             exercise={item}
             onPress={onOpen}
             onToggle={onToggle}
+            toggleLabel={toggleLabel}
             added={addedIds?.has(item.id)}
+            taken={takenIds?.has(item.id)}
           />
         )}
         // Tells the list to redraw when only the added exercises change.

@@ -53,6 +53,19 @@ export function formatTime(date: Date): string {
   return `${hours % 12 || 12}:${twoDigits(date.getMinutes())} ${hours < 12 ? 'AM' : 'PM'}`;
 }
 
+/** A moment in the past, for the middle of a sentence: "yesterday at 6:40 PM" */
+export function formatMoment(date: Date, now: Date): string {
+  const day = toDay(date);
+  const today = toDay(now);
+  const when =
+    day === today
+      ? 'today'
+      : day === addDays(today, -1)
+        ? 'yesterday'
+        : `on ${formatDay(day, today)}`;
+  return `${when} at ${formatTime(date)}`;
+}
+
 /** A running clock: "0:42", "52:18", "1:04:09" */
 export function formatClock(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000));

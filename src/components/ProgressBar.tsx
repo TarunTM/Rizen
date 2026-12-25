@@ -1,12 +1,22 @@
 import { StyleSheet, View } from 'react-native';
 
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, type ColorToken } from '@/theme';
 
-/** Lime bar on a dark track. `progress` goes from 0 to 1. Put a text with the numbers next to it. */
-export function ProgressBar({ progress }: { progress: number }) {
+type ProgressBarProps = {
+  /** From 0 to 1. Put a text with the numbers next to it. */
+  progress: number;
+  color?: ColorToken;
+  /** A line across the whole screen instead of a bar */
+  thin?: boolean;
+};
+
+/** Lime bar on a dark track. */
+export function ProgressBar({ progress, color = 'primary', thin = false }: ProgressBarProps) {
   return (
-    <View style={styles.track}>
-      <View style={[styles.fill, { width: `${progress * 100}%` }]} />
+    <View style={[styles.track, thin && styles.thin]}>
+      <View
+        style={[styles.fill, { width: `${progress * 100}%`, backgroundColor: colors[color] }]}
+      />
     </View>
   );
 }
@@ -18,9 +28,12 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: colors.surface2,
   },
+  thin: {
+    height: 3,
+    borderRadius: 0,
+  },
   fill: {
     height: '100%',
     borderRadius: radius.full,
-    backgroundColor: colors.primary,
   },
 });

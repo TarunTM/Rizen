@@ -17,6 +17,11 @@ export function formatWeight(kg: number): string {
 
 const roundWeight = (kg: number) => Math.round(kg * 100) / 100;
 
+/** One set: "62.5 kg × 8", or "12 reps" without weight. */
+export function formatSet({ weight, reps }: { weight: number | null; reps: number }): string {
+  return weight === null ? `${reps} reps` : `${formatWeight(weight)} kg × ${reps}`;
+}
+
 /** "3 × 10", or "4 × 6–10" if the sets are different. With a weight: "3 × 10 · 60 kg". */
 export function formatSets(sets: { reps: number; weight: number | null }[]): string {
   const reps = `${sets.length} × ${formatRange(sets.map((set) => set.reps))}`;

@@ -18,6 +18,8 @@ export const colors = {
   primary: '#C8FF3D',
   /** Line around something that is switched on, such as an added exercise */
   primaryFaint: 'rgba(200, 255, 61, 0.3)',
+  /** Fill behind a number that the next key will replace */
+  primaryFill: 'rgba(200, 255, 61, 0.16)',
   /** Text and icons that sit on lime */
   onPrimary: '#0B0F1A',
 
@@ -41,6 +43,8 @@ export const colors = {
 
   /** Bottom navigation */
   navBar: '#10141F',
+  /** The Record sheet, a little darker than a card so the workout card stands out */
+  recordSheet: '#12171F',
   /** Dims the page behind a sheet */
   backdrop: 'rgba(0, 0, 0, 0.6)',
 } as const;

@@ -33,6 +33,8 @@ export const radius = {
   /** Cards that hold other controls: current plan, sets */
   cardLarge: 18,
   sheet: 22,
+  /** The Record sheet */
+  sheetLarge: 28,
   /** Fully round: chips, small buttons, progress bars */
   full: 999,
 } as const;
@@ -42,6 +44,8 @@ export const size = {
   tapTarget: 48,
   /** Main button */
   buttonHeight: 56,
+  /** Main button inside a card or the Record sheet */
+  buttonCompactHeight: 50,
   /** Text field */
   inputHeight: 56,
   searchHeight: 50,
@@ -51,6 +55,10 @@ export const size = {
   pillHeight: 35,
   pillSmallHeight: 32,
   fieldHeight: 36,
+  /** Numbers on the logger. Bigger: you tap them with tired hands. */
+  loggerFieldHeight: 44,
+  loggerRowHeight: 56,
+  keypadKeyHeight: 52,
   /** Round buttons in a page header */
   roundButton: 40,
   /** Exercise pictures: in a list, and in front of a card title */

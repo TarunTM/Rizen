@@ -91,6 +91,9 @@ const exerciseOfSet = (session: Session, setId: string) =>
 
 const allSets = (session: Session) => session.exercises.flatMap(({ sets }) => sets);
 
+export const findSet = (session: Session, setId: string) =>
+  allSets(session).find((set) => set.id === setId);
+
 export type SessionTotals = { done: number; total: number; volume: number };
 
 /** Ticked sets, all sets, and the kilos you lifted so far. */

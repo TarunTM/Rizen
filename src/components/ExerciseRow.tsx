@@ -17,7 +17,11 @@ type ExerciseRowProps = {
   onPress: (exercise: Exercise) => void;
   /** Shows an Add button. Without it, the row has an arrow. */
   onToggle?: (exercise: Exercise) => void;
+  /** Another word for "Add" */
+  toggleLabel?: string;
   added?: boolean;
+  /** Already in the workout: no button */
+  taken?: boolean;
 };
 
 /** One exercise in a list. `memo`: while you add one, the other rows don't have to redraw. */
@@ -25,7 +29,9 @@ export const ExerciseRow = memo(function ExerciseRow({
   exercise,
   onPress,
   onToggle,
+  toggleLabel = 'Add',
   added = false,
+  taken = false,
 }: ExerciseRowProps) {
   return (
     <View style={[styles.row, added && styles.added]}>
@@ -46,14 +52,18 @@ export const ExerciseRow = memo(function ExerciseRow({
         {onToggle ? null : <ChevronRight size={size.iconMedium} color={colors.textTertiary} />}
       </Pressable>
 
-      {onToggle ? (
+      {taken ? (
+        <AppText variant="caption" color="textSecondary">
+          In workout
+        </AppText>
+      ) : onToggle ? (
         <PillButton
-          label={added ? 'Added' : 'Add'}
-          icon={added ? Check : Plus}
+          label={added ? 'Added' : toggleLabel}
+          icon={added ? Check : toggleLabel === 'Add' ? Plus : undefined}
           size="small"
           variant={added ? 'filled' : 'outline'}
           selected={added}
-          aria-label={`${added ? 'Remove' : 'Add'} ${exercise.name}`}
+          aria-label={`${added ? 'Remove' : toggleLabel} ${exercise.name}`}
           onPress={() => onToggle(exercise)}
         />
       ) : null}

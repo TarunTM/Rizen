@@ -50,6 +50,16 @@ export function countWorkoutsInWeek(day: Day): number {
   );
 }
 
+export function hasWorkoutOn(day: Day): boolean {
+  const workout = db
+    .select({ id: workouts.id })
+    .from(workouts)
+    .where(and(eq(workouts.date, day), isNotNull(workouts.endedAt)))
+    .limit(1)
+    .get();
+  return workout !== undefined;
+}
+
 /** One workout with its sets, in the order you did them. */
 export function getWorkout(id: string) {
   return db.query.workouts
@@ -83,19 +93,28 @@ function getSetsBefore(tx: Transaction | typeof db, exerciseId: string, startedA
   );
 }
 
-export type ExerciseRecords = { exercise: Exercise; records: PersonalRecord[] };
+export type LoggedExercise = {
+  exercise: Exercise;
+  sets: LoggedSet[];
+  /** The records you broke in this workout */
+  records: PersonalRecord[];
+  /** You had never done it before, so there was no record to break. */
+  firstTime: boolean;
+};
 
-/** The records you broke in this workout, for each exercise that has any. */
-export function getRecordsOf(workout: FullWorkout): ExerciseRecords[] {
-  return byExercise(workout.sets)
-    .map((rows) => ({
-      exercise: rows[0]!.exercise,
-      records: findRecords(
-        getSetsBefore(db, rows[0]!.exerciseId, workout.startedAt),
-        onlyWithReps(rows),
-      ),
-    }))
-    .filter(({ records }) => records.length > 0);
+/** A finished workout, one exercise after the other. */
+export function getLoggedExercises(workout: FullWorkout): LoggedExercise[] {
+  return byExercise(workout.sets).map((rows) => {
+    const { exercise } = rows[0]!;
+    const ticked = onlyWithReps(rows);
+    const before = getSetsBefore(db, exercise.id, workout.startedAt);
+    return {
+      exercise,
+      sets: ticked,
+      records: findRecords(before, ticked),
+      firstTime: before.length === 0,
+    };
+  });
 }
 
 /** Splits rows that are sorted by exercise into one list for each exercise. */
@@ -176,24 +195,15 @@ type WorkoutToStart = {
   exercises: { exercise: Exercise; restSec: number; sets: LoggedSet[] }[];
 };
 
-/** Saves the workout right away, so it is there even if the app closes a second later. */
-export function startWorkout({ exercises, ...workout }: WorkoutToStart): Session {
-  const now = new Date();
-  const session: Session = {
+/** A new workout with every row filled in. `saveSession` puts it in the database. */
+export function createSession({ exercises, ...workout }: WorkoutToStart): Session {
+  return {
     id: newId(),
     ...workout,
-    startedAt: now.getTime(),
+    startedAt: Date.now(),
     exercises: exercises.map(toSessionExercise),
     rest: null,
   };
-
-  db.transaction((tx) => {
-    tx.insert(workouts)
-      .values({ id: session.id, ...workout, date: toDay(now), startedAt: now })
-      .run();
-    saveRows(tx, [], toRows(session));
-  });
-  return session;
 }
 
 /** The workout you didn't finish yet, also after the phone closed the app. */
@@ -234,19 +244,19 @@ export function getActiveSession(): Session | null {
   };
 }
 
-/** Writes what changed between the two, and nothing else. */
-export function saveSession(before: Session, after: Session) {
+/** Writes what changed between the two, and nothing else. `before` is null for a new workout. */
+export function saveSession(before: Session | null, after: Session) {
   db.transaction((tx) => {
-    saveRows(tx, toRows(before), toRows(after));
-    if (before.rest !== after.rest) {
+    if (!before) {
+      tx.insert(workouts).values(toWorkoutRow(after)).run();
+    } else if (before.rest !== after.rest) {
+      const { restStartedAt, restEndsAt } = toWorkoutRow(after);
       tx.update(workouts)
-        .set({
-          restStartedAt: after.rest && new Date(after.rest.startedAt),
-          restEndsAt: after.rest && new Date(after.rest.endsAt),
-        })
+        .set({ restStartedAt, restEndsAt })
         .where(eq(workouts.id, after.id))
         .run();
     }
+    saveRows(tx, before ? toRows(before) : [], toRows(after));
   });
 }
 
@@ -256,7 +266,7 @@ export function finishWorkout(session: Session, endedAt: number) {
   const exercises = session.exercises
     .map((item) => ({ ...item, sets: item.sets.filter(isDone) }))
     .filter((item) => item.sets.length > 0);
-  const done: Session = { ...session, exercises };
+  const done: Session = { ...session, exercises, rest: null };
 
   db.transaction((tx) => {
     const recordSets = exercises.flatMap(({ exercise, sets: ticked }) =>
@@ -266,20 +276,19 @@ export function finishWorkout(session: Session, endedAt: number) {
     );
 
     // Everything once more, not only the changes. If saving failed earlier, this repairs it.
+    const end = { endedAt: new Date(endedAt), volume: totalsOf(done).volume };
+    tx.insert(workouts)
+      .values({ ...toWorkoutRow(done), ...end })
+      .onConflictDoUpdate({
+        target: workouts.id,
+        set: { ...end, restStartedAt: null, restEndsAt: null },
+      })
+      .run();
     tx.delete(sets).where(eq(sets.workoutId, session.id)).run();
     saveRows(tx, [], toRows(done));
     if (recordSets.length > 0) {
       tx.update(sets).set({ isPr: true }).where(inArray(sets.id, recordSets)).run();
     }
-    tx.update(workouts)
-      .set({
-        endedAt: new Date(endedAt),
-        volume: totalsOf(done).volume,
-        restStartedAt: null,
-        restEndsAt: null,
-      })
-      .where(eq(workouts.id, session.id))
-      .run();
   });
 }
 
@@ -291,6 +300,20 @@ export function deleteWorkout(id: string) {
 /** What you can add on the summary, after the workout is saved. */
 export function reviewWorkout(id: string, review: { rating?: number | null; notes?: string | null }) {
   db.update(workouts).set(review).where(eq(workouts.id, id)).run();
+}
+
+function toWorkoutRow({ id, planDayId, name, isComeback, startedAt, rest }: Session) {
+  const start = new Date(startedAt);
+  return {
+    id,
+    planDayId,
+    name,
+    isComeback,
+    date: toDay(start),
+    startedAt: start,
+    restStartedAt: rest && new Date(rest.startedAt),
+    restEndsAt: rest && new Date(rest.endsAt),
+  };
 }
 
 type SetRow = Required<

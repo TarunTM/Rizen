@@ -1,3 +1,6 @@
+import { formatNumber } from '@/lib/format';
+import { formatWeight } from '@/lib/sets';
+
 /** One set as you did it. The weight is empty if you only used your own body. */
 export type LoggedSet = { weight: number | null; reps: number };
 
@@ -62,4 +65,18 @@ export function findRecords(before: LoggedSet[], now: LoggedSet[]): PersonalReco
     if (value === null || previous === null || value <= previous) return [];
     return [{ kind, value, setIndex: now.findIndex((set) => valuesOf(set)[kind] === value) }];
   });
+}
+
+/** "Heaviest weight: 62.5 kg" */
+export function describeRecord({ kind, value }: Pick<PersonalRecord, 'kind' | 'value'>): string {
+  switch (kind) {
+    case 'weight':
+      return `Heaviest weight: ${formatWeight(value)} kg`;
+    case 'oneRepMax':
+      return `Estimated 1-rep max: ${formatWeight(Math.round(value * 10) / 10)} kg`;
+    case 'volume':
+      return `Best set: ${formatNumber(value)} kg in total`;
+    case 'reps':
+      return `Most reps: ${value}`;
+  }
 }

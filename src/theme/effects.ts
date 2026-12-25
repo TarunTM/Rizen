@@ -9,8 +9,15 @@ export const glow = {
 const tile = (from: string, to: string) =>
   `linear-gradient(rgba(11, 15, 26, 0.3), rgba(11, 15, 26, 0.3)), linear-gradient(135deg, ${from} 14%, ${to} 86%)`;
 
+/** Dark shadow under the Record sheet, onto the page behind it. */
+export const shadow = {
+  sheet: '0px -14px 52px rgba(0, 0, 0, 0.72)',
+} as const;
+
 export const gradients = {
   currentPlan: 'linear-gradient(180deg, #1B2335, #121726)',
+  /** The workout you do next, on Record and Home */
+  workout: 'linear-gradient(180deg, #28324A, #10141F)',
 
   // The six tiles on "Add Exercises" in Figma. In the app each colour stands for a muscle group.
   tileLime: tile('#C8FF3D', '#4DA3FF'),

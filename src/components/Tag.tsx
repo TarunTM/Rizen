@@ -5,8 +5,8 @@ import { colors, radius } from '@/theme';
 
 type TagProps = {
   label: string;
-  /** Blue for facts such as the goal, lime with a dot for the plan you are following */
-  variant?: 'info' | 'active';
+  /** Blue for facts, lime with a dot for the plan you are following, amber for a new record */
+  variant?: 'info' | 'active' | 'record';
 };
 
 /** Small label on a card. It can't be tapped. */
@@ -16,7 +16,7 @@ export function Tag({ label, variant = 'info' }: TagProps) {
     <View style={styles.row}>
       <View style={[styles.tag, styles[variant]]}>
         {variant === 'active' ? <View style={styles.dot} /> : null}
-        <AppText variant="tag" color={variant === 'active' ? 'onPrimary' : 'info'}>
+        <AppText variant="tag" color={variant === 'info' ? 'info' : 'onPrimary'}>
           {label}
         </AppText>
       </View>
@@ -43,6 +43,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 5,
     backgroundColor: colors.primary,
+  },
+  record: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    backgroundColor: colors.amber,
   },
   dot: {
     width: 6,
