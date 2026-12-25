@@ -1,5 +1,5 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 /**
@@ -11,6 +11,8 @@ import { AppState } from 'react-native';
  */
 export function useDatabaseRead<T>(read: () => T): T {
   const [{ data, from }, setResult] = useState(() => ({ data: read(), from: read }));
+  /** Just read while the page opened, so not again when it comes into view right after. */
+  const isNew = useRef(true);
 
   // Now it should read something else, such as another month. Don't show the old one for a moment.
   if (from !== read) setResult({ data: read(), from: read });
@@ -18,7 +20,8 @@ export function useDatabaseRead<T>(read: () => T): T {
   useFocusEffect(
     useCallback(() => {
       const refresh = () => setResult({ data: read(), from: read });
-      refresh();
+      if (isNew.current) isNew.current = false;
+      else refresh();
       const listener = AppState.addEventListener('change', (state) => {
         if (state === 'active') refresh();
       });

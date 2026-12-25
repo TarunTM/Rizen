@@ -10,6 +10,7 @@ import {
   isNotNull,
   isNull,
   lt,
+  max,
   min,
   sql,
 } from 'drizzle-orm';
@@ -141,35 +142,54 @@ export type BestSet = {
   workoutId: string;
 };
 
-/** Your best set of every exercise you ever did, the exercise you do most often first */
+/**
+ * Your best set of every exercise you ever did, the exercise you do most often first. SQLite does
+ * the counting, so after years of workouts only a few hundred rows come out of it.
+ */
 export function getBestSets(): BestSet[] {
-  const done = db
-    .select({ exercise: exercises })
+  const often = db
+    .select({ exerciseId: sets.exerciseId, times: countDistinct(sets.workoutId).as('times') })
     .from(sets)
     .innerJoin(workouts, eq(sets.workoutId, workouts.id))
-    .innerJoin(exercises, eq(sets.exerciseId, exercises.id))
     .where(isFinished)
-    .groupBy(exercises.id)
-    .orderBy(desc(countDistinct(sets.workoutId)), asc(exercises.name))
+    .groupBy(sets.exerciseId)
+    .as('often');
+  const done = db
+    .select({ exercise: exercises })
+    .from(often)
+    .innerJoin(exercises, eq(often.exerciseId, exercises.id))
+    .orderBy(desc(often.times), asc(exercises.name))
     .all();
 
-  // The same weight and reps only once: after a few years that is ten times less to read.
+  // Next to a min() or max(), SQLite takes the other columns from the same row. So this is each
+  // set you did, with the first workout that had it...
   const different = db
     .select({
       exerciseId: sets.exerciseId,
       weight: sets.weight,
-      reps: sql<number>`coalesce(${sets.reps}, 0)`,
+      reps: sets.reps,
       workoutId: sets.workoutId,
-      // With min(), SQLite takes the workout id from the row with this oldest date.
-      first: min(workouts.startedAt),
+      first: min(workouts.startedAt).as('first'),
     })
     .from(sets)
     .innerJoin(workouts, eq(sets.workoutId, workouts.id))
     .where(isFinished)
     .groupBy(sets.exerciseId, sets.weight, sets.reps)
-    .all();
-  const byExercise = new Map<string, typeof different>();
-  for (const set of different) {
+    .as('different');
+  // ...and this is the heaviest one for every number of reps.
+  const heaviest = db
+    .select({
+      exerciseId: different.exerciseId,
+      reps: different.reps,
+      weight: max(different.weight),
+      workoutId: different.workoutId,
+    })
+    .from(different)
+    .groupBy(different.exerciseId, different.reps)
+    .all()
+    .map((set) => ({ ...set, reps: set.reps ?? 0 }));
+  const byExercise = new Map<string, typeof heaviest>();
+  for (const set of heaviest) {
     const own = byExercise.get(set.exerciseId);
     if (own) own.push(set);
     else byExercise.set(set.exerciseId, [set]);

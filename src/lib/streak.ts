@@ -10,6 +10,8 @@ export type Schedule = { from: Day; restDays: number[] | null }[];
 /** You earn one for each full week on plan, and can hold this many. */
 export const MAX_FREEZES = 2;
 
+const SUNDAY = 6;
+
 export type DayResult =
   /** You did a workout, whatever the plan said. */
   | 'trained'
@@ -88,6 +90,7 @@ export function getStreak(schedule: Schedule, trained: ReadonlySet<Day>, today: 
 
   /** Decides about missed workouts, as soon as it is certain how they end. */
   const settle = (day: Day) => {
+    if (open.length === 0) return;
     const restDays = restDaysToCatchUp(schedule, day).length;
     while (open.length > restDays + freezes) endStreakOn(open.shift()!);
     if (restDays > 0) return;
@@ -135,7 +138,7 @@ export function getStreak(schedule: Schedule, trained: ReadonlySet<Day>, today: 
     } else {
       days.set(day, 'missed');
     }
-    rewardWeek(mondayOf(day));
+    if (weekdayOf(day) === SUNDAY) rewardWeek(mondayOf(day));
     settle(day);
     // The highest number you ever saw. It never goes down again.
     best = Math.max(best, current);

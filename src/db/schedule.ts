@@ -4,7 +4,7 @@ import { db, type Transaction } from '@/db/client';
 import { plans, restSchedule, workouts } from '@/db/schema';
 import { getUser } from '@/db/user';
 import { addDays, mondayOf, toDay, type Day } from '@/lib/date';
-import { getStreak, goalOfWeek, restDaysOn, type Schedule } from '@/lib/streak';
+import { getStreak, goalOfWeek, restDaysOn, type Schedule, type Streak } from '@/lib/streak';
 
 function getSchedule(tx: Transaction | typeof db): Schedule {
   return tx.select().from(restSchedule).orderBy(asc(restSchedule.from)).all();
@@ -21,16 +21,16 @@ function getTrainedDays(tx: Transaction | typeof db): Set<Day> {
   return new Set(rows.map(({ day }) => day));
 }
 
+/** The last answer, and everything it depends on. Counting through years of days takes a moment. */
+let known: { from: string; streak: Streak } | null = null;
+
 /** The streak, and what it was worked out from */
 export function readStreak(today: Day) {
   const schedule = getSchedule(db);
   const trained = getTrainedDays(db);
-  return {
-    schedule,
-    trained,
-    lastTrained: [...trained].at(-1) ?? null,
-    streak: getStreak(schedule, trained, today),
-  };
+  const from = JSON.stringify([today, schedule, [...trained]]);
+  if (known?.from !== from) known = { from, streak: getStreak(schedule, trained, today) };
+  return { schedule, trained, lastTrained: [...trained].at(-1) ?? null, streak: known.streak };
 }
 
 /** Without a plan, and without a goal of your own */

@@ -36,20 +36,27 @@ export function toDate(day: Day): Date {
   return new Date(year, month - 1, date, 12);
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * For counting days. In UTC every one of them has 24 hours, so summer time doesn't matter. It is
+ * also a lot faster than the user's own time zone: the streak counts through years of days.
+ */
+const toUtc = (day: Day) =>
+  Date.UTC(Number(day.slice(0, 4)), Number(day.slice(5, 7)) - 1, Number(day.slice(8)));
+
 export function addDays(day: Day, count: number): Day {
-  const date = toDate(day);
-  date.setDate(date.getDate() + count);
-  return toDay(date);
+  return new Date(toUtc(day) + count * DAY_MS).toISOString().slice(0, 10);
 }
 
 /** How many days `to` lies after `from` */
 export function daysBetween(from: Day, to: Day): number {
-  return Math.round((toDate(to).getTime() - toDate(from).getTime()) / (24 * 60 * 60 * 1000));
+  return (toUtc(to) - toUtc(from)) / DAY_MS;
 }
 
 /** 0 = Monday to 6 = Sunday, as in the database. JavaScript's own getDay() starts on Sunday. */
 export function weekdayOf(day: Day): number {
-  return (toDate(day).getDay() + 6) % 7;
+  return (new Date(toUtc(day)).getUTCDay() + 6) % 7;
 }
 
 /** The Monday that starts the week of this day */
