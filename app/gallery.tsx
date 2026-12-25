@@ -35,7 +35,7 @@ const COUNT_TABLES = sql`
   WHERE type = 'table' AND name NOT IN ('sqlite_sequence', '__drizzle_migrations')
 `;
 
-/** Every shared component on one page, to check on a real phone. Development builds only. */
+/** The basic components on one page, to check on a real phone. Development builds only. */
 export default function GalleryScreen() {
   const router = useRouter();
   const [workouts, setWorkouts] = useState(3);

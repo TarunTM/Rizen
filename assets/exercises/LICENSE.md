@@ -11,6 +11,7 @@ finish next to each other, cropped and resized. `pictures/` has both positions, 
 position for lists.
 
 **What this means for Rizen**
-- The app must show the credit wherever it shows the drawings.
+- The app must credit Everkinetic. The credit is under the exercise list and on every exercise page
+  with a drawing.
 - Our changed versions keep the same licence, so other people may reuse them too.
 - The licence is about these pictures, not about the rest of the app.

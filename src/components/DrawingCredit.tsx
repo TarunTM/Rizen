@@ -3,7 +3,7 @@ import { Linking, Pressable, StyleSheet } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { size } from '@/theme';
 
-/** The licence of the drawings asks for this wherever we show them. */
+/** The licence of the drawings asks for this. It is under the exercise list and on every exercise. */
 export function DrawingCredit() {
   return (
     <Pressable
