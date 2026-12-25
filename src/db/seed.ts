@@ -1,11 +1,11 @@
-import { eq, sql } from 'drizzle-orm';
+import { sql } from 'drizzle-orm';
 
 import { db, type Transaction } from '@/db/client';
 import { DRAWINGS } from '@/db/library/drawings';
 import { EXERCISES } from '@/db/library/exercises';
 import { STARTER_PLANS, type StarterPlan } from '@/db/library/starterPlans';
-import { insertDayExercises } from '@/db/plans';
-import { exercises, planDays, planExercises, plans } from '@/db/schema';
+import { writeDays } from '@/db/plans';
+import { exercises, plans } from '@/db/schema';
 import { fingerprint } from '@/lib/fingerprint';
 
 const exerciseRows = EXERCISES.map((exercise, position) => ({
@@ -62,23 +62,18 @@ function saveStarterPlan(tx: Transaction, { id, name, goal, restDays, days }: St
     .onConflictDoUpdate({ target: plans.id, set: values })
     .run();
 
-  days.forEach((day, dayIndex) => {
-    const dayId = `${id}-day-${dayIndex + 1}`;
-    tx.insert(planDays)
-      .values({ id: dayId, planId: id, dayIndex, name: day.name })
-      .onConflictDoUpdate({ target: planDays.id, set: { name: day.name } })
-      .run();
-
-    // Nobody can edit a starter plan (the app makes a copy), so writing its exercises again is safe.
-    tx.delete(planExercises).where(eq(planExercises.planDayId, dayId)).run();
-    insertDayExercises(
-      tx,
-      dayId,
-      day.exercises.map(({ id: exerciseId, sets, reps, rest }) => ({
+  // Nobody can edit a starter plan (the app makes a copy), so this never overwrites user changes.
+  writeDays(
+    tx,
+    id,
+    days.map((day, index) => ({
+      id: `${id}-day-${index + 1}`,
+      name: day.name,
+      exercises: day.exercises.map(({ id: exerciseId, sets, reps, rest }) => ({
         exerciseId,
         restSec: rest,
         sets: Array.from({ length: sets }, () => ({ reps, weight: null })),
       })),
-    );
-  });
+    })),
+  );
 }

@@ -1,8 +1,16 @@
-import { capitalize, formatNumber } from '@/lib/format';
+import { capitalize, formatNumber, plural } from '@/lib/format';
 
 test('capitalize changes only the first letter', () => {
   expect(capitalize('smith machine')).toBe('Smith machine');
   expect(capitalize('')).toBe('');
+});
+
+test('plural adds an s, except for one', () => {
+  expect([0, 1, 5].map((count) => plural(count, 'exercise'))).toEqual([
+    '0 exercises',
+    '1 exercise',
+    '5 exercises',
+  ]);
 });
 
 describe('formatNumber', () => {
