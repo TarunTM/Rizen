@@ -16,7 +16,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 ## Phase 2 — Plans (~1–1.5 weeks)
 - [x] Seed the exercise library (~200, open-source dataset) into SQLite
 - [x] Exercise list: search + filter by muscle
-- [ ] 4 starter plans seeded
+- [x] 4 starter plans seeded
 - [ ] Plans tab: current plan card ("Day 4 of 6"), created by you, starter, saved
 - [ ] Plan builder: Basics (name, goal, days/week, rest days) → Add exercises → Sets & reps → Save
 - [ ] Edit, duplicate, delete, set as current

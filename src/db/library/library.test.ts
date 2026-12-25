@@ -1,5 +1,7 @@
 import { DRAWINGS } from '@/db/library/drawings';
 import { EXERCISES } from '@/db/library/exercises';
+import { STARTER_PLANS } from '@/db/library/starterPlans';
+import { WEEKDAYS } from '@/lib/week';
 
 const { readdirSync } = jest.requireActual('fs');
 
@@ -36,5 +38,26 @@ describe('drawings', () => {
     const files: string[] = readdirSync(`assets/exercises/${folder}`);
     const pictures = files.filter((name) => name.endsWith('.png')).map((name) => name.slice(0, -4));
     expect(pictures.sort()).toEqual(Object.keys(DRAWINGS).sort());
+  });
+});
+
+describe('starter plans', () => {
+  test('are the four from the PRD', () => {
+    expect(STARTER_PLANS.map((plan) => [plan.name, plan.days.length])).toEqual([
+      ['Beginner Full Body', 2],
+      ['Full Body', 3],
+      ['Upper / Lower', 4],
+      ['Push Pull Legs', 6],
+    ]);
+  });
+
+  test.each(STARTER_PLANS)('$name fits in a week and only uses exercises we have', (plan) => {
+    expect(plan.days.length + plan.restDays.length).toBe(WEEKDAYS.length);
+
+    for (const day of plan.days) {
+      const ids = day.exercises.map((exercise) => exercise.id);
+      expect(ids.filter((id) => !exerciseIds.includes(id))).toEqual([]);
+      expect(repeated(ids)).toEqual([]);
+    }
   });
 });

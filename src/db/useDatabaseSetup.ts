@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { prepareDatabase } from '@/db/client';
+import { prepareDatabase } from '@/db/prepare';
 
 /** Prepares the database when the app opens. If that fails, `retry` tries again. */
 export function useDatabaseSetup() {
