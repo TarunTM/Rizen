@@ -1,3 +1,4 @@
+import { sql } from 'drizzle-orm';
 import { useRouter } from 'expo-router';
 import Play from 'lucide-react-native/icons/play';
 import { useState, type ReactNode } from 'react';
@@ -10,17 +11,23 @@ import { Chip } from '@/components/Chip';
 import { ProgressRing } from '@/components/ProgressRing';
 import { Screen } from '@/components/Screen';
 import { XPBar } from '@/components/XPBar';
+import { db } from '@/db/client';
 import { spacing, typography, type TextVariant } from '@/theme';
 
 const MUSCLES = ['All', 'Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core'];
 const TEXT_VARIANTS = Object.keys(typography) as TextVariant[];
 const WEEKLY_GOAL = 5;
+const COUNT_TABLES = sql`
+  SELECT count(*) AS total FROM sqlite_master
+  WHERE type = 'table' AND name NOT IN ('sqlite_sequence', '__drizzle_migrations')
+`;
 
 /** Every shared component on one page, to check on a real phone. Development builds only. */
 export default function GalleryScreen() {
   const router = useRouter();
   const [workouts, setWorkouts] = useState(3);
   const [muscle, setMuscle] = useState('All');
+  const [tables] = useState(() => db.get<{ total: number }>(COUNT_TABLES).total);
 
   const goalReached = workouts >= WEEKLY_GOAL;
 
@@ -72,6 +79,13 @@ export default function GalleryScreen() {
             {variant} 0123456789
           </AppText>
         ))}
+      </Section>
+
+      <Section title="Database">
+        <Card>
+          <AppText variant="title">{tables} tables ready</AppText>
+          <AppText color="textSecondary">Saved in a file on this device. Works offline.</AppText>
+        </Card>
       </Section>
 
       <Button

@@ -1,0 +1,170 @@
+/**
+ * The local database. It is the source of truth: the app works fully offline.
+ * After changing this file, run: npm run db:generate -- --name what_changed
+ *
+ * Weights and volumes are always stored in kg. Screens convert them if the user prefers lb.
+ */
+import { sql } from 'drizzle-orm';
+import { index, integer, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core';
+
+/** Random text ids, not 1, 2, 3: rows made offline on two phones can sync later without clashing. */
+const id = () =>
+  text('id')
+    .primaryKey()
+    .default(sql`(lower(hex(randomblob(16))))`);
+
+const GOALS = ['strength', 'hypertrophy', 'endurance', 'general'] as const;
+
+export const users = sqliteTable('users', {
+  id: id(),
+  // Empty until onboarding asks for them.
+  name: text('name'),
+  goal: text('goal', { enum: GOALS }),
+  experience: text('experience', { enum: ['beginner', 'inconsistent', 'regular'] }),
+  /** Workouts per week */
+  weeklyGoal: integer('weekly_goal').notNull().default(3),
+  units: text('units', { enum: ['kg', 'lb'] })
+    .notNull()
+    .default('kg'),
+  level: integer('level').notNull().default(1),
+  /** Lifetime total */
+  xp: integer('xp').notNull().default(0),
+});
+
+export const exercises = sqliteTable('exercises', {
+  /** Readable and permanent, for example "barbell-bench-press". Plans and history point to it. */
+  id: text('id').primaryKey(),
+  name: text('name').notNull(),
+  muscle: text('muscle').notNull(),
+  equipment: text('equipment').notNull(),
+  image: text('image'),
+  cues: text('cues', { mode: 'json' })
+    .$type<string[]>()
+    .notNull()
+    .default(sql`'[]'`),
+});
+
+export const plans = sqliteTable(
+  'plans',
+  {
+    id: id(),
+    name: text('name').notNull(),
+    goal: text('goal', { enum: GOALS }).notNull(),
+    daysPerWeek: integer('days_per_week').notNull(),
+    /** Fixed weekdays, 0 = Monday to 6 = Sunday. JavaScript's own getDay() starts on Sunday. */
+    restDays: text('rest_days', { mode: 'json' })
+      .$type<number[]>()
+      .notNull()
+      .default(sql`'[]'`),
+    isCurrent: integer('is_current', { mode: 'boolean' }).notNull().default(false),
+    source: text('source', { enum: ['user', 'starter', 'saved'] })
+      .notNull()
+      .default('user'),
+  },
+  (table) => [
+    // Only one plan can be the current one.
+    uniqueIndex('plans_one_current')
+      .on(table.isCurrent)
+      .where(sql`${table.isCurrent} = 1`),
+  ],
+);
+
+export const planDays = sqliteTable(
+  'plan_days',
+  {
+    id: id(),
+    planId: text('plan_id')
+      .notNull()
+      .references(() => plans.id, { onDelete: 'cascade' }),
+    /** Order in the plan, starting at 0. "Day 4 of 6" is index 3. */
+    dayIndex: integer('day_index').notNull(),
+    /** For example "Push Day" */
+    name: text('name').notNull(),
+  },
+  (table) => [uniqueIndex('plan_days_plan_id_day_index').on(table.planId, table.dayIndex)],
+);
+
+export const planExercises = sqliteTable(
+  'plan_exercises',
+  {
+    id: id(),
+    planDayId: text('plan_day_id')
+      .notNull()
+      .references(() => planDays.id, { onDelete: 'cascade' }),
+    exerciseId: text('exercise_id')
+      .notNull()
+      .references(() => exercises.id),
+    /** Order within the day, starting at 0 */
+    position: integer('position').notNull(),
+    sets: integer('sets').notNull(),
+    reps: integer('reps').notNull(),
+    /** Empty until the user picks a weight */
+    weight: real('weight'),
+    restSec: integer('rest_sec').notNull().default(90),
+  },
+  (table) => [index('plan_exercises_plan_day_id').on(table.planDayId)],
+);
+
+export const workouts = sqliteTable(
+  'workouts',
+  {
+    id: id(),
+    /** Empty for a workout without a plan, or if the plan was deleted later. History stays. */
+    planDayId: text('plan_day_id').references(() => planDays.id, { onDelete: 'set null' }),
+    /** Copied from the plan day at the start, so history keeps its title if the plan changes. */
+    name: text('name').notNull(),
+    startedAt: integer('started_at', { mode: 'timestamp_ms' }).notNull(),
+    /** Empty while the workout is in progress. This is how we find it after the app was killed. */
+    endedAt: integer('ended_at', { mode: 'timestamp_ms' }),
+    volume: real('volume').notNull().default(0),
+    xp: integer('xp').notNull().default(0),
+    isComeback: integer('is_comeback', { mode: 'boolean' }).notNull().default(false),
+    rating: integer('rating'),
+    notes: text('notes'),
+  },
+  (table) => [
+    index('workouts_started_at').on(table.startedAt),
+    index('workouts_plan_day_id').on(table.planDayId),
+  ],
+);
+
+export const sets = sqliteTable(
+  'sets',
+  {
+    id: id(),
+    workoutId: text('workout_id')
+      .notNull()
+      .references(() => workouts.id, { onDelete: 'cascade' }),
+    exerciseId: text('exercise_id')
+      .notNull()
+      .references(() => exercises.id),
+    /** Order of the exercise within the workout, starting at 0 */
+    position: integer('position').notNull(),
+    /** Number shown on the set row, starting at 1 */
+    setNo: integer('set_no').notNull(),
+    // Empty while the user is still filling in the row. Every change is saved, finished or not.
+    weight: real('weight'),
+    reps: integer('reps'),
+    done: integer('done', { mode: 'boolean' }).notNull().default(false),
+    isPr: integer('is_pr', { mode: 'boolean' }).notNull().default(false),
+  },
+  (table) => [
+    index('sets_workout_id').on(table.workoutId),
+    index('sets_exercise_id').on(table.exerciseId),
+  ],
+);
+
+/** Holds a single row, with id 1. */
+export const streakState = sqliteTable('streak_state', {
+  id: integer('id').primaryKey().default(1),
+  current: integer('current').notNull().default(0),
+  best: integer('best').notNull().default(0),
+  freezes: integer('freezes').notNull().default(0),
+  /** The user's local date as "2026-12-31", not a time, so changing time zone can't shift the day. */
+  lastEvaluatedDate: text('last_evaluated_date'),
+});
+
+export const userBadges = sqliteTable('user_badges', {
+  badgeId: text('badge_id').primaryKey(),
+  unlockedAt: integer('unlocked_at', { mode: 'timestamp_ms' }).notNull(),
+});

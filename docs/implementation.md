@@ -9,7 +9,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] Load Inter fonts; dark background everywhere
 - [x] Bottom tabs: Home · Plans · Record (centre, raised) · Groups · Profile, with placeholder screens
 - [x] Shared components: Button (primary / secondary), Card, Chip, ProgressRing, XPBar
-- [ ] SQLite + Drizzle setup with the schema from `src/db/schema.ts` (see data model below)
+- [x] SQLite + Drizzle setup with the schema from `src/db/schema.ts` (see data model below)
 - [ ] Jest set up for `src/lib/`
 - [ ] Runs on the Nothing Phone 2a ✅
 

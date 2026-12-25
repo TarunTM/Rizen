@@ -8,6 +8,8 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
+import { DatabaseError } from '@/components/DatabaseError';
+import { useDatabaseSetup } from '@/db/useDatabaseSetup';
 import { colors } from '@/theme';
 
 // Keep the splash screen up until the app can draw itself properly.
@@ -35,8 +37,11 @@ export default function RootLayout() {
     Inter_700Bold,
   });
 
+  const database = useDatabaseSetup();
+
   // If a font can't load, open anyway with the phone's font. A plain-looking app beats a stuck one.
-  const ready = fontsLoaded || fontError !== null;
+  const fontsReady = fontsLoaded || fontError !== null;
+  const ready = fontsReady && database.status !== 'loading';
 
   useEffect(() => {
     if (ready) SplashScreen.hide();
@@ -47,11 +52,15 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={navigationTheme}>
       <StatusBar style="light" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-        <Stack.Protected guard={__DEV__}>
-          <Stack.Screen name="gallery" />
-        </Stack.Protected>
-      </Stack>
+      {database.status === 'failed' ? (
+        <DatabaseError onRetry={database.retry} />
+      ) : (
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+          <Stack.Protected guard={__DEV__}>
+            <Stack.Screen name="gallery" />
+          </Stack.Protected>
+        </Stack>
+      )}
     </ThemeProvider>
   );
 }
