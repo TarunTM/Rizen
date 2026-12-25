@@ -14,7 +14,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [ ] Runs on the Nothing Phone 2a ✅
 
 ## Phase 2 — Plans (~1–1.5 weeks)
-- [ ] Seed the exercise library (~200, open-source dataset) into SQLite
+- [x] Seed the exercise library (~200, open-source dataset) into SQLite
 - [ ] Exercise list: search + filter by muscle
 - [ ] 4 starter plans seeded
 - [ ] Plans tab: current plan card ("Day 4 of 6"), created by you, starter, saved
