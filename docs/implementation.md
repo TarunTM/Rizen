@@ -1,0 +1,76 @@
+# implementation.md — Rizen v1
+
+Build in order. Tick each box when done. One phase at a time.
+Estimates are part-time with Claude Code. Total is about 9–11 weeks.
+
+## Phase 1 — Foundation (~1 week)
+- [ ] Create Expo app (TypeScript template) with Expo Router
+- [ ] Theme: `src/theme/colors.ts`, `typography.ts`, `spacing.ts` from `docs/design-system.md`
+- [ ] Load Inter fonts; dark background everywhere
+- [ ] Bottom tabs: Home · Plans · Record (centre, raised) · Groups · Profile, with placeholder screens
+- [ ] Shared components: Button (primary / secondary), Card, Chip, ProgressRing, XPBar
+- [ ] SQLite + Drizzle setup with the schema from `src/db/schema.ts` (see data model below)
+- [ ] Jest set up for `src/lib/`
+- [ ] Runs on the Nothing Phone 2a ✅
+
+## Phase 2 — Plans (~1–1.5 weeks)
+- [ ] Seed the exercise library (~200, open-source dataset) into SQLite
+- [ ] Exercise list: search + filter by muscle
+- [ ] 4 starter plans seeded
+- [ ] Plans tab: current plan card ("Day 4 of 6"), created by you, starter, saved
+- [ ] Plan builder: Basics (name, goal, days/week, rest days) → Add exercises → Sets & reps → Save
+- [ ] Edit, duplicate, delete, set as current
+
+## Phase 3 — Live logger + summary (~2 weeks) ⭐ core
+- [ ] Record tab: today's session preloaded, Start / Start empty workout
+- [ ] Active session store (Zustand), persisted to SQLite on every change
+- [ ] Set rows: previous, weight, reps, ✓; prefilled from last time
+- [ ] Steppers + numeric keypad
+- [ ] Rest timer that auto-starts on tick, +30s / skip, background notification
+- [ ] Add / remove set, add / swap / reorder exercise
+- [ ] Resume the session after the app is killed
+- [ ] Finish flow (unticked-set confirm, discard)
+- [ ] One-screen summary: duration, sets, volume, PRs
+- [ ] `pr.ts` + tests
+
+## Phase 4 — Home, streak, weekly goal, Comeback (~1–1.5 weeks)
+- [ ] `streak.ts` + tests (rest days, swap day, freezes, at least 2 workout days)
+- [ ] Home: streak + freezes, today card (workout / rest / Comeback), week strip, goal ring
+- [ ] Last workout vs last time; recent PRs; weekly volume chart
+- [ ] History calendar + session detail
+- [ ] Comeback: trigger, trimmed session, card
+- [ ] Local notifications: reminder, missed-day nudge (max 1/day)
+
+## Phase 5 — XP, levels, badges (~1 week)
+- [ ] `xp.ts` + tests (values, anti-cheat, level curve)
+- [ ] XP + level bar on summary and Profile
+- [ ] 8 badges + unlock logic; inline unlock on summary
+- [ ] Profile: lifetime stats, best streak, badges with progress, all-time PRs, settings
+
+## Phase 6 — Auth, sync, basic Groups (~1.5–2 weeks)
+- [ ] Supabase project; Google + phone OTP sign-in
+- [ ] Sync: push local workouts → Supabase (local stays the source of truth)
+- [ ] Groups: create, invite link (`rizenapp.in/join/<code>`), join
+- [ ] Weekly leaderboard (goal %, top 10 + me pinned)
+- [ ] Check-ins on workout finish; nudge (push, max 1/member/day)
+- [ ] Row-Level Security rules
+
+## Phase 7 — Polish + beta (~1–2 weeks)
+- [ ] Onboarding flow (≤ 90 s to first workout)
+- [ ] Empty states, loading states, error states
+- [ ] PostHog analytics: activation, week-4 retention, Comeback conversion
+- [ ] Privacy policy page on rizenapp.in
+- [ ] Closed beta with friends / gym (Play Store internal testing)
+
+## Data model (SQLite now, mirrored in Supabase in Phase 6)
+| Table | Key fields |
+|---|---|
+| users | id, name, goal, experience, weekly_goal, units, level, xp |
+| exercises | id, name, muscle, equipment, image, cues |
+| plans | id, name, goal, days_per_week, rest_days, is_current, source |
+| plan_days / plan_exercises | plan_id, day_index, exercise_id, sets, reps, weight, rest_sec |
+| workouts | id, plan_day_id, started_at, ended_at, volume, xp, is_comeback, rating, notes |
+| sets | workout_id, exercise_id, set_no, weight, reps, done, is_pr |
+| streak_state | current, best, freezes, last_evaluated_date |
+| user_badges | badge_id, unlocked_at |
+| groups / group_members / checkins / nudges | Phase 6 only |
