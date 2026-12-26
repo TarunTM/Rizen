@@ -8,13 +8,22 @@ import {
   findSet,
   followWeight,
   isDone,
+  isForgotten,
+  isOver,
   nextSet,
   tickSet,
+  totalsOf,
   untickSet,
   type SessionSet,
 } from '@/lib/session';
 import { formatWeight } from '@/lib/units';
-import { addToSession, changeSession, swapInSession, useSession } from '@/stores/session';
+import {
+  addToSession,
+  changeSession,
+  restartSession,
+  swapInSession,
+  useSession,
+} from '@/stores/session';
 import { getUnits } from '@/stores/units';
 
 /** The number you are changing with the keypad */
@@ -33,10 +42,12 @@ type LoggerStore = {
   /** The exercise whose sets you see. The others show one line. */
   openId: string | null;
   editing: Editing | null;
+  /** When you last said that you are still training */
+  keptAt: number;
 };
 
 /** What is open on the logger. The numbers themselves are in stores/session.ts, and saved. */
-export const useLogger = create<LoggerStore>(() => ({ openId: null, editing: null }));
+export const useLogger = create<LoggerStore>(() => ({ openId: null, editing: null, keptAt: 0 }));
 
 const getSet = (setId: string) => {
   const { session } = useSession.getState();
@@ -65,6 +76,24 @@ export function addAndOpen(exercises: Exercise[]) {
 export function swapAndOpen(exerciseId: string, exercise: Exercise) {
   swapInSession(exerciseId, exercise);
   useLogger.setState({ openId: exercise.id });
+}
+
+// ───────────────────────── Still training? ─────────────────────────
+
+/** Nothing ticked for a long time, and we didn't ask you about it yet. */
+export function seemsForgotten(): boolean {
+  const { session } = useSession.getState();
+  return session !== null && isForgotten(session, Date.now(), useLogger.getState().keptAt);
+}
+
+/** "Yes, still training." We don't ask again for an hour. */
+export function keepTraining() {
+  const { session } = useSession.getState();
+  if (!session) return;
+  const now = Date.now();
+  useLogger.setState({ keptAt: now });
+  // You opened it hours ago and only start now. Else it would count for the day you opened it.
+  if (isOver(session, now) && totalsOf(session).done === 0) restartSession();
 }
 
 // ───────────────────────── Keypad ─────────────────────────

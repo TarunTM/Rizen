@@ -1,8 +1,8 @@
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import Check from 'lucide-react-native/icons/check';
 import Plus from 'lucide-react-native/icons/plus';
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { AppState, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -14,8 +14,14 @@ import { LoggerExercise } from '@/components/LoggerExercise';
 import { LoggerHeader } from '@/components/LoggerHeader';
 import { LoggerMenu } from '@/components/LoggerMenu';
 import { RestBar } from '@/components/RestBar';
-import { findSet, isDone, isForgotten, totalsOf, type Session } from '@/lib/session';
-import { closeKeypad, openCurrentExercise, useLogger } from '@/stores/logger';
+import { findSet, isDone, totalsOf, type Session } from '@/lib/session';
+import {
+  closeKeypad,
+  keepTraining,
+  openCurrentExercise,
+  seemsForgotten,
+  useLogger,
+} from '@/stores/logger';
 import { discardSession, finishSession, useSession } from '@/stores/session';
 import { colors, radius, size, spacing } from '@/theme';
 
@@ -28,15 +34,31 @@ export function Logger({ session }: { session: Session }) {
 
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [question, setQuestion] = useState<FinishQuestion | null>(() =>
-    isForgotten(session, Date.now()) ? 'forgotten' : null,
-  );
+  const [question, setQuestion] = useState<FinishQuestion | null>(null);
 
   // Starts where you are, also after the app was closed. Leaving the page ends the typing.
   useEffect(() => {
     openCurrentExercise();
     return closeKeypad;
   }, []);
+
+  // Asked when this page opens, and when you come back to the app with this page open. Not while
+  // another page is on top: the answer can close this one.
+  useFocusEffect(
+    useCallback(() => {
+      const askIfForgotten = () => {
+        if (!seemsForgotten()) return;
+        closeKeypad();
+        setMenuOpen(false);
+        setQuestion('forgotten');
+      };
+      askIfForgotten();
+      const listener = AppState.addEventListener('change', (state) => {
+        if (state === 'active') askIfForgotten();
+      });
+      return () => listener.remove();
+    }, []),
+  );
 
   const openMenu = useCallback((exerciseId: string) => {
     closeKeypad();
@@ -61,6 +83,11 @@ export function Logger({ session }: { session: Session }) {
     closeKeypad();
     if (allDone) finish();
     else setQuestion(done === 0 ? 'nothing done' : 'sets left');
+  };
+
+  const closeQuestion = () => {
+    if (question === 'forgotten') keepTraining();
+    setQuestion(null);
   };
 
   const discard = () => {
@@ -145,7 +172,7 @@ export function Logger({ session }: { session: Session }) {
       <FinishSheet
         session={session}
         question={question}
-        onClose={() => setQuestion(null)}
+        onClose={closeQuestion}
         onFinish={finish}
         onDiscard={discard}
       />

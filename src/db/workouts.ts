@@ -170,10 +170,12 @@ type WorkoutToStart = {
 
 /** A new workout with every row filled in. `saveSession` puts it in the database. */
 export function createSession({ exercises, ...workout }: WorkoutToStart): Session {
+  const now = new Date();
   return {
     id: newId(),
     ...workout,
-    startedAt: Date.now(),
+    startedAt: now.getTime(),
+    date: toDay(now),
     exercises: exercises.map(toSessionExercise),
     rest: null,
   };
@@ -198,6 +200,7 @@ export function getActiveSession(): Session | null {
     planDayId: workout.planDayId,
     name: workout.name,
     startedAt: workout.startedAt.getTime(),
+    date: workout.date,
     isComeback: workout.isComeback,
     exercises: byExercise(workout.sets).map((rows) => ({
       exercise: rows[0]!.exercise,
@@ -220,14 +223,11 @@ export function getActiveSession(): Session | null {
 /** Writes what changed between the two, and nothing else. `before` is null for a new workout. */
 export function saveSession(before: Session | null, after: Session) {
   db.transaction((tx) => {
+    const row = toWorkoutRow(after);
     if (!before) {
-      tx.insert(workouts).values(toWorkoutRow(after)).run();
-    } else if (before.rest !== after.rest) {
-      const { restStartedAt, restEndsAt } = toWorkoutRow(after);
-      tx.update(workouts)
-        .set({ restStartedAt, restEndsAt })
-        .where(eq(workouts.id, after.id))
-        .run();
+      tx.insert(workouts).values({ id: after.id, planDayId: after.planDayId, ...row }).run();
+    } else if (JSON.stringify(row) !== JSON.stringify(toWorkoutRow(before))) {
+      tx.update(workouts).set(row).where(eq(workouts.id, after.id)).run();
     }
     saveRows(tx, before ? toRows(before) : [], toRows(after));
   });
@@ -249,13 +249,14 @@ export function finishWorkout(session: Session, endedAt: number) {
     );
 
     // Everything once more, not only the changes. If saving failed earlier, this repairs it.
-    const end = { endedAt: new Date(endedAt), volume: totalsOf(done).volume };
+    const row = {
+      ...toWorkoutRow(done),
+      endedAt: new Date(endedAt),
+      volume: totalsOf(done).volume,
+    };
     tx.insert(workouts)
-      .values({ ...toWorkoutRow(done), ...end })
-      .onConflictDoUpdate({
-        target: workouts.id,
-        set: { ...end, restStartedAt: null, restEndsAt: null },
-      })
+      .values({ id: done.id, planDayId: done.planDayId, ...row })
+      .onConflictDoUpdate({ target: workouts.id, set: row })
       .run();
     tx.delete(sets).where(eq(sets.workoutId, session.id)).run();
     saveRows(tx, [], toRows(done));
@@ -275,15 +276,16 @@ export function reviewWorkout(id: string, review: { rating?: number | null; note
   db.update(workouts).set(review).where(eq(workouts.id, id)).run();
 }
 
-function toWorkoutRow({ id, planDayId, name, isComeback, startedAt, rest }: Session) {
-  const start = new Date(startedAt);
+/**
+ * What can change while the workout runs. Not the plan day: if you edit or delete the plan
+ * meanwhile, the database knows better which day it is.
+ */
+function toWorkoutRow({ name, date, isComeback, startedAt, rest }: Session) {
   return {
-    id,
-    planDayId,
     name,
+    date,
     isComeback,
-    date: toDay(start),
-    startedAt: start,
+    startedAt: new Date(startedAt),
     restStartedAt: rest && new Date(rest.startedAt),
     restEndsAt: rest && new Date(rest.endsAt),
   };

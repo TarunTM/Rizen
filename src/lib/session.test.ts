@@ -12,11 +12,13 @@ import {
   extendRest,
   followWeight,
   isForgotten,
+  isOver,
   moveExercise,
   nextSet,
   prefillSets,
   removeExercise,
   removeSet,
+  startAgain,
   stopRest,
   swapExercise,
   tickSet,
@@ -54,6 +56,7 @@ const session = (...exercises: SessionExercise[]): Session => ({
   planDayId: null,
   name: 'Push Day',
   startedAt: 0,
+  date: '2026-12-21',
   isComeback: false,
   exercises,
   rest: null,
@@ -314,5 +317,41 @@ describe('a workout you forgot to finish', () => {
   it('ends at your last set if that was long ago', () => {
     expect(isForgotten(start, 24 * 60 * MINUTE)).toBe(true);
     expect(endOf(start, 24 * 60 * MINUTE)).toBe(40 * MINUTE);
+  });
+
+  it('is not asked about again right after you said you are still training', () => {
+    const keptAt = 120 * MINUTE;
+    expect(isForgotten(start, 121 * MINUTE)).toBe(true);
+    expect(isForgotten(start, 121 * MINUTE, keptAt)).toBe(false);
+    expect(isForgotten(start, 181 * MINUTE, keptAt)).toBe(true);
+  });
+
+  it('is over after more than 3 hours without a set', () => {
+    expect(isOver(start, (40 + 180) * MINUTE)).toBe(false);
+    expect(isOver(start, (40 + 181) * MINUTE)).toBe(true);
+  });
+});
+
+describe('a workout you opened yesterday, but only start now', () => {
+  const now = new Date(2026, 11, 22, 7, 30);
+  const opened = {
+    ...session(item('a', [60])),
+    startedAt: new Date(2026, 11, 21, 18, 0).getTime(),
+  };
+
+  it('counts for today, from this moment on', () => {
+    expect(startAgain(opened, now, true)).toEqual({
+      ...opened,
+      startedAt: now.getTime(),
+      date: '2026-12-22',
+      isComeback: true,
+    });
+  });
+
+  it('gets a new name only if that came from the time of day', () => {
+    const empty = { ...opened, name: 'Evening Workout' };
+    expect(startAgain(empty, now, false).name).toBe('Morning Workout');
+    expect(startAgain({ ...empty, planDayId: 'day-1' }, now, false).name).toBe('Evening Workout');
+    expect(startAgain(opened, now, false).name).toBe('Push Day');
   });
 });

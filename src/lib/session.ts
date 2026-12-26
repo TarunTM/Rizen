@@ -1,4 +1,5 @@
 import type { Exercise } from '@/db/schema';
+import { toDay, type Day } from '@/lib/date';
 import type { LoggedSet } from '@/lib/pr';
 
 export type SessionSet = {
@@ -29,6 +30,8 @@ export type Session = {
   planDayId: string | null;
   name: string;
   startedAt: number;
+  /** The day it counts for: the one on your phone when you started. */
+  date: Day;
   isComeback: boolean;
   exercises: SessionExercise[];
   /** The running rest timer. Two moments, so it stays right while the app is closed. */
@@ -144,18 +147,39 @@ export function currentExerciseId(session: Session): string | null {
 /** Without a ticked set for this long, you have most likely left the gym. */
 const FORGOTTEN_AFTER_MS = 60 * 60 * 1000;
 
+/** Nobody rests this long. What you do after it is another workout. */
+const OVER_AFTER_MS = 3 * 60 * 60 * 1000;
+
 /** The last time something happened: a ticked set, or the start. */
 export function lastActivity(session: Session): number {
   return lastTicked(session)?.doneAt ?? session.startedAt;
 }
 
-export function isForgotten(session: Session, now: number): boolean {
-  return now - lastActivity(session) > FORGOTTEN_AFTER_MS;
+/** `keptAt` is when you last told us that you are still training. */
+export function isForgotten(session: Session, now: number, keptAt = 0): boolean {
+  return now - Math.max(lastActivity(session), keptAt) > FORGOTTEN_AFTER_MS;
+}
+
+export function isOver(session: Session, now: number): boolean {
+  return now - lastActivity(session) > OVER_AFTER_MS;
 }
 
 /** The end of the workout. If you forgot to finish it, that is your last set, not now. */
 export function endOf(session: Session, now: number): number {
   return isForgotten(session, now) ? lastActivity(session) : now;
+}
+
+/** You opened the workout hours ago, but only start now. So the time does too, and the day. */
+export function startAgain(session: Session, now: Date, isComeback: boolean): Session {
+  const isNamedAfterTime =
+    session.planDayId === null && session.name === emptyWorkoutName(new Date(session.startedAt));
+  return {
+    ...session,
+    name: isNamedAfterTime ? emptyWorkoutName(now) : session.name,
+    startedAt: now.getTime(),
+    date: toDay(now),
+    isComeback,
+  };
 }
 
 // ───────────────────────── Sets ─────────────────────────

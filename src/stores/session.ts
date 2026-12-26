@@ -23,6 +23,7 @@ import {
   endOf,
   findExercise,
   isDone,
+  startAgain,
   swapExercise,
   type Session,
 } from '@/lib/session';
@@ -103,6 +104,12 @@ export function startEmpty() {
   const isComeback = readToday().todo === 'comeback';
   const name = emptyWorkoutName(new Date());
   saveAndShow(createSession({ planDayId: null, name, isComeback, exercises: [] }));
+}
+
+/** You opened the workout hours ago, but only start now. */
+export function restartSession() {
+  const isComeback = readToday().todo === 'comeback';
+  changeSession((session) => startAgain(session, new Date(), isComeback));
 }
 
 export function addOneSet(exerciseId: string) {
