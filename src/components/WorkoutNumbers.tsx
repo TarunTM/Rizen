@@ -19,11 +19,10 @@ export function WorkoutNumbers({ workout, exercises }: WorkoutNumbersProps) {
         {
           label: 'Duration',
           value: formatDuration((endedAt ?? startedAt).getTime() - startedAt.getTime()),
-          color: 'info',
         },
-        { label: 'Volume', value: formatVolume(volume, units), color: 'primary' },
-        { label: 'Sets', value: plural(sets.length, 'set'), color: 'amber' },
-        { label: 'PRs', value: `${records} new`, color: 'flame' },
+        { label: 'Volume', value: formatVolume(volume, units) },
+        { label: 'Sets', value: plural(sets.length, 'set') },
+        { label: 'PRs', value: `${records} new`, color: records > 0 ? 'amber' : 'text' },
       ]}
     />
   );

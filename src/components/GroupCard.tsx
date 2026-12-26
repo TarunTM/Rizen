@@ -40,7 +40,7 @@ export function GroupCard({ group, onPress }: { group: Group; onPress: () => voi
           <AppText variant="bodyStrong" style={styles.names}>
             {members.length > 1 && place ? `You’re ${ordinal(place)} this week` : 'This week'}
           </AppText>
-          <AppText variant="bodyStrong" color="primary">
+          <AppText variant="bodyStrong">
             {percent}%{members.length > 1 ? ' together' : ''}
           </AppText>
         </View>

@@ -62,7 +62,7 @@ export const ExerciseRow = memo(function ExerciseRow({
           label={added ? 'Added' : toggleLabel}
           icon={added ? Check : toggleLabel === 'Add' ? Plus : undefined}
           size="small"
-          variant={added ? 'filled' : 'outline'}
+          variant="outline"
           selected={added}
           aria-label={`${added ? 'Remove' : toggleLabel} ${exercise.name}`}
           onPress={() => onToggle(exercise)}
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   added: {
-    borderColor: colors.primaryFaint,
+    borderColor: colors.progressFaint,
   },
   main: {
     flex: 1,

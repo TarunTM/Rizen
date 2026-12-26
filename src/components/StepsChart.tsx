@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.chartMuted,
   },
   selected: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.progress,
   },
   label: {
     height: LABEL_HEIGHT,

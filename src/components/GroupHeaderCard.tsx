@@ -23,14 +23,14 @@ export function GroupHeaderCard({ group, onInvite }: { group: Group; onInvite: (
           </AppText>
           <AppText color="textSecondary">{plural(group.members.length, 'member')}</AppText>
         </View>
-        <PillButton label="Invite" icon={UserPlus} size="small" onPress={onInvite} />
+        <PillButton label="Invite" icon={UserPlus} size="small" variant="outline" onPress={onInvite} />
       </View>
       <View style={styles.week}>
         <View style={styles.row}>
           <AppText variant="bodyStrong" style={styles.names}>
             Together this week
           </AppText>
-          <AppText variant="statSmall" color="primary">
+          <AppText variant="statSmall">
             {percent}%
           </AppText>
         </View>

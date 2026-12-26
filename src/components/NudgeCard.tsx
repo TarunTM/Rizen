@@ -17,6 +17,6 @@ export function NudgeCard({ from }: { from: string }) {
 const styles = StyleSheet.create({
   card: {
     borderWidth: 1,
-    borderColor: colors.primaryFaint,
+    borderColor: colors.progressFaint,
   },
 });

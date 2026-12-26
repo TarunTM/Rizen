@@ -95,7 +95,7 @@ export const SetsCard = memo(function SetsCard({
               label={`Set ${index + 1}, weight in ${units}`}
               // BW: your own bodyweight. You can still type extra weight.
               placeholder={bodyweight ? 'BW' : units}
-              placeholderColor={bodyweight ? 'primary' : 'textTertiary'}
+              placeholderColor={bodyweight ? 'textSecondary' : 'textTertiary'}
               value={set.weight}
               onChange={(weight) =>
                 onChange(exercise.id, (old) => changeSet(old, index, { weight }))
@@ -132,8 +132,8 @@ export const SetsCard = memo(function SetsCard({
           onPress={() => onChange(exercise.id, addSet)}
           style={({ pressed }) => [styles.action, pressed && styles.pressed]}
         >
-          <Plus size={size.iconTiny} color={colors.primary} strokeWidth={2.5} />
-          <AppText variant="chip" color="primary">
+          <Plus size={size.iconTiny} color={colors.text} strokeWidth={2.5} />
+          <AppText variant="chip">
             Add set
           </AppText>
         </Pressable>

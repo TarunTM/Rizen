@@ -28,7 +28,7 @@ export function LevelCard({ lifetimeXp, rank, onPress }: LevelCardProps) {
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
-      <ProgressRing value={xp} max={target} label={`Level ${level}`} color="neutral">
+      <ProgressRing value={xp} max={target} label={`Level ${level}`}>
         <AppText variant="tag" color="textSecondary" maxFontSizeMultiplier={1.2}>
           LEVEL
         </AppText>
@@ -38,7 +38,7 @@ export function LevelCard({ lifetimeXp, rank, onPress }: LevelCardProps) {
       </ProgressRing>
       <View style={styles.main}>
         <AppText variant="cardTitle">{title}</AppText>
-        <XPBar xp={xp} target={target} color="neutral" />
+        <XPBar xp={xp} target={target} />
       </View>
       <View style={styles.rank}>
         <RankPicture id={rank?.id ?? 'iron'} size={RANK_SIZE} locked={!rank} />

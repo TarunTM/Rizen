@@ -69,7 +69,7 @@ export function TodayCard({
       >
         <View style={styles.buttons}>
           <Button label="Pick a plan" compact flat onPress={onChoosePlan} />
-          <LinkButton label="Start an empty workout" color="text" onPress={onStartEmpty} />
+          <LinkButton label="Start an empty workout" onPress={onStartEmpty} />
         </View>
       </WorkoutCard>
     );
@@ -112,7 +112,7 @@ export function TodayCard({
             flat
             onPress={() => onStart({ short: true })}
           />
-          <LinkButton label="Do the full workout" color="text" onPress={onStart} />
+          <LinkButton label="Do the full workout" onPress={onStart} />
         </View>
       </WorkoutCard>
     );

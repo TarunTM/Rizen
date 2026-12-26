@@ -17,7 +17,7 @@ type ChoiceTileProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** Big choice in a form, such as a goal. The selected one is filled with lime. */
+/** Big choice in a form, such as a goal. The selected one is outlined in white, so it doesn't compete with the main button. */
 export function ChoiceTile({
   label,
   selected,
@@ -27,8 +27,6 @@ export function ChoiceTile({
   'aria-label': ariaLabel,
   style,
 }: ChoiceTileProps) {
-  const color = selected ? 'onPrimary' : 'text';
-
   return (
     <Pressable
       role="button"
@@ -43,10 +41,10 @@ export function ChoiceTile({
         style,
       ]}
     >
-      {selected && Icon ? <Icon size={size.iconSmall} color={colors[color]} /> : null}
+      {selected && Icon ? <Icon size={size.iconSmall} color={colors.text} /> : null}
       <AppText
         variant={square ? 'cardTitle' : 'rowTitle'}
-        color={color}
+        color={selected ? 'text' : 'textSecondary'}
         numberOfLines={1}
         maxFontSizeMultiplier={1.4}
       >
@@ -73,8 +71,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.option,
   },
   selected: {
-    borderColor: colors.primary,
-    backgroundColor: colors.primary,
+    borderColor: colors.text,
+    backgroundColor: colors.surface2,
   },
   pressed: {
     opacity: 0.8,

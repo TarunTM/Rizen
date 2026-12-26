@@ -19,7 +19,7 @@ export function LoggedExercises({ exercises }: { exercises: LoggedExercise[] }) 
         <View key={exercise.id} style={styles.row}>
           <Check
             size={size.iconSmall}
-            color={colors.primary}
+            color={colors.progress}
             strokeWidth={2.5}
             style={styles.check}
           />

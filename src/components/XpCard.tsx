@@ -29,7 +29,7 @@ export function XpCard({ parts }: { parts: XpPart[] }) {
   return (
     <Card outlined style={styles.card}>
       <View accessible style={styles.total}>
-        <AppText variant="display" color="primary">
+        <AppText variant="display" color="progress">
           +{sumXp(parts)} XP
         </AppText>
         <AppText variant="label" color="textSecondary">

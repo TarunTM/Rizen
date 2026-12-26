@@ -23,7 +23,7 @@ export function LifetimeStats({ workouts, bestStreak, rank }: LifetimeStatsProps
           <View style={styles.rank}>
             <RankPicture id={rank.id} size={RANK_SIZE} />
           </View>
-          <AppText variant="tag" color="info">
+          <AppText variant="tag" color="textSecondary">
             {rank.name}
           </AppText>
         </View>

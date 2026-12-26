@@ -7,7 +7,7 @@ import { muscleGroupOf, type MuscleGroup } from '@/lib/muscles';
 import { colors, gradients, radius, size, type GradientToken } from '@/theme';
 
 const GROUP_GRADIENTS: Record<MuscleGroup, GradientToken> = {
-  chest: 'tileLime',
+  chest: 'tileTeal',
   back: 'tilePurple',
   legs: 'tileOrange',
   arms: 'tilePink',

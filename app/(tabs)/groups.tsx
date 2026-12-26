@@ -46,7 +46,7 @@ export default function GroupsScreen() {
           <Button label="Try again" onPress={loadGroups} />
         </MessageCard>
       ) : (
-        <ActivityIndicator color={colors.primary} size="large" style={styles.waiting} />
+        <ActivityIndicator color={colors.text} size="large" style={styles.waiting} />
       );
     }
     if (groups.length === 0) {

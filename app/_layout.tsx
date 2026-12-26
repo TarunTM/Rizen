@@ -31,7 +31,7 @@ const navigationTheme = {
     card: colors.bg,
     border: colors.border,
     text: colors.text,
-    primary: colors.primary,
+    primary: colors.text,
   },
 };
 

@@ -82,7 +82,7 @@ export function SheetRow({
   repeat,
   onPress,
 }: SheetRowProps) {
-  const color = danger ? 'danger' : selected ? 'primary' : 'text';
+  const color = danger ? 'danger' : 'text';
 
   return (
     <Pressable
@@ -102,7 +102,7 @@ export function SheetRow({
       <AppText variant="rowTitle" color={color} style={styles.rowLabel}>
         {label}
       </AppText>
-      {selected ? <Check size={size.iconMedium} color={colors.primary} /> : null}
+      {selected ? <Check size={size.iconMedium} color={colors.text} /> : null}
       {hint ? (
         <AppText variant="caption" color="textSecondary">
           {hint}

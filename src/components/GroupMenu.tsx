@@ -77,7 +77,6 @@ export function GroupMenu({
           <SheetButtons>
             <AppText
               variant="display"
-              color="primary"
               selectable
               aria-label={`Code ${[...group.code].join(' ')}`}
               style={{ textAlign: 'center', letterSpacing: CODE_SPACING }}

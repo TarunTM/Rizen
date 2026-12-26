@@ -61,11 +61,11 @@ function RecordGlow() {
     <Svg width={GLOW_SIZE} height={GLOW_SIZE} style={styles.glow}>
       <Defs>
         <RadialGradient id="glow">
-          <Stop offset="0" stopColor={colors.primary} stopOpacity={0.19} />
-          <Stop offset="0.25" stopColor={colors.primary} stopOpacity={0.14} />
-          <Stop offset="0.5" stopColor={colors.primary} stopOpacity={0.064} />
-          <Stop offset="0.7" stopColor={colors.primary} stopOpacity={0.024} />
-          <Stop offset="1" stopColor={colors.primary} stopOpacity={0} />
+          <Stop offset="0" stopColor={colors.text} stopOpacity={0.19} />
+          <Stop offset="0.25" stopColor={colors.text} stopOpacity={0.14} />
+          <Stop offset="0.5" stopColor={colors.text} stopOpacity={0.064} />
+          <Stop offset="0.7" stopColor={colors.text} stopOpacity={0.024} />
+          <Stop offset="1" stopColor={colors.text} stopOpacity={0} />
         </RadialGradient>
       </Defs>
       <Circle cx={GLOW_SIZE / 2} cy={GLOW_SIZE / 2} r={GLOW_SIZE / 2} fill="url(#glow)" />

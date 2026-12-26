@@ -54,9 +54,9 @@ export function pullToRefresh(onRefresh: (() => void) | undefined, refreshing: b
       refreshing={refreshing}
       onRefresh={onRefresh}
       progressViewOffset={offset}
-      colors={[colors.onPrimary]}
-      progressBackgroundColor={colors.primary}
-      tintColor={colors.primary}
+      colors={[colors.text]}
+      progressBackgroundColor={colors.surface2}
+      tintColor={colors.text}
     />
   ) : undefined;
 }

@@ -73,8 +73,8 @@ export function NumberField(props: NumberFieldProps) {
         // Keeps the keyboard open on the way to the next field.
         submitBehavior={onNext ? 'submit' : 'blurAndSubmit'}
         onSubmitEditing={onNext}
-        selectionColor={colors.primary}
-        cursorColor={colors.primary}
+        selectionColor={colors.text}
+        cursorColor={colors.text}
         keyboardAppearance="dark"
         maxFontSizeMultiplier={1.4}
         style={styles.field}

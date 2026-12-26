@@ -44,7 +44,7 @@ export function WeekCard({ week: { done, goal, days }, note, onPress }: WeekCard
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={styles.row}>
-        <ProgressRing value={done} max={goal} label="Weekly goal" color="neutral">
+        <ProgressRing value={done} max={goal} label="Weekly goal">
           <AppText variant="stat" maxFontSizeMultiplier={1.2}>
             {done}
             <AppText variant="captionStrong" color="textSecondary" maxFontSizeMultiplier={1.2}>
@@ -83,9 +83,9 @@ export function WeekCard({ week: { done, goal, days }, note, onPress }: WeekCard
 type Look = { icon?: LucideIcon; iconColor?: ColorToken; fill?: ColorToken; line?: ColorToken };
 
 const LOOKS: Record<WeekDay['state'], Look> = {
-  trained: { icon: Check, iconColor: 'onPrimary', fill: 'neutral' },
+  trained: { icon: Check, iconColor: 'onPrimary', fill: 'progress' },
   // Done, but on another day
-  'made up': { icon: Check, iconColor: 'neutral', line: 'neutral' },
+  'made up': { icon: Check, iconColor: 'progress', line: 'progress' },
   rest: { icon: Moon, iconColor: 'textSecondary', fill: 'surface2' },
   frozen: { icon: Snowflake, iconColor: 'info', fill: 'infoFaint' },
   // Moved: you can still do it on your next rest day.

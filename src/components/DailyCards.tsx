@@ -52,7 +52,6 @@ export function DailyCards({ numbers, today, onWeight, onSteps }: DailyCardsProp
             to={today}
             days={LINE_DAYS}
             height={GRAPH_HEIGHT}
-            color="neutral"
           />
         ) : null}
       </DailyCard>
@@ -64,7 +63,7 @@ export function DailyCards({ numbers, today, onWeight, onSteps }: DailyCardsProp
         invite={counter === 'can connect' ? 'Count my steps' : undefined}
         onPress={onSteps}
       >
-        <ProgressBar progress={toProgress(steps ?? 0, stepGoal)} color="neutral" />
+        <ProgressBar progress={toProgress(steps ?? 0, stepGoal)} />
       </DailyCard>
     </View>
   );

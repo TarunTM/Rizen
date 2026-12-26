@@ -26,7 +26,7 @@ export function StepProgress({ step, total, name }: StepProgressProps) {
         <AppText variant="captionStrong" color="textSecondary">
           Step {step} of {total}
         </AppText>
-        <AppText variant="captionStrong" color="primary">
+        <AppText variant="captionStrong">
           {name}
         </AppText>
       </View>
@@ -59,6 +59,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface2,
   },
   done: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.progress,
   },
 });

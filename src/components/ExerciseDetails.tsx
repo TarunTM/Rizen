@@ -58,7 +58,7 @@ export function ExerciseDetails({ exercise, bottom }: ExerciseDetailsProps) {
             {exercise.cues.map((cue, index) => (
               <View key={cue} style={styles.cue}>
                 <View style={styles.number}>
-                  <AppText variant="captionStrong" color="primary">
+                  <AppText variant="captionStrong">
                     {index + 1}
                   </AppText>
                 </View>

@@ -70,11 +70,11 @@ export function RestBar({ rest, session, openId }: RestBarProps) {
           onPress={askForNotifications}
           style={({ pressed }) => [styles.ask, pressed && styles.pressed]}
         >
-          <Bell size={size.iconTiny} color={colors.primary} />
+          <Bell size={size.iconTiny} color={colors.text} />
           <AppText variant="caption" color="textSecondary" style={styles.askText}>
             Get a signal when your rest is over, also with the screen off
           </AppText>
-          <AppText variant="captionStrong" color="primary">
+          <AppText variant="captionStrong">
             Turn on
           </AppText>
         </Pressable>

@@ -49,8 +49,8 @@ export function TextField({
         value={value}
         aria-label={label}
         placeholderTextColor={colors.textTertiary}
-        selectionColor={colors.primary}
-        cursorColor={colors.primary}
+        selectionColor={colors.text}
+        cursorColor={colors.text}
         keyboardAppearance="dark"
         onFocus={(event) => {
           setFocused(true);
@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     minHeight: size.searchHeight,
   },
   focused: {
-    borderColor: colors.primary,
+    borderColor: colors.text,
   },
   input: {
     ...typography.input,

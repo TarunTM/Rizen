@@ -63,7 +63,7 @@ export const LoggerExercise = memo(function LoggerExercise({
           <AppText variant="rowTitle" numberOfLines={2}>
             {exercise.name}
           </AppText>
-          <AppText variant="caption" color={finished ? 'primary' : 'textSecondary'}>
+          <AppText variant="caption" color={finished ? 'progress' : 'textSecondary'}>
             {summary}
           </AppText>
         </View>
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.full,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.progress,
   },
   actions: {
     flexDirection: 'row',

@@ -47,7 +47,7 @@ function Row({ label, highlighted = false, value, progress }: RowProps) {
       <View style={styles.text}>
         <AppText
           variant="rowTitle"
-          color={highlighted ? 'primary' : 'text'}
+          color={highlighted ? 'progress' : 'text'}
           style={styles.label}
         >
           {label}

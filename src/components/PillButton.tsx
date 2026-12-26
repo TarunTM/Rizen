@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Pressable } from '@/components/Pressable';
 import type { IconType } from '@/components/SolidIcons';
-import { colors, glow, radius, size, spacing } from '@/theme';
+import { colors, radius, shadow, size, spacing } from '@/theme';
 
 type PillButtonProps = {
   label: string;
@@ -11,6 +11,7 @@ type PillButtonProps = {
   icon?: IconType;
   /** Small: inside a list row. Large: floats above the page. */
   size?: 'small' | 'medium' | 'large';
+  /** Filled is lime, for the main action of a page. Everything else is outlined. */
   variant?: 'filled' | 'outline';
   /** For buttons that switch something on and off */
   selected?: boolean;
@@ -30,7 +31,7 @@ export function PillButton({
   selected,
   'aria-label': ariaLabel,
 }: PillButtonProps) {
-  const color = variant === 'filled' ? 'onPrimary' : 'primary';
+  const color = variant === 'filled' || selected ? 'onPrimary' : 'text';
 
   return (
     // The pill is drawn smaller than a thumb needs, so an invisible frame makes it 48 to tap.
@@ -42,7 +43,7 @@ export function PillButton({
       style={styles.touchArea}
     >
       {({ pressed }) => (
-        <View style={[styles.pill, styles[pillSize], styles[variant], pressed && styles.pressed]}>
+        <View style={[styles.pill, styles[pillSize], styles[variant], selected && styles.selected, pressed && styles.pressed]}>
           {Icon ? (
             <Icon size={ICON_SIZES[pillSize]} color={colors[color]} strokeWidth={2.5} />
           ) : null}
@@ -72,7 +73,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.full,
     borderWidth: size.outline,
-    borderColor: colors.primary,
   },
   small: {
     minHeight: size.pillSmallHeight,
@@ -88,13 +88,19 @@ const styles = StyleSheet.create({
     minHeight: size.tapTarget,
     gap: spacing.sm,
     paddingHorizontal: spacing.ml,
-    boxShadow: glow.floating,
+    boxShadow: shadow.floating,
   },
   filled: {
+    borderColor: colors.primary,
     backgroundColor: colors.primary,
   },
   outline: {
-    backgroundColor: 'transparent',
+    borderColor: colors.border,
+    backgroundColor: colors.surface2,
+  },
+  selected: {
+    borderColor: colors.text,
+    backgroundColor: colors.text,
   },
   pressed: {
     opacity: 0.8,

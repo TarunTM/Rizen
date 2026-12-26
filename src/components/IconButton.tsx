@@ -8,7 +8,7 @@ type IconButtonProps = {
   icon: LucideIcon;
   /** Screen readers say this, because there is no text. */
   label: string;
-  /** Turns the button lime, for example while a filter is on */
+  /** Puts a white line around the button, for example while a filter is on */
   active?: boolean;
   /** You can press it several times in a row. */
   repeat?: boolean;
@@ -34,7 +34,7 @@ export function IconButton({
     >
       {({ pressed }) => (
         <View style={[styles.circle, active && styles.active, pressed && styles.pressed]}>
-          <Icon size={size.iconMedium} color={active ? colors.primary : colors.text} />
+          <Icon size={size.iconMedium} color={colors.text} />
         </View>
       )}
     </Pressable>
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   active: {
-    borderColor: colors.primary,
+    borderColor: colors.text,
   },
   pressed: {
     opacity: 0.7,

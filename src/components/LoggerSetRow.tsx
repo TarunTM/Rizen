@@ -124,7 +124,7 @@ function NumberCell({ set, field, label, text, placeholder }: NumberCellProps) {
         <View style={[styles.typed, editing?.fresh && shown !== '' && styles.marked]}>
           <AppText
             variant="cardTitle"
-            color={shown === '' ? 'textTertiary' : done ? 'primary' : 'text'}
+            color={shown === '' ? 'textTertiary' : done ? 'progress' : 'text'}
             numberOfLines={1}
             maxFontSizeMultiplier={1.3}
           >
@@ -231,10 +231,10 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   fieldDone: {
-    borderColor: colors.primary,
+    borderColor: colors.progressFaint,
   },
   fieldEditing: {
-    borderColor: colors.primary,
+    borderColor: colors.text,
     backgroundColor: colors.surface,
   },
   typed: {
@@ -242,13 +242,13 @@ const styles = StyleSheet.create({
     borderRadius: 4,
   },
   marked: {
-    backgroundColor: colors.primaryFill,
+    backgroundColor: colors.progressFill,
   },
   cursor: {
     width: 2,
     height: 18,
     borderRadius: 1,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.text,
   },
   check: {
     width: CHECK_SIZE,
@@ -264,8 +264,8 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
   },
   checkDone: {
-    borderColor: colors.primary,
-    backgroundColor: colors.primary,
+    borderColor: colors.progress,
+    backgroundColor: colors.progress,
   },
   pressed: {
     opacity: 0.6,

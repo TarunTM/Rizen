@@ -4,7 +4,7 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { AppText } from '@/components/AppText';
 import { toPercent, toProgress } from '@/lib/progress';
-import { colors, type ColorToken, type TextVariant } from '@/theme';
+import { colors, type TextVariant } from '@/theme';
 
 const SIZES = {
   small: { diameter: 72, stroke: 8, text: 'bodyStrong' },
@@ -17,7 +17,6 @@ type ProgressRingProps = {
   /** What the ring measures. Screen readers say it, for example "Weekly goal". */
   label: string;
   size?: keyof typeof SIZES;
-  color?: ColorToken;
   /** In the middle, instead of the percentage */
   children?: ReactNode;
 };
@@ -27,7 +26,6 @@ export function ProgressRing({
   max,
   label,
   size = 'small',
-  color = 'primary',
   children,
 }: ProgressRingProps) {
   const { diameter, stroke, text } = SIZES[size];
@@ -61,7 +59,7 @@ export function ProgressRing({
           cx={center}
           cy={center}
           r={ringRadius}
-          stroke={colors[color]}
+          stroke={colors.progress}
           strokeWidth={stroke}
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - progress)}

@@ -32,7 +32,7 @@ export function BadgeSheet({ open, onClose, status }: BadgeSheetProps) {
           size={PICTURE_SIZE}
         />
         {unlockedAt ? (
-          <AppText variant="bodyStrong" color="primary">
+          <AppText variant="bodyStrong" color="progress">
             Yours since {formatFullDate(toDay(unlockedAt))}
           </AppText>
         ) : badge.goal > 1 ? (

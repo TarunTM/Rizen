@@ -78,7 +78,7 @@ export default function GalleryScreen() {
             size="small"
             label={added ? 'Added' : 'Add'}
             icon={added ? Check : Plus}
-            variant={added ? 'filled' : 'outline'}
+            variant="outline"
             onPress={() => setAdded(!added)}
           />
           <IconButton icon={Search} label="Search" onPress={() => {}} />
@@ -127,7 +127,7 @@ export default function GalleryScreen() {
             <AppText variant="cardTitle">
               {workouts} of {WEEKLY_GOAL} workouts
             </AppText>
-            <AppText color="textSecondary">Tap the lime button to fill the ring.</AppText>
+            <AppText color="textSecondary">Tap the main button to fill the ring.</AppText>
           </View>
         </Card>
         <Card outlined>

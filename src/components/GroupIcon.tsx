@@ -14,7 +14,7 @@ import { colors, gradients, radius, size, type GradientToken } from '@/theme';
 /** The ids are saved on the server, so never change them. */
 export const GROUP_ICONS = {
   flame: { icon: Flame, name: 'Flame', gradient: 'tileOrange' },
-  dumbbell: { icon: Dumbbell, name: 'Dumbbell', gradient: 'tileLime' },
+  dumbbell: { icon: Dumbbell, name: 'Dumbbell', gradient: 'tileTeal' },
   bolt: { icon: Zap, name: 'Lightning', gradient: 'tileYellow' },
   mountain: { icon: Mountain, name: 'Mountain', gradient: 'tileBlue' },
   trophy: { icon: Trophy, name: 'Trophy', gradient: 'tileYellow' },

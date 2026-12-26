@@ -84,7 +84,7 @@ type TabButtonProps = {
 
 function TabButton({ label, focused, onPress, icon }: TabButtonProps) {
   const insets = useSafeAreaInsets();
-  const color = focused ? 'primary' : 'textTertiary';
+  const color = focused ? 'text' : 'textTertiary';
 
   return (
     <Pressable

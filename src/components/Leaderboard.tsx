@@ -41,7 +41,7 @@ export function Leaderboard({ group, onNudge, onMember }: LeaderboardProps) {
               </AppText>
               <Avatar name={member.name} size="small" />
               <View style={styles.names}>
-                <AppText variant="rowTitle" color={isYou ? 'primary' : 'text'} numberOfLines={1}>
+                <AppText variant="rowTitle" numberOfLines={1}>
                   {isYou ? 'You' : member.name}
                 </AppText>
                 <View style={styles.numbers}>
@@ -50,8 +50,8 @@ export function Leaderboard({ group, onNudge, onMember }: LeaderboardProps) {
                   </AppText>
                   {member.trainedToday ? (
                     <View style={styles.today}>
-                      <Check size={size.iconTiny} color={colors.primary} strokeWidth={3} />
-                      <AppText variant="captionStrong" color="primary">
+                      <Check size={size.iconTiny} color={colors.progress} strokeWidth={3} />
+                      <AppText variant="captionStrong" color="progress">
                         Today
                       </AppText>
                     </View>
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.option,
   },
   you: {
-    backgroundColor: colors.primaryFill,
+    backgroundColor: colors.progressFill,
   },
   person: {
     flex: 1,

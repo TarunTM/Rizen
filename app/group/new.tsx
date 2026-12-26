@@ -79,6 +79,6 @@ const styles = StyleSheet.create({
     borderColor: 'transparent',
   },
   selected: {
-    borderColor: colors.primary,
+    borderColor: colors.text,
   },
 });

@@ -20,7 +20,7 @@ type MonthCalendarProps = {
   onOpenDay: (day: Day) => void;
 };
 
-/** One month, with a lime circle on every day you trained. */
+/** One month, with a filled circle on every day you trained. */
 export function MonthCalendar({
   month,
   today,
@@ -158,11 +158,11 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
   },
   trained: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.progress,
   },
   today: {
     borderWidth: size.outline,
-    borderColor: colors.primary,
+    borderColor: colors.text,
   },
   pressed: {
     opacity: 0.7,

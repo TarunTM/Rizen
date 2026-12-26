@@ -4,18 +4,17 @@ import { AppText } from '@/components/AppText';
 import { ProgressBar } from '@/components/ProgressBar';
 import { formatNumber } from '@/lib/format';
 import { toProgress } from '@/lib/progress';
-import { spacing, type ColorToken } from '@/theme';
+import { spacing } from '@/theme';
 
 type XPBarProps = {
   /** XP earned so far in this level */
   xp: number;
   /** XP this level needs */
   target: number;
-  color?: ColorToken;
 };
 
 /** Bar with "3,250 / 4,500 XP" above it. */
-export function XPBar({ xp, target, color = 'primary' }: XPBarProps) {
+export function XPBar({ xp, target }: XPBarProps) {
   const earned = formatNumber(xp);
   const needed = formatNumber(target);
 
@@ -31,14 +30,14 @@ export function XPBar({ xp, target, color = 'primary' }: XPBarProps) {
       style={styles.container}
     >
       <View style={styles.numbers}>
-        <AppText variant="bodyStrong" color={color}>
+        <AppText variant="bodyStrong">
           {earned}
         </AppText>
         <AppText variant="caption" color="textSecondary">
           / {needed} XP
         </AppText>
       </View>
-      <ProgressBar progress={toProgress(xp, target)} color={color} />
+      <ProgressBar progress={toProgress(xp, target)} />
     </View>
   );
 }

@@ -70,7 +70,7 @@ export default function GroupScreen() {
 
   const content = () => {
     if (leaving || (!group && loadedAt === null && (loading || !error))) {
-      return <ActivityIndicator color={colors.primary} size="large" style={styles.waiting} />;
+      return <ActivityIndicator color={colors.text} size="large" style={styles.waiting} />;
     }
     if (!group) {
       return loadedAt === null ? (

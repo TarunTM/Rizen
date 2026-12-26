@@ -17,7 +17,7 @@ import { badgeTones, colors, type BadgeTone } from '@/theme';
 const LOOKS: Record<BadgeId, { icon: LucideIcon; tone: BadgeTone }> = {
   'first-rep': { icon: Dumbbell, tone: 'silver' },
   'week-one': { icon: CalendarCheck, tone: 'green' },
-  'iron-habit': { icon: Zap, tone: 'lime' },
+  'iron-habit': { icon: Zap, tone: 'dawn' },
   'comeback-kid': { icon: RotateCcw, tone: 'flame' },
   'pr-hunter': { icon: Trophy, tone: 'blue' },
   'ten-down': { icon: ChartNoAxesCombined, tone: 'blue' },

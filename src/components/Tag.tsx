@@ -1,11 +1,11 @@
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { colors, radius } from '@/theme';
+import { colors, radius, type ColorToken } from '@/theme';
 
 type TagProps = {
   label: string;
-  /** Blue for facts, lime with a dot for the plan you are following, amber for a new record */
+  /** Grey for facts, with a dot for the plan you are following, amber for a new record */
   variant?: 'info' | 'active' | 'record';
 };
 
@@ -16,13 +16,19 @@ export function Tag({ label, variant = 'info' }: TagProps) {
     <View style={styles.row}>
       <View style={[styles.tag, styles[variant]]}>
         {variant === 'active' ? <View style={styles.dot} /> : null}
-        <AppText variant="tag" color={variant === 'info' ? 'info' : 'onPrimary'}>
+        <AppText variant="tag" color={TEXT_COLORS[variant]}>
           {label}
         </AppText>
       </View>
     </View>
   );
 }
+
+const TEXT_COLORS = {
+  info: 'textSecondary',
+  active: 'progress',
+  record: 'onPrimary',
+} as const satisfies Record<string, ColorToken>;
 
 const styles = StyleSheet.create({
   row: {
@@ -36,13 +42,13 @@ const styles = StyleSheet.create({
   info: {
     paddingHorizontal: 10,
     paddingVertical: 4,
-    backgroundColor: colors.infoFaint,
+    backgroundColor: colors.surface2,
   },
   active: {
     gap: 6,
     paddingHorizontal: 11,
     paddingVertical: 5,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.progressFill,
   },
   record: {
     paddingHorizontal: 10,
@@ -53,6 +59,6 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: radius.full,
-    backgroundColor: colors.onPrimary,
+    backgroundColor: colors.progress,
   },
 });

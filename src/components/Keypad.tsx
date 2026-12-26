@@ -39,7 +39,7 @@ export function Keypad({ field, done }: KeypadProps) {
       <View style={styles.row}>
         <Digits keys="123" />
         <Key label={`Add ${step}`} onPress={() => pressStep(1)} tone="step">
-          <AppText variant="heading" color="primary">
+          <AppText variant="heading">
             +{step}
           </AppText>
         </Key>
@@ -47,7 +47,7 @@ export function Keypad({ field, done }: KeypadProps) {
       <View style={styles.row}>
         <Digits keys="456" />
         <Key label={`Take off ${step}`} onPress={() => pressStep(-1)} tone="step">
-          <AppText variant="heading" color="primary">
+          <AppText variant="heading">
             −{step}
           </AppText>
         </Key>

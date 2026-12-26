@@ -34,8 +34,8 @@ export function DayHeader() {
           aria-label={`Name of day ${dayIndex + 1}`}
           placeholder="e.g. Push Day"
           placeholderTextColor={colors.textTertiary}
-          selectionColor={colors.primary}
-          cursorColor={colors.primary}
+          selectionColor={colors.text}
+          cursorColor={colors.text}
           keyboardAppearance="dark"
           autoCapitalize="words"
           maxLength={30}
@@ -50,7 +50,7 @@ export function DayHeader() {
           onPress={() => setCopying(true)}
           style={({ pressed }) => [styles.copy, pressed && styles.pressed]}
         >
-          <AppText variant="chip" color="primary">
+          <AppText variant="chip">
             Copy to day…
           </AppText>
         </Pressable>

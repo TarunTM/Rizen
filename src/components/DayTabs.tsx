@@ -38,7 +38,7 @@ export function DayTabs({ counts, selected, onSelect }: DayTabsProps) {
             <View
               style={[
                 styles.dot,
-                count > 0 && { backgroundColor: active ? colors.onPrimary : colors.primary },
+                count > 0 && { backgroundColor: active ? colors.onPrimary : colors.progress },
               ]}
             />
           </Pressable>
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     borderColor: colors.surface2,
   },
   active: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.text,
   },
   dot: {
     // Doesn't take part in the layout, so the text stays centred with and without it.

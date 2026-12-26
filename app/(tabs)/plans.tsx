@@ -102,6 +102,7 @@ export default function PlansScreen() {
       <View style={styles.create}>
         <PillButton
           label="Create plan"
+          variant="outline"
           icon={Plus}
           size="large"
           onPress={() => edit('new')}

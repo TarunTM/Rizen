@@ -12,7 +12,7 @@ type ChipProps = {
   'aria-label'?: string;
 };
 
-/** Small choice, for example a muscle filter. The selected one is filled with lime. */
+/** Small choice, for example a muscle filter. The selected one is filled with white. */
 export function Chip({ label, selected = false, onPress, 'aria-label': ariaLabel }: ChipProps) {
   return (
     // The chip is drawn smaller than a thumb needs, so an invisible frame makes it 48 to tap.
@@ -55,8 +55,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
   },
   selected: {
-    borderColor: colors.primary,
-    backgroundColor: colors.primary,
+    borderColor: colors.text,
+    backgroundColor: colors.text,
   },
   pressed: {
     opacity: 0.8,

@@ -57,7 +57,7 @@ export default function RanksScreen() {
             {REASONS.map(({ label, xp: earned }) => (
               <View key={label} accessible style={styles.reason}>
                 <AppText style={styles.label}>{label}</AppText>
-                <AppText variant="bodyStrong" color="primary">
+                <AppText variant="bodyStrong">
                   +{earned}
                 </AppText>
               </View>
@@ -124,11 +124,11 @@ function RankRow({ rank: { id, name, level }, reached, current }: RankRowProps) 
         </AppText>
       </View>
       {current ? (
-        <AppText variant="captionStrong" color="primary">
+        <AppText variant="captionStrong">
           Your rank
         </AppText>
       ) : reached ? (
-        <Check size={size.iconSmall} color={colors.primary} strokeWidth={2.5} />
+        <Check size={size.iconSmall} color={colors.progress} strokeWidth={2.5} />
       ) : null}
     </View>
   );

@@ -25,8 +25,8 @@ export function NotesField({ label, placeholder, value, onChange }: NotesFieldPr
       placeholderTextColor={colors.textTertiary}
       multiline
       maxLength={500}
-      selectionColor={colors.primary}
-      cursorColor={colors.primary}
+      selectionColor={colors.text}
+      cursorColor={colors.text}
       keyboardAppearance="dark"
       style={[styles.field, focused && styles.focused]}
     />
@@ -46,6 +46,6 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   focused: {
-    borderColor: colors.primary,
+    borderColor: colors.text,
   },
 });

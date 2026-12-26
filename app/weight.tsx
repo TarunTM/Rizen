@@ -165,7 +165,7 @@ const styles = StyleSheet.create({
     width: 14,
     height: 2,
     borderRadius: radius.full,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.progress,
   },
   dotKey: {
     width: 6,

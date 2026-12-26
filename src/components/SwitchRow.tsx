@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   },
   on: {
     alignItems: 'flex-end',
-    backgroundColor: colors.primary,
+    backgroundColor: colors.progress,
   },
   thumb: {
     width: THUMB_SIZE,

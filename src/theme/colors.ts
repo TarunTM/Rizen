@@ -14,41 +14,40 @@ export const colors = {
   /** Fainter line, above the bar that holds the main button */
   borderFaint: '#1A2130',
 
-  /** Lime: main CTA, active tab, selected chips, progress */
+  /** Lime: only for what you should do now. The main button, and the set you tick next. */
   primary: '#C8FF3D',
-  /** Line around something that is switched on, such as an added exercise */
-  primaryFaint: 'rgba(200, 255, 61, 0.3)',
-  /** Fill behind a number that the next key will replace */
-  primaryFill: 'rgba(200, 255, 61, 0.16)',
-  /** Text and icons that sit on lime */
+  /** Text and icons on lime, white or `progress` */
   onPrimary: '#0B0F1A',
+
+  /**
+   * The sky before sunrise: progress and everything you did. Rings, bars, charts, ticked sets, days
+   * you trained. The faint one is a line, the fill sits behind text.
+   */
+  progress: '#A9B8F5',
+  progressFaint: 'rgba(169, 184, 245, 0.35)',
+  progressFill: 'rgba(169, 184, 245, 0.14)',
 
   /** Purple: rank, XP accents */
   secondary: '#7C5CFF',
-  /** Streak, alerts. The faint one is the circle behind the flame. */
+  /** Streak and rest. The faint one is the circle behind the flame. */
   flame: '#FF6B35',
   flameFaint: 'rgba(255, 107, 53, 0.16)',
-  /** Badges, warnings */
+  /** Records and first place */
   amber: '#E0A22A',
-  /** Blue: tags. The faint one is the fill behind the text. */
+  /** Blue: streak freezes. The faint one is the fill behind the icon. */
   info: '#4DA3FF',
   infoFaint: 'rgba(77, 163, 255, 0.15)',
   /** Delete, log out. The faint one is the fill behind the text. */
   danger: '#FF4D6D',
   dangerFaint: 'rgba(255, 77, 109, 0.2)',
 
+  /** Also: what is selected or active, and text you can tap */
   text: '#FFFFFF',
   /** The line about you on Profile */
   textSoft: '#E5E7EB',
   textSecondary: '#9CA3AF',
   /** Placeholders, column names, inactive tabs. Too faint for text people must read (3:1). */
   textTertiary: '#5A637B',
-
-  /**
-   * Progress on Home: rings, bars, days you trained. Light grey, so that the main button is the only
-   * lime thing there.
-   */
-  neutral: '#CBD2DF',
 
   /** Bars of a chart that aren't the one you look at. Just light enough to see on a card (3:1). */
   chartMuted: '#647089',

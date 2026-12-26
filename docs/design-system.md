@@ -11,14 +11,14 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | surface2 | #1F2638 | Fields inside a card, empty progress tracks |
 | border | #2A3142 | Lines around cards and fields, dividers |
 | borderFaint | #1A2130 | Line above the bar with the main button |
-| primary (lime) | #C8FF3D | Main CTA, active tab, selected chip, progress |
-| neutral | #CBD2DF | Progress on Home: rings, bars, days you trained, weight line |
+| primary (lime) | #C8FF3D | Only what to do now: main button, "Next" on the keypad, "Resume", the set to tick next |
+| progress (dawn) | #A9B8F5 | Progress and what you did: rings, bars, charts, ticked sets, days you trained. 35% as a line, 14% behind text |
 | secondary (purple) | #7C5CFF | Rank, XP accents |
-| flame | #FF6B35 | Streak, alerts |
-| amber | #E0A22A | Badges, warnings |
-| info (blue) | #4DA3FF | Tags (on the same blue at 15%) |
+| flame | #FF6B35 | Streak, rest timer |
+| amber | #E0A22A | Records, first place |
+| info (blue) | #4DA3FF | Streak freezes (on the same blue at 15%) |
 | danger | #FF4D6D | Delete, log out (on the same red at 20%) |
-| text | #FFFFFF | Primary text |
+| text | #FFFFFF | Primary text, what is selected or active, links |
 | textSecondary | #9CA3AF | Secondary text |
 | textSoft | #E5E7EB | The line about you on Profile |
 | textTertiary | #5A637B | Placeholders, column names, inactive tabs |
@@ -29,15 +29,20 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 
 Text on lime: #0B0F1A.
 
-**Home (Tarun, Dec 2026):** only the main button in the workout card is lime (and the active tab, as on
-every page). Progress is neutral, links are white. Other pages keep lime for progress.
+**One colour, one meaning (Tarun, 27 Dec 2026).** Lime was on everything, so no button stood out. Now:
+- Lime = do this now. One lime button on a page; the others are secondary or outlined.
+- Dawn = progress and what you did. White = selected, active, or text you can tap.
+- Flame = streak and rest timer. Amber = records and first place. Blue = streak freezes.
+- Tags and numbers without one of these meanings stay grey or white.
+
+This overrides the colours in the Figma screens. Sizes and layout still follow Figma.
 
 **Gradients:** current plan card #1B2335 → #121726 and today's workout #28324A → #10141F, top to
 bottom. Exercise tiles are diagonal, with #0B0F1A at 30% on top. The colour shows the muscle group:
 
 | Chest | Back | Legs | Arms | Shoulders | Core |
 |---|---|---|---|---|---|
-| #C8FF3D → #4DA3FF | #7C3AED → #4DA3FF | #FF6B35 → #FFC93C | #FF4D6D → #7C3AED | #4DA3FF → #C8FF3D | #FFC93C → #FF6B35 |
+| #2FD3B5 → #3B82F6 | #7C3AED → #4DA3FF | #FF6B35 → #FFC93C | #FF4D6D → #7C3AED | #5CC8FF → #2B4FC7 | #FFC93C → #FF6B35 |
 
 **Badges:** ring and icon share one gradient, from top to bottom. The first four are measured from the
 badges in Figma, the other three follow the same recipe with our own colours.
@@ -46,7 +51,7 @@ badges in Figma, the other three follow the same recipe with our own colours.
 |---|---|---|
 | silver | #F8F8F9 → #A9B3C0 → #676D75 | First Rep |
 | green | #F0FBE5 → #79E686 → #429D56 | Week One |
-| lime | #F8FDE1 → #96EF4A → #5DAF3C | Iron Habit |
+| dawn | #F1F4FF → #A9B8F5 → #5566B8 | Iron Habit |
 | blue | #DAF4F9 → #3A9FF3 → #235086 | PR Hunter, Ten Down |
 | flame | #FFEDE4 → #FF6B35 → #A33D17 | Comeback Kid |
 | amber | #FFF4DB → #E0A22A → #8A6116 | Fifty Strong |
@@ -82,36 +87,39 @@ badges in Figma, the other three follow the same recipe with our own colours.
 - Screen padding: on tabs 16 for text and 8 for cards. On pages you open, 20.
 
 ## Components
-- **Main button:** lime fill, dark text, radius 16, height 56, lime glow (0 6 20, 25%)
+- **Main button:** lime fill, dark text, radius 16, height 56, lime glow (0 6 20, 16%)
 - **Secondary button:** surface, border. **Danger button:** danger text on danger at 20%
-- **Small button:** pill, lime fill or lime outline (1.5), height 32–35
+- **Small button:** pill, height 32–35. Lime fill for the main action ("Start"), else surface2 with a border.
+  Switched on ("Added") = white with dark text
 - **Round button:** 40, surface, border, one icon
-- **Segmented control:** surface2 track, lime active pill
-- **Progress ring:** lime stroke on surface2 track, straight ends, % or "2/4" in the centre
-- **XP bar:** lime fill, "3,250 / 4,500 XP" label
-- **Chips:** pill, surface, border, height 34; selected = lime fill, dark text
-- **Choices (goal, days):** height 52, surface, border; selected = lime fill, dark text
+- **Segmented control:** surface2 track, white active pill
+- **Progress ring:** dawn stroke on surface2 track, straight ends, % or "2/4" in the centre
+- **XP bar:** dawn fill, "3,250 / 4,500 XP" label
+- **Chips:** pill, surface, border, height 34; selected = white fill, dark text
+- **Choices (goal, days):** height 52, surface, border, grey text; selected = surface2, white
+  border and white text. Not a white fill: several big ones would compete with the main button
 - **Text field:** surface, border, radius 14, height 56, icon at the start
 - **Card:** surface, radius 16, 16 padding. On pages you open it also has a border.
 - **Sheet:** slides up from the bottom, surface, radius 22
 - **Record sheet:** recordSheet, radius 28, dark shadow (0 −14 52, 72%). The page behind it is dimmed
   and blurred.
 - **Set row (logger):** height 56, number fields 44 high on bg with a line of 1.5. The set to do now
-  sits on surface2. Ticked = lime numbers, lime line, lime check. The set number
+  sits on surface2. Ticked = dawn numbers, faint dawn line, dawn check. The next one to tick
+  has a lime ring. The set number
   is in a circle of 28 and an open check is a filled circle of 32, both on surface2. Below the rows:
   "Add Set" and "Remove Set" as outlined buttons of 48.
-- **Keypad:** keys 52 high on surface2, radius 12. + and − in lime text, "Next" as a lime key
+- **Keypad:** keys 52 high on surface2, radius 12. + and − in white text, "Next" as a lime key
 - **Rest bar:** surface, flame line on top that gets shorter, big numbers, two buttons of 48
-- **Number cards (summary):** two in a row, small grey name above a stat in blue, lime, amber or flame
+- **Number cards (summary):** two in a row, small grey name above a white stat. New PRs in amber
 - **Streak (Home):** flame in a circle of 32 (flame at 16%), number in stat, freezes in blue. Without a
   streak the flame is grey, next to "Best 33".
-- **Week strip:** 7 circles of 26. Workout done = neutral with a dark check, made up on a rest day =
-  neutral outline with a check, rest = moon on surface2, freeze = blue snowflake, moved to the next rest day =
+- **Week strip:** 7 circles of 26. Workout done = dawn with a dark check, made up on a rest day =
+  dawn outline with a check, rest = moon on surface2, freeze = blue snowflake, moved to the next rest day =
   arrow, today = white outline, missed = only a small dot.
-- **Bar chart:** bars 24 wide, rounded 4 at the top, on one thin line. One neutral bar, the others in
+- **Bar chart:** bars 24 wide, rounded 4 at the top, on one thin line. One dawn bar, the others in
   chartMuted. The number of that bar is written above the chart, tap another bar to see its own.
-- **Calendar:** 7 columns of at least 48. Day with a workout = lime circle of 36, today = lime outline
-- **XP card (summary):** "+325 XP" as a lime title in the centre, below it one line for each reason
+- **Calendar:** 7 columns of at least 48. Day with a workout = dawn circle of 36, today = white outline
+- **XP card (summary):** "+325 XP" as a dawn title in the centre, below it one line for each reason
 - **Level card (Home):** right below the greeting. Ring of 72 with LEVEL and the number, the name of
   your rank, XP bar, and the emblem of the rank (84 with its empty edges). Before the first workout:
   "Do a workout to unlock your rank" and a faint Iron emblem with a lock. Opens "XP and Ranks".
@@ -120,23 +128,23 @@ badges in Figma, the other three follow the same recipe with our own colours.
   of 32 high, one line below it: white "Log today", or grey once you did.
 - **Steps page:** "Stop typing your steps" with one lime button until the phone counts. After that the
   number field is only there for days nobody counted, or that you typed yourself.
-- **Weight line:** 7-day average in lime (2), on Home in neutral, what you logged as grey dots. Never red or green, and no
+- **Weight line:** 7-day average in dawn (2), what you logged as grey dots. Never red or green, and no
   word about good or bad.
 - **Profile header:** page name, search and settings, then the cover (127 high, edge to edge) with the
   avatar of 80 over its lower edge. Name (20 / 700) with a white "LVL 6" pill, one line about you,
   "Current Split" pill (27 high), two buttons of 40 on surface, radius 10.
-- **Avatar:** your initials on #C8FF3D → #4DA3FF, 80 on Profile and 50 in Settings
+- **Avatar:** dark initials on silver, #E3E8FA → #8494D8, like the ring of the logo, 80 on Profile and 50 in Settings
 - **Lifetime numbers (Profile):** best streak, workouts and rank in one row, stat above a tag in grey, thin lines of 1 × 40 between
-  them. The best streak has the flame in a circle of 24, the rank its emblem with a blue name.
+  them. The best streak has the flame in a circle of 24, the rank its emblem with a grey name.
 - **Badge:** 64. On Profile in one row that runs off the edge, on Achievements four in a row with the
   name below it. Not earned yet = grey, and its ring fills up in colour.
 - **Best set:** exercise tile, name and estimated 1-rep max, the weight as statSmall on the right
 - **Group in the list:** picture of 48, name, members and how many trained today, arrow. Below it "You’re 2nd
-  this week", "68% together" in lime and a bar. Before your first workout of the week it says only "This week".
-- **Group card (page of a group):** picture of 48, name as title, members, lime "Invite" pill. "Together this
-  week" with the % in lime and a bar.
-- **Leaderboard:** place, avatar of 36, name with "4 of 5" below it, % on the right. Your row is on lime at
-  a low strength with a lime "You". First place in amber. "Nudge" is a small outlined button, only for who
+  this week", "68% together" and a bar. Before your first workout of the week it says only "This week".
+- **Group card (page of a group):** picture of 48, name as title, members, outlined "Invite" pill. "Together this
+  week" with the % and a bar.
+- **Leaderboard:** place, avatar of 36, name with "4 of 5" below it, % on the right. Your row is on dawn at
+  14%. First place in amber. "Nudge" is a small outlined button, only for who
   hasn't trained today; afterwards it says "Nudged". No red, and nothing about missed days.
 - **Check-ins:** avatar, "**Name** finished Push Day", minutes below it
 - **Group pictures:** 8 white icons on the gradients of the muscle groups, 4 in a row
@@ -147,5 +155,5 @@ badges in Figma, the other three follow the same recipe with our own colours.
   `src/components/SolidIcons.tsx`. All other icons are lucide outlines.
 - **Settings row:** height 56, solid icon of 24, cardTitle, the current choice in grey, white chevron, faint
   line below it. Opens a sheet or a page.
-- **Switch:** 48 × 28, lime with a dark dot when on. The whole row can be tapped.
-- **Bottom nav:** 5 tabs; Record in the centre; active = lime icon and label
+- **Switch:** 48 × 28, dawn with a dark dot when on. The whole row can be tapped.
+- **Bottom nav:** 5 tabs; Record in the centre; active = white icon and label

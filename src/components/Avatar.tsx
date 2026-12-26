@@ -13,7 +13,7 @@ const SIZES = {
 
 type AvatarProps = { name: string | null; size?: keyof typeof SIZES };
 
-/** Your initials on the lime-blue circle that Figma has behind the photo. */
+/** Your initials on a silver circle, like the ring of our logo. */
 export function Avatar({ name, size = 'medium' }: AvatarProps) {
   const { diameter, text, icon } = SIZES[size];
   const initials = initialsOf(name ?? '');
