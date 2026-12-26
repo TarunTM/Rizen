@@ -128,7 +128,7 @@ badges in Figma, the other three follow the same recipe with our own colours.
 - **XP card (summary):** "+325 XP" as a dawn title in the centre, below it one line for each reason
 - **Level card (Home):** below the week strip. Ring of 72 with the number exactly in
   the middle and LEVEL (6 / 700) right above it. 6 between name, XP and bar. The name of
-  your rank, XP bar, and the emblem of the rank (84 with its empty edges). Before the first workout:
+  your rank, XP bar, and the emblem of the rank (70). Before the first workout:
   "Do a workout to unlock your rank" and a faint Iron emblem with a lock. Opens "XP and Ranks".
 - **Rank emblem:** the six pictures from Figma in `assets/ranks/`. Not reached = 35 %, with a lock.
 - **Daily cards (Home):** two of the full width, one below the other. Name in grey, the number as display,

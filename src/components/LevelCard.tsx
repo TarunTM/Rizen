@@ -42,17 +42,17 @@ export function LevelCard({ lifetimeXp, rank, onPress }: LevelCardProps) {
         </AppText>
       </ProgressRing>
       <View style={styles.main}>
-        <AppText variant="cardTitle">{title}</AppText>
+        <AppText variant="cardTitle" style={styles.title}>
+          {title}
+        </AppText>
         <XPBar xp={xp} target={target} />
       </View>
-      <View style={styles.rank}>
-        <RankPicture id={rank?.id ?? 'iron'} size={RANK_SIZE} locked={!rank} />
-      </View>
+      <RankPicture id={rank?.id ?? 'iron'} size={RANK_SIZE} locked={!rank} />
     </Pressable>
   );
 }
 
-const RANK_SIZE = 84;
+const RANK_SIZE = 70;
 
 const styles = StyleSheet.create({
   card: {
@@ -72,9 +72,9 @@ const styles = StyleSheet.create({
     flex: 1,
     gap: 6,
   },
-  rank: {
-    // The picture has empty edges. They may reach into the space around it.
-    margin: -(RANK_SIZE - 70) / 2,
+  title: {
+    // Our line for this text is 1 higher than the one in Figma.
+    marginTop: -1,
   },
   pressed: {
     opacity: 0.7,
