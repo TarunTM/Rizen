@@ -1,5 +1,5 @@
 import { addDays, daysBetween, type Day } from '@/lib/date';
-import { parseWeight, type Units } from '@/lib/units';
+import { parseWeight, toUnits, type Units } from '@/lib/units';
 
 /** One number for one day: your weight in kg, or your steps */
 export type DayValue = { day: Day; value: number };
@@ -42,6 +42,32 @@ export function weekChange(values: DayValue[], day: Day): number | null {
   const now = averageAt(values, day);
   const before = averageAt(values, addDays(day, -7));
   return now === null || before === null ? null : now - before;
+}
+
+/** A graph shows at least this much, so a small change doesn't look like a big one. */
+const MIN_RANGE_KG = 2;
+const LINE_STEPS = [1, 2, 5, 10, 20, 50, 100, 200];
+/** More would get in the way of the graph. */
+const MAX_LINES = 5;
+
+/**
+ * What a weight graph shows, in your units: from `min` to `max`, with lines at round weights. The
+ * lines don't decide the range: then half of the graph could be empty.
+ */
+export function weightScale(kilos: number[], units: Units) {
+  const low = Math.min(...kilos);
+  const high = Math.max(...kilos);
+  const extra = Math.max(MIN_RANGE_KG - (high - low), 0) / 2;
+  const min = toUnits(low - extra, units);
+  const max = toUnits(high + extra, units);
+
+  const linesAt = (step: number) => {
+    const first = Math.ceil(min / step);
+    const count = Math.floor(max / step) - first + 1;
+    return Array.from({ length: count }, (_, i) => (first + i) * step);
+  };
+  const step = LINE_STEPS.find((size) => linesAt(size).length <= MAX_LINES)!;
+  return { min, max, lines: linesAt(step) };
 }
 
 /**

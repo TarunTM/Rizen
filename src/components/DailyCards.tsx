@@ -22,7 +22,7 @@ type DailyCardsProps = {
   onSteps: () => void;
 };
 
-/** Your weight and your steps, next to each other. Tap one to log today's number. */
+/** Your weight and your steps, one below the other. Tap one to log today's number. */
 export function DailyCards({ numbers, today, onWeight, onSteps }: DailyCardsProps) {
   const units = useUnits();
   const counter = useStepCounter((state) => state.status);
@@ -33,7 +33,7 @@ export function DailyCards({ numbers, today, onWeight, onSteps }: DailyCardsProp
   const weighedToday = lastWeight?.day === today;
 
   return (
-    <View style={styles.row}>
+    <View style={styles.cards}>
       <DailyCard
         label="Weight"
         value={lastWeight ? formatWeight(lastWeight.value, units) : null}
@@ -49,9 +49,11 @@ export function DailyCards({ numbers, today, onWeight, onSteps }: DailyCardsProp
         {weights.length > 1 ? (
           <WeightLine
             weights={weights}
-            to={today}
+            today={today}
             days={LINE_DAYS}
             height={GRAPH_HEIGHT}
+            // The number above the graph
+            selected={lastWeight?.day}
           />
         ) : null}
       </DailyCard>
@@ -99,50 +101,65 @@ function DailyCard({
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
-      <AppText variant="bodyStrong" color="textSecondary">
-        {label}
-      </AppText>
-      <AppText
-        variant="display"
-        color={value === null ? 'textTertiary' : 'text'}
-        numberOfLines={1}
-        adjustsFontSizeToFit
-      >
-        {value ?? '–'}
-        {value !== null && unit ? (
+      <View style={styles.heading}>
+        <View style={styles.number}>
           <AppText variant="bodyStrong" color="textSecondary">
-            {' '}
-            {unit}
+            {label}
           </AppText>
-        ) : null}
-      </AppText>
-      <View style={styles.graph}>{children}</View>
-      <AppText variant="captionStrong" color={note ? 'textSecondary' : 'text'}>
-        {note ?? invite}
-      </AppText>
+          <AppText
+            variant="display"
+            color={value === null ? 'textTertiary' : 'text'}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+          >
+            {value ?? '–'}
+            {value !== null && unit ? (
+              <AppText variant="bodyStrong" color="textSecondary">
+                {' '}
+                {unit}
+              </AppText>
+            ) : null}
+          </AppText>
+        </View>
+        <AppText
+          variant="captionStrong"
+          color={note ? 'textSecondary' : 'text'}
+          style={styles.note}
+        >
+          {note ?? invite}
+        </AppText>
+      </View>
+      {children}
     </Pressable>
   );
 }
 
 const LINE_DAYS = 30;
-const GRAPH_HEIGHT = 32;
+const GRAPH_HEIGHT = 112;
 
 const styles = StyleSheet.create({
-  row: {
-    flexDirection: 'row',
-    gap: spacing.sm,
+  cards: {
+    // Like the space between the other cards on Home
+    gap: spacing.md,
   },
   card: {
-    flex: 1,
-    gap: spacing.xs,
+    gap: spacing.ms,
     padding: spacing.md,
     borderRadius: radius.card,
     backgroundColor: colors.surface,
   },
-  graph: {
-    // The same for both cards, so their last lines stay next to each other.
-    height: GRAPH_HEIGHT,
-    justifyContent: 'center',
+  heading: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: spacing.md,
+  },
+  number: {
+    flex: 1,
+    gap: spacing.xs,
+  },
+  note: {
+    // On the baseline of the big number
+    paddingBottom: 6,
   },
   pressed: {
     opacity: 0.7,

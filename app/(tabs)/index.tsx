@@ -14,7 +14,7 @@ import { StreakBadge } from '@/components/StreakBadge';
 import { StreakSheet } from '@/components/StreakSheet';
 import { TodayCard } from '@/components/TodayCard';
 import { VolumeChart, WEEKS_IN_CHART } from '@/components/VolumeChart';
-import { WeekCard } from '@/components/WeekCard';
+import { WeekStrip } from '@/components/WeekStrip';
 import { readDailyNumbers } from '@/db/daily';
 import {
   getLastWorkout,
@@ -85,6 +85,13 @@ export default function HomeScreen() {
         <StreakBadge streak={today.streak} onPress={() => setSheet('streak')} />
       </View>
 
+      <WeekStrip week={today.week} onPress={() => router.navigate('/history')} />
+      {newRestDaysFrom ? (
+        <AppText variant="caption" color="textSecondary">
+          Your new rest days start {formatComingDay(newRestDaysFrom, today.today)}.
+        </AppText>
+      ) : null}
+
       <View style={styles.wide}>
         <LevelCard
           lifetimeXp={lifetimeXp}
@@ -103,18 +110,6 @@ export default function HomeScreen() {
             router.navigate('/workout');
           }}
           onChoosePlan={() => router.navigate('/plans')}
-        />
-      </View>
-
-      <View style={styles.wide}>
-        <WeekCard
-          week={today.week}
-          note={
-            newRestDaysFrom
-              ? `Your new rest days start ${formatComingDay(newRestDaysFrom, today.today)}.`
-              : undefined
-          }
-          onPress={() => router.navigate('/history')}
         />
       </View>
 

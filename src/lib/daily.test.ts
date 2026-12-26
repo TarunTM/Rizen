@@ -5,6 +5,7 @@ import {
   stepsOf,
   toCountedSteps,
   weekChange,
+  weightScale,
 } from '@/lib/daily';
 
 describe('parseBodyWeight', () => {
@@ -34,6 +35,35 @@ describe('parseSteps', () => {
   test('an empty field is no steps, a wrong one is a mistake', () => {
     expect(parseSteps('')).toBeNull();
     expect(['abc', '-5', '200001', ','].map(parseSteps)).toEqual(Array(4).fill(undefined));
+  });
+});
+
+describe('the scale of the weight graph', () => {
+  test('fits what you logged, with lines at round weights', () => {
+    expect(weightScale([72, 69.5], 'kg')).toEqual({ min: 69.5, max: 72, lines: [70, 71, 72] });
+  });
+
+  test('at least 2 kg, also when nothing changed', () => {
+    expect(weightScale([70, 70], 'kg')).toEqual({ min: 69, max: 71, lines: [69, 70, 71] });
+  });
+
+  test('fewer lines for a bigger change', () => {
+    expect(weightScale([68, 81], 'kg').lines).toEqual([70, 75, 80]);
+    expect(weightScale([20, 400], 'kg').lines).toEqual([100, 200, 300, 400]);
+  });
+
+  test('in lb', () => {
+    expect(weightScale([69.5, 72], 'lb').lines).toEqual([154, 155, 156, 157, 158]);
+  });
+
+  test('always at least two lines, or you could not read it', () => {
+    for (let low = 40; low < 60; low += 0.7) {
+      for (let range = 0; range < 60; range += 0.7) {
+        for (const units of ['kg', 'lb'] as const) {
+          expect(weightScale([low, low + range], units).lines.length).toBeGreaterThan(1);
+        }
+      }
+    }
   });
 });
 

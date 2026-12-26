@@ -113,22 +113,25 @@ badges in Figma, the other three follow the same recipe with our own colours.
 - **Number cards (summary):** two in a row, small grey name above a white stat. New PRs in amber
 - **Streak (Home):** flame in a circle of 32 (flame at 16%), number in stat, freezes in blue. Without a
   streak the flame is grey, next to "Best 33".
-- **Week strip:** 7 circles of 26. Workout done = dawn with a dark check, made up on a rest day =
+- **Week strip (Home):** on the background, right below your name and streak, as on the Stats page in
+  Figma. 7 columns of 38, Monday first: letter (14 / 700, grey), then a circle of 28. Today = white letter
+  with a white dot of 5 above it. Workout done = dawn with a dark check, made up on a rest day =
   dawn outline with a check, rest = moon on surface2, freeze = blue snowflake, moved to the next rest day =
-  arrow, today = white outline, missed = only a small dot.
+  arrow, still to come = outline, missed = only a small dot. Opens History.
 - **Bar chart:** bars 24 wide, rounded 4 at the top, on one thin line. One dawn bar, the others in
   chartMuted. The number of that bar is written above the chart, tap another bar to see its own.
 - **Calendar:** 7 columns of at least 48. Day with a workout = dawn circle of 36, today = white outline
 - **XP card (summary):** "+325 XP" as a dawn title in the centre, below it one line for each reason
-- **Level card (Home):** right below the greeting. Ring of 72 with LEVEL and the number, the name of
+- **Level card (Home):** below the week strip. Ring of 72 with LEVEL and the number, the name of
   your rank, XP bar, and the emblem of the rank (84 with its empty edges). Before the first workout:
   "Do a workout to unlock your rank" and a faint Iron emblem with a lock. Opens "XP and Ranks".
 - **Rank emblem:** the six pictures from Figma in `assets/ranks/`. Not reached = 35 %, with a lock.
-- **Daily cards (Home):** two next to each other, 8 apart. Name in grey, the number as display, a graph
-  of 32 high, one line below it: white "Log today", or grey once you did.
+- **Daily cards (Home):** two of the full width, one below the other. Name in grey, the number as display,
+  on the right white "Log today", or grey once you did. Below it the weight line (112 high) or the steps bar.
 - **Steps page:** "Stop typing your steps" with one lime button until the phone counts. After that the
   number field is only there for days nobody counted, or that you typed yourself.
-- **Weight line:** 7-day average in dawn (2), what you logged as grey dots. Never red or green, and no
+- **Weight line:** 7-day average in dawn (2.5), what you logged as grey dots, the day you look at with a
+  white ring. Thin lines at round weights with the number on the left, dates below. Shows at least 2 kg. Never red or green, and no
   word about good or bad.
 - **Profile header:** page name, search and settings, then the cover (127 high, edge to edge) with the
   avatar of 80 over its lower edge. Name (20 / 700) with a white "LVL 6" pill, one line about you,

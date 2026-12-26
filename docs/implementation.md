@@ -35,7 +35,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 
 ## Phase 4 — Home, streak, weekly goal, Comeback (~1–1.5 weeks)
 - [x] `streak.ts` + tests (rest days, swap day, freezes, at least 2 workout days)
-- [x] Home: streak + freezes, today card (workout / rest / Comeback), week strip, goal ring
+- [x] Home: streak + freezes, today card (workout / rest / Comeback), week strip (goal ring taken off Home in Dec 2026; it is still on the Record sheet)
 - [x] Last workout vs last time; recent PRs; weekly volume chart
 - [x] History calendar + session detail
 - [x] Comeback: trigger, trimmed session, card

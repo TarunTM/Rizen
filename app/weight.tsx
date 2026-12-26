@@ -10,7 +10,7 @@ import { WeightIcon } from '@/components/SolidIcons';
 import { WeightLine } from '@/components/WeightLine';
 import { getLastWeight, getWeights, saveDay } from '@/db/daily';
 import { averageAt, parseBodyWeight, weekChange } from '@/lib/daily';
-import { addDays, formatDate, toDay } from '@/lib/date';
+import { addDays, toDay } from '@/lib/date';
 import { formatEstimate, formatWeight, type Units } from '@/lib/units';
 import { useUnits } from '@/stores/units';
 import { colors, radius, screenPadding, spacing } from '@/theme';
@@ -88,20 +88,12 @@ export default function WeightScreen() {
               <>
                 <WeightLine
                   weights={weights}
+                  today={today}
                   to={to}
                   days={DAYS_SHOWN}
                   height={CHART_HEIGHT}
-                  dots
                   selected={day}
                 />
-                <View style={styles.dates}>
-                  <AppText variant="tag" color="textSecondary">
-                    {formatDate(addDays(to, 1 - DAYS_SHOWN))}
-                  </AppText>
-                  <AppText variant="tag" color="textSecondary">
-                    {to === today ? 'Today' : formatDate(to)}
-                  </AppText>
-                </View>
                 <View style={styles.legend}>
                   <View style={styles.key}>
                     <View style={styles.lineKey} />
@@ -146,10 +138,6 @@ const styles = StyleSheet.create({
   },
   card: {
     gap: spacing.ms,
-  },
-  dates: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
   },
   legend: {
     flexDirection: 'row',
