@@ -7,6 +7,8 @@ import { colors, screenPadding, spacing } from '@/theme';
 
 type PageProps = {
   title: string;
+  /** A big title next to a plain back arrow, as on Settings */
+  large?: boolean;
   /** A round button at the top right */
   action?: ReactNode;
   /** Stays in place under the title while the content scrolls */
@@ -18,15 +20,15 @@ type PageProps = {
 };
 
 /** A page opened from a tab: header with a back button, scrolling content, main button. */
-export function Page({ title, action, top, bottom, children }: PageProps) {
+export function Page({ title, large, action, top, bottom, children }: PageProps) {
   const insets = useSafeAreaInsets();
   const keyboardOpen = useKeyboardOpen();
 
   return (
     // The keyboard covers the page on Android. This keeps the field you type in above it.
     <KeyboardAvoidingView behavior="padding" style={[styles.page, { paddingTop: insets.top }]}>
-      <View style={styles.top}>
-        <PageHeader title={title} action={action} />
+      <View style={[styles.top, large && styles.topLarge]}>
+        <PageHeader title={title} large={large} action={action} />
         {top}
       </View>
       <View style={styles.content}>{children}</View>
@@ -62,6 +64,9 @@ const styles = StyleSheet.create({
   },
   top: {
     paddingHorizontal: screenPadding.page,
+  },
+  topLarge: {
+    paddingHorizontal: screenPadding.tab,
   },
   content: {
     flex: 1,

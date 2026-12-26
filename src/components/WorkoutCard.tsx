@@ -1,9 +1,9 @@
 import Clock from 'lucide-react-native/icons/clock';
-import Zap from 'lucide-react-native/icons/zap';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { BoltIcon } from '@/components/SolidIcons';
 import { PlansIcon } from '@/components/TabIcons';
 import { listNames, plural } from '@/lib/format';
 import { estimateMinutes } from '@/lib/session';
@@ -55,7 +55,7 @@ export function WorkoutCard({ label, title, text, exercises, xp, children }: Wor
             <>
               <View style={styles.line} />
               <View style={styles.fact}>
-                <Zap size={ICON_SIZE} color={colors.textSecondary} fill={colors.textSecondary} />
+                <BoltIcon size={ICON_SIZE} color={colors.textSecondary} />
                 <AppText variant="captionStrong">+{xp} XP</AppText>
               </View>
             </>

@@ -5,20 +5,42 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { IconButton } from '@/components/IconButton';
-import { size, spacing } from '@/theme';
+import { Pressable } from '@/components/Pressable';
+import { colors, size, spacing } from '@/theme';
 
 type PageHeaderProps = {
   title: string;
+  /** A big title next to a plain back arrow, as on Settings */
+  large?: boolean;
   /** A round button on the right, for example the filter */
   action?: ReactNode;
 };
 
-/** Back button, centred title and room for one more button. */
-export function PageHeader({ title, action }: PageHeaderProps) {
+/** Back button, title and room for one more button. */
+export function PageHeader({ title, large = false, action }: PageHeaderProps) {
   const router = useRouter();
 
   // Without a page before this one (opened from a link), going back leads to Home.
   const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
+
+  if (large) {
+    return (
+      <View style={styles.largeHeader}>
+        <Pressable
+          role="button"
+          aria-label="Back"
+          onPress={goBack}
+          style={({ pressed }) => [styles.arrow, pressed && styles.pressed]}
+        >
+          <ChevronLeft size={size.icon} color={colors.text} />
+        </Pressable>
+        <AppText variant="pageTitle" role="heading" numberOfLines={1} style={styles.largeTitle}>
+          {title}
+        </AppText>
+        {action}
+      </View>
+    );
+  }
 
   return (
     <View style={styles.header}>
@@ -33,7 +55,30 @@ export function PageHeader({ title, action }: PageHeaderProps) {
   );
 }
 
+/** From the edge of the button to its arrow */
+const ARROW_PADDING = (size.tapTarget - size.icon) / 2;
+
 const styles = StyleSheet.create({
+  largeHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+  },
+  arrow: {
+    width: size.tapTarget,
+    height: size.tapTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
+    // The arrow, not the invisible frame around it, lines up with the content below.
+    marginLeft: -ARROW_PADDING,
+    marginRight: spacing.sm - ARROW_PADDING,
+  },
+  largeTitle: {
+    flex: 1,
+  },
+  pressed: {
+    opacity: 0.7,
+  },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

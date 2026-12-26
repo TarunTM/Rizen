@@ -1,24 +1,22 @@
 import { useRouter } from 'expo-router';
-import Settings from 'lucide-react-native/icons/settings';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { BadgeGrid } from '@/components/BadgeGrid';
+import { BadgeRow } from '@/components/BadgeRow';
 import { BadgeSheet } from '@/components/BadgeSheet';
 import { BestSets } from '@/components/BestSets';
 import { Card } from '@/components/Card';
-import { HEADER_BUTTON_PADDING, HeaderButton } from '@/components/HeaderButton';
-import { LevelCard } from '@/components/LevelCard';
 import { LifetimeStats } from '@/components/LifetimeStats';
-import { LinkButton } from '@/components/LinkButton';
 import { Pressable } from '@/components/Pressable';
+import { ProfileHeader } from '@/components/ProfileHeader';
 import { Screen } from '@/components/Screen';
 import { readProfile } from '@/db/profile';
 import type { BadgeStatus } from '@/db/rewards';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
-import { formatMonth } from '@/lib/date';
-import { size, spacing, typography } from '@/theme';
+import { levelOf } from '@/lib/xp';
+import { colors, size, spacing } from '@/theme';
 
 /** The other ones are on their own page. */
 const BEST_SETS_SHOWN = 5;
@@ -26,59 +24,43 @@ const BEST_SETS_SHOWN = 5;
 /** Who am I over time? */
 export default function ProfileScreen() {
   const router = useRouter();
-  const { name, lifetimeXp, firstDay, lifetime, bestStreak, badges, bestSets } =
+  const { name, lifetimeXp, firstDay, plan, lifetime, bestStreak, badges, bestSets } =
     useDatabaseRead(readProfile);
   const [sheetOpen, setSheetOpen] = useState(false);
   /** The badge the sheet is about. Stays while the sheet slides away. */
   const [chosen, setChosen] = useState<BadgeStatus | null>(null);
 
-  const mine = badges.filter(({ unlockedAt }) => unlockedAt !== null).length;
-  const openSettings = () => router.navigate('/settings');
-
   return (
     <Screen contentStyle={styles.content}>
-      <View style={styles.header}>
-        <View style={styles.title}>
-          <AppText variant="display" role="heading" numberOfLines={1} adjustsFontSizeToFit>
-            {name ?? 'Profile'}
-          </AppText>
-          {firstDay ? (
-            <AppText color="textSecondary">Training since {formatMonth(firstDay)}</AppText>
-          ) : null}
-          {name ? null : (
-            <View style={styles.addName}>
-              <LinkButton label="Add your name" onPress={openSettings} />
-            </View>
-          )}
-        </View>
-        <View style={styles.settings}>
-          <HeaderButton icon={Settings} label="Settings" onPress={openSettings} />
-        </View>
-      </View>
+      <ProfileHeader
+        name={name}
+        level={levelOf(lifetimeXp).level}
+        firstDay={firstDay}
+        plan={plan}
+        onSearch={() => router.navigate('/exercises')}
+        onSettings={() => router.navigate('/settings')}
+        onEdit={() => router.navigate('/edit-profile')}
+        onHistory={() => router.navigate('/history')}
+        onPlan={(id) => router.navigate(`/plan/${id}`)}
+      />
 
-      <View style={styles.cards}>
-        <LevelCard lifetimeXp={lifetimeXp} />
-        {firstDay ? (
-          <LifetimeStats lifetime={lifetime} bestStreak={bestStreak} />
-        ) : (
-          <Card outlined>
-            <AppText variant="cardTitle">Your numbers start here</AppText>
-            <AppText color="textSecondary">
-              Finish your first workout, and see it add up over time.
-            </AppText>
-          </Card>
-        )}
-      </View>
+      {firstDay ? (
+        <LifetimeStats lifetime={lifetime} bestStreak={bestStreak} />
+      ) : (
+        <Card>
+          <AppText variant="cardTitle">Your numbers start here</AppText>
+          <AppText color="textSecondary">
+            Finish your first workout, and see it add up over time.
+          </AppText>
+        </Card>
+      )}
 
       <Section
-        title="Badges"
-        side={
-          <AppText variant="chip" color="textSecondary">
-            {mine} of {badges.length}
-          </AppText>
-        }
+        title="Achievements"
+        label="View all achievements"
+        onOpen={() => router.navigate('/badges')}
       >
-        <BadgeGrid
+        <BadgeRow
           badges={badges}
           onOpen={(badge) => {
             setChosen(badge);
@@ -90,20 +72,8 @@ export default function ProfileScreen() {
       {bestSets.length > 0 ? (
         <Section
           title="All-time PRs"
-          side={
-            bestSets.length > BEST_SETS_SHOWN ? (
-              <Pressable
-                role="button"
-                aria-label="View all PRs"
-                onPress={() => router.navigate('/records')}
-                style={({ pressed }) => [styles.link, pressed && styles.pressed]}
-              >
-                <AppText variant="chip" color="textSecondary">
-                  View all
-                </AppText>
-              </Pressable>
-            ) : null
-          }
+          label="View all PRs"
+          onOpen={() => router.navigate('/records')}
         >
           <BestSets
             bestSets={bestSets.slice(0, BEST_SETS_SHOWN)}
@@ -119,20 +89,24 @@ export default function ProfileScreen() {
 
 type SectionProps = {
   title: string;
-  /** Small, to the right of the title */
-  side: ReactNode;
+  /** What screen readers say about the title: it opens the whole list. */
+  label: string;
+  onOpen: () => void;
   children: ReactNode;
 };
 
-function Section({ title, side, children }: SectionProps) {
+function Section({ title, label, onOpen, children }: SectionProps) {
   return (
     <View style={styles.section}>
-      <View style={styles.sectionTitle}>
-        <AppText variant="heading" role="heading">
-          {title}
-        </AppText>
-        {side}
-      </View>
+      <Pressable
+        role="button"
+        aria-label={label}
+        onPress={onOpen}
+        style={({ pressed }) => [styles.sectionTitle, pressed && styles.pressed]}
+      >
+        <AppText variant="heading">{title}</AppText>
+        <ChevronRight size={size.iconSmall} color={colors.textSecondary} />
+      </Pressable>
       {children}
     </View>
   );
@@ -142,40 +116,16 @@ const styles = StyleSheet.create({
   content: {
     gap: spacing.lg,
   },
-  header: {
-    flexDirection: 'row',
-    gap: spacing.md,
-  },
-  title: {
-    flex: 1,
-  },
-  addName: {
-    alignItems: 'flex-start',
-    // Big enough to tap, but it looks like one more line of text.
-    marginVertical: -spacing.ms,
-  },
-  settings: {
-    // The icon, not the invisible frame around it, lines up with the title and the cards.
-    marginTop: (typography.display.lineHeight - size.tapTarget) / 2,
-    marginRight: -HEADER_BUTTON_PADDING,
-  },
-  cards: {
-    gap: spacing.ms,
-  },
   section: {
-    gap: spacing.md,
+    gap: spacing.sm,
   },
   sectionTitle: {
+    // Big enough to tap, without pushing the sections apart.
+    minHeight: size.tapTarget,
+    marginTop: -spacing.ms,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-  },
-  link: {
-    // Big enough to tap, without pushing the section below it down.
-    minHeight: size.tapTarget,
-    justifyContent: 'center',
-    paddingLeft: spacing.lg,
-    marginVertical: -(size.tapTarget - spacing.lg) / 2,
   },
   pressed: {
     opacity: 0.7,

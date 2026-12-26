@@ -1,19 +1,17 @@
-import type { LucideIcon } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Pressable } from '@/components/Pressable';
+import type { IconType } from '@/components/SolidIcons';
 import { colors, glow, radius, size, spacing } from '@/theme';
 
 type PillButtonProps = {
   label: string;
   onPress: () => void;
-  icon?: LucideIcon;
+  icon?: IconType;
   /** Small: inside a list row. Large: floats above the page. */
   size?: 'small' | 'medium' | 'large';
   variant?: 'filled' | 'outline';
-  /** Draws the icon as a solid shape, for example the play icon */
-  solidIcon?: boolean;
   /** For buttons that switch something on and off */
   selected?: boolean;
   /** What screen readers say, if the label alone isn't clear */
@@ -29,7 +27,6 @@ export function PillButton({
   icon: Icon,
   size: pillSize = 'medium',
   variant = 'filled',
-  solidIcon = false,
   selected,
   'aria-label': ariaLabel,
 }: PillButtonProps) {
@@ -47,12 +44,7 @@ export function PillButton({
       {({ pressed }) => (
         <View style={[styles.pill, styles[pillSize], styles[variant], pressed && styles.pressed]}>
           {Icon ? (
-            <Icon
-              size={ICON_SIZES[pillSize]}
-              color={colors[color]}
-              fill={solidIcon ? colors[color] : 'none'}
-              strokeWidth={2.5}
-            />
+            <Icon size={ICON_SIZES[pillSize]} color={colors[color]} strokeWidth={2.5} />
           ) : null}
           <AppText
             variant={pillSize === 'small' ? 'captionStrong' : 'bodyStrong'}

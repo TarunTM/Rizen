@@ -1,10 +1,10 @@
-import Play from 'lucide-react-native/icons/play';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { PillButton } from '@/components/PillButton';
 import { Pressable } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
+import { PlayIcon } from '@/components/SolidIcons';
 import { Tag } from '@/components/Tag';
 import type { PlanSummary } from '@/db/plans';
 import { plural } from '@/lib/format';
@@ -57,7 +57,7 @@ export function CurrentPlanCard({
           {toPercent(progress)}% complete · Next: {plan.days[next]?.name}
         </AppText>
         <View style={styles.start}>
-          <PillButton label={startLabel} icon={Play} solidIcon onPress={onStart} />
+          <PillButton label={startLabel} icon={PlayIcon} onPress={onStart} />
         </View>
       </View>
     </View>

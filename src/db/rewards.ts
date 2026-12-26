@@ -122,6 +122,12 @@ export function readBadges(): BadgeStatus[] {
   }));
 }
 
+/** For the level card: your newest badge. Before your first one: the first you can earn. */
+export function getShownBadge(): BadgeStatus | undefined {
+  const time = ({ unlockedAt }: BadgeStatus) => unlockedAt?.getTime() ?? 0;
+  return readBadges().sort((a, b) => time(b) - time(a))[0];
+}
+
 /**
  * The badges to show with a workout: everything since the one before it. So a badge from a rest day
  * in between gets its moment too.

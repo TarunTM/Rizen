@@ -19,6 +19,8 @@ export const gradients = {
   /** The workout you do next, on Record and Home */
   workout: 'linear-gradient(180deg, #28324A, #10141F)',
 
+  /** Behind your initials, where Figma has a photo */
+  avatar: 'linear-gradient(135deg, #C8FF3D, #4DA3FF)',
   // The six tiles on "Add Exercises" in Figma. In the app each colour stands for a muscle group.
   tileLime: tile('#C8FF3D', '#4DA3FF'),
   tileOrange: tile('#FF6B35', '#FFC93C'),

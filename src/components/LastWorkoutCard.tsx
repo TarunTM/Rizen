@@ -5,7 +5,7 @@ import { AppText } from '@/components/AppText';
 import { MusclePicture } from '@/components/PlanPicture';
 import { Pressable } from '@/components/Pressable';
 import type { WorkoutSummary } from '@/db/history';
-import { formatClock, formatPastDay, type Day } from '@/lib/date';
+import { formatClock, formatPastDay, formatTime, type Day } from '@/lib/date';
 import { capitalize, formatNumber } from '@/lib/format';
 import type { Muscle } from '@/lib/muscles';
 import { formatVolume, toUnits } from '@/lib/units';
@@ -48,7 +48,9 @@ export function LastWorkoutCard({
             {name}
           </AppText>
           <AppText variant="caption" color="textSecondary">
-            {[trained, formatPastDay(date, today)].filter(Boolean).join(' · ')}
+            {[trained, `${formatPastDay(date, today)}, ${formatTime(startedAt)}`]
+              .filter(Boolean)
+              .join(' · ')}
           </AppText>
         </View>
         <ChevronRight size={size.iconMedium} color={colors.textTertiary} />

@@ -4,11 +4,12 @@ import { muscleGroupOf, type Muscle } from '@/lib/muscles';
 
 const FULL_BODY = require('../../assets/plans/full-body.jpg');
 const UPPER_BODY = require('../../assets/plans/upper-body.jpg');
+const THREE_BODIES = require('../../assets/plans/push-pull-legs.jpg');
 
 /** By plan id. All other plans show the full body. */
 const PICTURES: Record<string, typeof FULL_BODY> = {
   'starter-upper-lower': UPPER_BODY,
-  'starter-push-pull-legs': UPPER_BODY,
+  'starter-push-pull-legs': THREE_BODIES,
 };
 
 type PlanPictureProps = { planId: string; style: StyleProp<ImageStyle> };

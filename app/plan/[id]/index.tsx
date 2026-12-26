@@ -1,6 +1,5 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import Check from 'lucide-react-native/icons/check';
-import Play from 'lucide-react-native/icons/play';
 import { useCallback } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
@@ -9,6 +8,7 @@ import { Button } from '@/components/Button';
 import { Page } from '@/components/Page';
 import { PlanDayCard } from '@/components/PlanDayCard';
 import { PlanMenu } from '@/components/PlanMenu';
+import { PlayIcon } from '@/components/SolidIcons';
 import { Tag } from '@/components/Tag';
 import { getLastDoneDay, getPlan, setCurrentPlan } from '@/db/plans';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
@@ -45,7 +45,7 @@ export default function PlanScreen() {
       action={<PlanMenu plan={plan} />}
       bottom={
         plan.isCurrent ? (
-          <Button label={label} icon={Play} solidIcon onPress={start} />
+          <Button label={label} icon={PlayIcon} onPress={start} />
         ) : (
           <Button label="Set as current plan" icon={Check} onPress={follow} />
         )

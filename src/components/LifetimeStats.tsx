@@ -1,14 +1,14 @@
-import Flame from 'lucide-react-native/icons/flame';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
+import { FlameIcon } from '@/components/SolidIcons';
 import type { Lifetime } from '@/db/profile';
 import { formatHours } from '@/lib/date';
 import { formatShort } from '@/lib/format';
 import { toUnits } from '@/lib/units';
 import { useUnits } from '@/stores/units';
-import { colors, radius, size, spacing } from '@/theme';
+import { colors, radius, spacing } from '@/theme';
 
 type LifetimeStatsProps = { lifetime: Lifetime; bestStreak: number };
 
@@ -18,7 +18,7 @@ export function LifetimeStats({ lifetime, bestStreak }: LifetimeStatsProps) {
   const { workouts, durationMs, volume, sets, records } = lifetime;
 
   return (
-    <Card outlined style={styles.card}>
+    <Card style={styles.card}>
       <View style={styles.row}>
         <Stat label="Best streak" value={formatShort(bestStreak)} flame />
         <View style={styles.line} />
@@ -45,7 +45,7 @@ function Stat({ label, value, flame = false }: StatProps) {
       <View style={styles.value}>
         {flame ? (
           <View style={styles.circle}>
-            <Flame size={size.iconTiny} color={colors.flame} fill={colors.flame} />
+            <FlameIcon size={ICON_SIZE} color={colors.flame} />
           </View>
         ) : null}
         <AppText variant="stat" maxFontSizeMultiplier={1.3}>
@@ -60,6 +60,7 @@ function Stat({ label, value, flame = false }: StatProps) {
 }
 
 const CIRCLE_SIZE = 24;
+const ICON_SIZE = 16;
 
 const styles = StyleSheet.create({
   card: {

@@ -15,6 +15,8 @@ export const fonts = {
 export const typography = {
   /** Title of a tab: "Workout Plans" */
   display: { fontFamily: fonts.black, fontSize: 28, lineHeight: 34, letterSpacing: -0.28 },
+  /** Title of a page with a plain back arrow: "Settings" */
+  pageTitle: { fontFamily: fonts.bold, fontSize: 28, lineHeight: 34 },
   /** Biggest text on a card: "Push Pull Legs" */
   title: { fontFamily: fonts.extraBold, fontSize: 22, lineHeight: 27, letterSpacing: -0.11 },
   /** Numbers. Tabular: they are all the same width, so a running timer doesn't wobble. */
@@ -32,6 +34,8 @@ export const typography = {
     lineHeight: 22,
     fontVariant: ['tabular-nums'],
   },
+  /** Your name on Profile and in Settings */
+  name: { fontFamily: fonts.bold, fontSize: 20, lineHeight: 24 },
   /** Title of a page you opened: "New Plan" */
   heading: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 22, letterSpacing: -0.05 },
   /** Card titles and main buttons */

@@ -1,8 +1,8 @@
-import type { LucideIcon } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Pressable } from '@/components/Pressable';
+import type { IconType } from '@/components/SolidIcons';
 import { colors, fonts, glow, radius, size, spacing, type ColorToken } from '@/theme';
 
 type ButtonProps = {
@@ -11,11 +11,9 @@ type ButtonProps = {
   /** Use one primary button per screen, for its main action. */
   variant?: 'primary' | 'secondary' | 'danger';
   /** Before the label, for example a play icon */
-  icon?: LucideIcon;
-  /** Draws the icon as a solid shape, as on the small Start button */
-  solidIcon?: boolean;
+  icon?: IconType;
   /** After the label: an arrow to the next step */
-  iconAfter?: LucideIcon;
+  iconAfter?: IconType;
   /** Number in a dark circle at the start, for example how many exercises were added */
   count?: number;
   disabled?: boolean;
@@ -38,7 +36,6 @@ export function Button({
   onPress,
   variant = 'primary',
   icon: Icon,
-  solidIcon = false,
   iconAfter: IconAfter,
   count,
   disabled = false,
@@ -71,13 +68,7 @@ export function Button({
           </AppText>
         </View>
       ) : null}
-      {Icon ? (
-        <Icon
-          size={size.iconSmall}
-          color={colors[textColor]}
-          fill={solidIcon ? colors[textColor] : 'none'}
-        />
-      ) : null}
+      {Icon ? <Icon size={size.iconSmall} color={colors[textColor]} /> : null}
       <AppText variant="cardTitle" color={textColor} style={styles.label}>
         {label}
       </AppText>

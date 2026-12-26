@@ -5,6 +5,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { HomeHeader } from '@/components/HomeHeader';
 import { LastWorkoutCard } from '@/components/LastWorkoutCard';
+import { LevelCard } from '@/components/LevelCard';
 import { RecentRecords } from '@/components/RecentRecords';
 import { ReminderSheet } from '@/components/ReminderSheet';
 import { Screen } from '@/components/Screen';
@@ -20,6 +21,7 @@ import {
   getTimeBefore,
   getWeeklyVolumes,
 } from '@/db/history';
+import { getShownBadge } from '@/db/rewards';
 import { readToday } from '@/db/today';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
 import { getUser } from '@/db/user';
@@ -33,9 +35,12 @@ import { screenPadding, spacing } from '@/theme';
 function readHome() {
   const today = readToday();
   const last = getLastWorkout();
+  const { name, xp } = getUser();
   return {
     today,
-    name: getUser().name,
+    name,
+    lifetimeXp: xp,
+    badge: getShownBadge(),
     greeting: greeting(new Date()),
     last: last && { workout: last, muscles: getMusclesOf(last.id), before: getTimeBefore(last) },
     records: getRecentRecords(3),
@@ -46,7 +51,8 @@ function readHome() {
 /** What do I do today? */
 export default function HomeScreen() {
   const router = useRouter();
-  const { today, name, greeting, last, records, volumes } = useDatabaseRead(readHome);
+  const { today, name, lifetimeXp, badge, greeting, last, records, volumes } =
+    useDatabaseRead(readHome);
   const session = useSession((state) => state.session);
   const { start } = useStartWorkout();
   const [sheet, setSheet] = useState<'streak' | 'reminders' | null>(null);
@@ -76,14 +82,10 @@ export default function HomeScreen() {
       </View>
 
       <View style={styles.wide}>
-        <WeekCard
-          week={today.week}
-          note={
-            newRestDaysFrom
-              ? `Your new rest days start ${formatComingDay(newRestDaysFrom, today.today)}.`
-              : undefined
-          }
-          onPress={() => router.navigate('/history')}
+        <LevelCard
+          lifetimeXp={lifetimeXp}
+          badge={badge}
+          onPress={() => router.navigate('/profile')}
         />
       </View>
 
@@ -97,6 +99,18 @@ export default function HomeScreen() {
             router.navigate('/workout');
           }}
           onChoosePlan={() => router.navigate('/plans')}
+        />
+      </View>
+
+      <View style={styles.wide}>
+        <WeekCard
+          week={today.week}
+          note={
+            newRestDaysFrom
+              ? `Your new rest days start ${formatComingDay(newRestDaysFrom, today.today)}.`
+              : undefined
+          }
+          onPress={() => router.navigate('/history')}
         />
       </View>
 
@@ -157,7 +171,7 @@ const styles = StyleSheet.create({
   greeting: {
     flex: 1,
   },
-  // These two cards sit closer to the edge of the screen than text.
+  // These cards sit closer to the edge of the screen than text.
   wide: {
     marginHorizontal: screenPadding.tabCard - screenPadding.tab,
   },

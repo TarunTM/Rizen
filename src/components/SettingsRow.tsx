@@ -1,13 +1,13 @@
-import type { LucideIcon } from 'lucide-react-native';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Pressable } from '@/components/Pressable';
+import type { IconType } from '@/components/SolidIcons';
 import { colors, size, spacing } from '@/theme';
 
 type SettingsRowProps = {
-  icon: LucideIcon;
+  icon: IconType;
   label: string;
   /** What you chose */
   value?: string;

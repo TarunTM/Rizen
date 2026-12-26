@@ -19,6 +19,7 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | danger | #FF4D6D | Delete, log out (on the same red at 20%) |
 | text | #FFFFFF | Primary text |
 | textSecondary | #9CA3AF | Secondary text |
+| textSoft | #E5E7EB | The line about you on Profile |
 | textTertiary | #5A637B | Placeholders, column names, inactive tabs |
 | chartMuted | #647089 | Bars of a chart that aren't the one you look at (3.4:1 on a card) |
 | navBar | #10141F | Bottom navigation, keypad |
@@ -54,6 +55,8 @@ badges in Figma, the other three follow the same recipe with our own colours.
 | title | 22 / 800, −0.5% tracking | "Push Pull Legs" |
 | stat | 22 / 900, −0.5% tracking | "52:18" |
 | statSmall | 18 / 900 | Numbers next to each other: "5,240" on Last Workout |
+| pageTitle | 28 / 700 | "Settings" |
+| name | 20 / 700 | Your name on Profile and in Settings |
 | heading | 18 / 700 | "New Plan" |
 | cardTitle | 16 / 700 | Card titles, main buttons |
 | rowTitle | 15 / 700 | Names in a list, big choices |
@@ -90,7 +93,9 @@ badges in Figma, the other three follow the same recipe with our own colours.
 - **Record sheet:** recordSheet, radius 28, dark shadow (0 −14 52, 72%). The page behind it is dimmed
   and blurred.
 - **Set row (logger):** height 56, number fields 44 high on bg with a line of 1.5. The set to do now
-  sits on surface2. Ticked = lime numbers, lime line, lime check.
+  sits on surface2. Ticked = lime numbers, lime line, lime check. The set number
+  is in a circle of 28 and an open check is a filled circle of 32, both on surface2. Below the rows:
+  "Add Set" and "Remove Set" as outlined buttons of 48.
 - **Keypad:** keys 52 high on surface2, radius 12. + and − in lime text, "Next" as a lime key
 - **Rest bar:** surface, flame line on top that gets shorter, big numbers, two buttons of 48
 - **Number cards (summary):** two in a row, small grey name above a stat in blue, lime, amber or flame
@@ -103,12 +108,22 @@ badges in Figma, the other three follow the same recipe with our own colours.
   chartMuted. The number of the lime bar is written above the chart, tap another bar to see its own.
 - **Calendar:** 7 columns of at least 48. Day with a workout = lime circle of 36, today = lime outline
 - **XP card (summary):** "+325 XP" as a lime title in the centre, below it one line for each reason
-- **Level card (Profile):** ring of 72 with LEVEL and the number, "750 XP to level 3", XP bar
+- **Level card (Home):** right below the greeting. Ring of 72 with LEVEL and the number, "750 XP to
+  level 3", XP bar, and your newest badge (70). Figma has a rank name and a rank picture there; ranks
+  come later, so the badge stands in.
+- **Profile header:** page name, search and settings, then the cover (127 high, edge to edge) with the
+  avatar of 80 over its lower edge. Name (20 / 700) with a white "LVL 6" pill, one line about you,
+  "Current Split" pill (27 high), two buttons of 40 on surface, radius 10.
+- **Avatar:** your initials on #C8FF3D → #4DA3FF, 80 on Profile and 50 in Settings
 - **Lifetime numbers (Profile):** 3 in a row, stat above a tag in grey, thin lines of 1 × 40 between
   them. The best streak has the flame in a circle of 24.
-- **Badge:** 64, four in a row, name below it. Not earned yet = grey, and its ring fills up in colour.
+- **Badge:** 64. On Profile in one row that runs off the edge, on Achievements four in a row with the
+  name below it. Not earned yet = grey, and its ring fills up in colour.
 - **Best set:** exercise tile, name and estimated 1-rep max, the weight as statSmall on the right
-- **Settings row:** height 56, icon of 24, cardTitle, the current choice in grey, white chevron, faint
+- **Page header:** round back button and a centred title. Settings has a plain arrow and a big title.
+- **Solid icons:** play, bolt, flame and the ones in Settings are copied from Figma into
+  `src/components/SolidIcons.tsx`. All other icons are lucide outlines.
+- **Settings row:** height 56, solid icon of 24, cardTitle, the current choice in grey, white chevron, faint
   line below it. Opens a sheet or a page.
 - **Switch:** 48 × 28, lime with a dark dot when on. The whole row can be tapped.
 - **Bottom nav:** 5 tabs; Record in the centre; active = lime icon and label

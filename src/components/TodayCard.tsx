@@ -1,8 +1,8 @@
-import Play from 'lucide-react-native/icons/play';
 import { StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { LinkButton } from '@/components/LinkButton';
+import { PlayIcon } from '@/components/SolidIcons';
 import { WorkoutCard } from '@/components/WorkoutCard';
 import type { Today } from '@/db/today';
 import { formatComingDay, weekdayOf } from '@/lib/date';
@@ -38,7 +38,7 @@ export function TodayCard({
         exercises={started}
         xp={xpToEarn({ planned: planDayId !== null, comeback: isComeback })}
       >
-        <Button label="Resume Workout" icon={Play} solidIcon compact flat onPress={onStart} />
+        <Button label="Resume Workout" icon={PlayIcon} compact flat onPress={onStart} />
       </WorkoutCard>
     );
   }
@@ -107,8 +107,7 @@ export function TodayCard({
         <View style={styles.buttons}>
           <Button
             label="Start Comeback"
-            icon={Play}
-            solidIcon
+            icon={PlayIcon}
             compact
             flat
             onPress={() => onStart({ short: true })}
@@ -127,7 +126,7 @@ export function TodayCard({
       exercises={exercises}
       xp={xpToEarn({ planned: true, comeback: false })}
     >
-      <Button label="Start Workout" icon={Play} solidIcon compact flat onPress={onStart} />
+      <Button label="Start Workout" icon={PlayIcon} compact flat onPress={onStart} />
     </WorkoutCard>
   );
 }

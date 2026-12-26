@@ -8,6 +8,14 @@ export function plural(count: number, word: string): string {
   return `${count} ${word}${count === 1 ? '' : 's'}`;
 }
 
+/** The first letters of your first and last name: "Garvit Kumar Sharma" becomes "GS". */
+export function initialsOf(name: string): string {
+  const words = name.trim().split(/\s+/);
+  const letters = words.length > 1 ? [words[0], words.at(-1)] : words;
+  // Array.from keeps an emoji or an accented letter whole.
+  return letters.map((word) => Array.from(word ?? '')[0] ?? '').join('').toUpperCase();
+}
+
 /** "Bench Press · Squat · Row +2 more" */
 export function listNames(names: string[], max = 3): string {
   const rest = names.length - max;

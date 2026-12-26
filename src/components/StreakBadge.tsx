@@ -1,9 +1,9 @@
-import Flame from 'lucide-react-native/icons/flame';
 import Snowflake from 'lucide-react-native/icons/snowflake';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Pressable } from '@/components/Pressable';
+import { FlameIcon } from '@/components/SolidIcons';
 import { plural } from '@/lib/format';
 import type { Streak } from '@/lib/streak';
 import { colors, radius, size, spacing } from '@/theme';
@@ -27,7 +27,7 @@ export function StreakBadge({ streak: { current, best, freezes }, onPress }: Str
       style={({ pressed }) => [styles.badge, pressed && styles.pressed]}
     >
       <View style={[styles.circle, !active && styles.quiet]}>
-        <Flame size={size.iconSmall} color={flame} fill={flame} />
+        <FlameIcon size={size.iconSmall} color={flame} />
       </View>
       {active || best === 0 ? (
         <AppText variant="stat">{current}</AppText>

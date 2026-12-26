@@ -12,16 +12,18 @@ import { spacing } from '@/theme';
 
 type BestSetsProps = {
   bestSets: BestSet[];
+  /** With a line around the card, on a page you open from a tab */
+  outlined?: boolean;
   /** Opens the workout where you did this set */
   onOpen: (workoutId: string) => void;
 };
 
 /** Your best set of each exercise, one line each. */
-export function BestSets({ bestSets, onOpen }: BestSetsProps) {
+export function BestSets({ bestSets, outlined, onOpen }: BestSetsProps) {
   const units = useUnits();
 
   return (
-    <Card outlined style={styles.card}>
+    <Card outlined={outlined} style={styles.card}>
       {bestSets.map(({ exercise, set: { weight, reps }, oneRepMax, workoutId }) => (
         <Pressable
           key={exercise.id}

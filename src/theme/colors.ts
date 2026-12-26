@@ -38,6 +38,8 @@ export const colors = {
   dangerFaint: 'rgba(255, 77, 109, 0.2)',
 
   text: '#FFFFFF',
+  /** The line about you on Profile */
+  textSoft: '#E5E7EB',
   textSecondary: '#9CA3AF',
   /** Placeholders, column names, inactive tabs. Too faint for text people must read (3:1). */
   textTertiary: '#5A637B',

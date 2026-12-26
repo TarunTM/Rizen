@@ -3,7 +3,6 @@ import { useRouter } from 'expo-router';
 import ArrowRight from 'lucide-react-native/icons/arrow-right';
 import Check from 'lucide-react-native/icons/check';
 import PenLine from 'lucide-react-native/icons/pen-line';
-import Play from 'lucide-react-native/icons/play';
 import Plus from 'lucide-react-native/icons/plus';
 import Search from 'lucide-react-native/icons/search';
 import Target from 'lucide-react-native/icons/target';
@@ -24,6 +23,7 @@ import { ProgressRing } from '@/components/ProgressRing';
 import { Screen } from '@/components/Screen';
 import { SettingsRow } from '@/components/SettingsRow';
 import { Sheet, SheetRow } from '@/components/Sheet';
+import { PlayIcon } from '@/components/SolidIcons';
 import { StepProgress } from '@/components/StepProgress';
 import { Tag } from '@/components/Tag';
 import { TextField } from '@/components/TextField';
@@ -80,7 +80,7 @@ export default function GalleryScreen() {
 
       <Section title="Small buttons and tags">
         <View style={styles.row}>
-          <PillButton label="Start" icon={Play} solidIcon onPress={() => {}} />
+          <PillButton label="Start" icon={PlayIcon} onPress={() => {}} />
           <PillButton
             size="small"
             label={added ? 'Added' : 'Add'}
@@ -143,7 +143,7 @@ export default function GalleryScreen() {
       </Section>
 
       <Section title="Level and lifetime numbers">
-        <LevelCard lifetimeXp={3250} />
+        <LevelCard lifetimeXp={3250} onPress={() => {}} />
         <LifetimeStats lifetime={LIFETIME} bestStreak={33} />
       </Section>
 

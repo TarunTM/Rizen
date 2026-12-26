@@ -1,7 +1,5 @@
 import { useRouter } from 'expo-router';
 import Pencil from 'lucide-react-native/icons/pencil';
-import Play from 'lucide-react-native/icons/play';
-import Zap from 'lucide-react-native/icons/zap';
 import { useEffect, useState } from 'react';
 import { Animated, Easing, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -11,6 +9,7 @@ import { LinkButton } from '@/components/LinkButton';
 import { PlanPicture } from '@/components/PlanPicture';
 import { Pressable } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
+import { BoltIcon, PlayIcon } from '@/components/SolidIcons';
 import { WorkoutCard } from '@/components/WorkoutCard';
 import { readToday } from '@/db/today';
 import { useBackButton } from '@/hooks/useBackButton';
@@ -71,7 +70,7 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
   const emptyWorkout = (
     <LinkButton
       label={isComeback ? 'Empty workout' : 'Start an empty workout'}
-      icon={Zap}
+      icon={BoltIcon}
       onPress={() => start(startEmpty)}
     />
   );
@@ -117,7 +116,7 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
                   >
                     <Pencil size={size.iconTiny} color={colors.textSecondary} />
                     <AppText variant="captionStrong" color="textSecondary">
-                      Change plan
+                      Change Plan
                     </AppText>
                   </Pressable>
                 </View>
@@ -148,8 +147,7 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
                 )}
                 <Button
                   label={isComeback ? 'Start Comeback' : 'Start Workout'}
-                  icon={Play}
-                  solidIcon
+                  icon={PlayIcon}
                   compact
                   onPress={() => start(() => startPlanned({ short: isComeback }))}
                 />

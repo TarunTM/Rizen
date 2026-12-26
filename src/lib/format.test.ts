@@ -1,4 +1,11 @@
-import { capitalize, formatNumber, formatShort, listNames, plural } from '@/lib/format';
+import {
+  capitalize,
+  formatNumber,
+  formatShort,
+  initialsOf,
+  listNames,
+  plural,
+} from '@/lib/format';
 
 test('capitalize changes only the first letter', () => {
   expect(capitalize('smith machine')).toBe('Smith machine');
@@ -55,4 +62,11 @@ describe('listNames', () => {
     expect(listNames(['Bench Press', 'Squat', 'Row'])).toBe('Bench Press · Squat · Row');
     expect(listNames([])).toBe('');
   });
+});
+
+test('initialsOf takes the first and the last name', () => {
+  expect(initialsOf('Garvit')).toBe('G');
+  expect(initialsOf(' garvit  kumar sharma ')).toBe('GS');
+  expect(initialsOf('💪 Max')).toBe('💪M');
+  expect(initialsOf('')).toBe('');
 });

@@ -1,4 +1,5 @@
 import { getBestSets, getFirstDay, getLifetime } from '@/db/history';
+import { getPlans } from '@/db/plans';
 import { readBadges } from '@/db/rewards';
 import { readStreak } from '@/db/schedule';
 import { getUser } from '@/db/user';
@@ -12,6 +13,7 @@ export function readProfile() {
     name,
     lifetimeXp: xp,
     firstDay: getFirstDay(),
+    plan: getPlans().find(({ isCurrent }) => isCurrent),
     lifetime: getLifetime(),
     bestStreak: readStreak(toDay(new Date())).streak.best,
     badges,
