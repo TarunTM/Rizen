@@ -38,7 +38,7 @@ Most workout apps are built for people who never skip. Rizen (Rise + Zen) is for
 
 ## Status
 
-In development, Android first. Plans, logging, streaks, Comeback, XP and ranks work today. Accounts, sync and private groups come next, followed by onboarding and a closed beta. See the [build plan](docs/implementation.md).
+In development, Android first. Plans, logging, streaks, Comeback, XP and ranks work today. Accounts, sync and private groups are built and being connected to their server. Onboarding and a closed beta come next. See the [build plan](docs/implementation.md).
 
 ## Run it
 
@@ -52,6 +52,8 @@ npx expo start
 ```
 
 Scan the QR code with Expo Go. To see every screen filled, open Profile, tap the gear icon and turn on **Demo Data**.
+
+Accounts and groups need a Supabase project of your own, see [supabase-setup.md](docs/supabase-setup.md). Without one, everything else works.
 
 Reading steps from Android's Health Connect needs a build of its own. In Expo Go you type them in.
 

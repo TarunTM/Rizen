@@ -24,10 +24,14 @@ export function SettingsRow({ icon: Icon, label, value, onPress }: SettingsRowPr
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
       <Icon size={size.icon} color={colors.text} />
-      <AppText variant="cardTitle" style={styles.label}>
+      <AppText variant="cardTitle" numberOfLines={1} style={styles.label}>
         {label}
       </AppText>
-      {value ? <AppText color="textSecondary">{value}</AppText> : null}
+      {value ? (
+        <AppText color="textSecondary" numberOfLines={1} style={styles.value}>
+          {value}
+        </AppText>
+      ) : null}
       <ChevronRight size={size.icon} color={colors.text} />
     </Pressable>
   );
@@ -42,6 +46,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     borderBottomWidth: 1,
     borderBottomColor: colors.borderFaint,
+  },
+  value: {
+    // An email address can be long.
+    maxWidth: '55%',
   },
   label: {
     flex: 1,

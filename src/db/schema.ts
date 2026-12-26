@@ -55,6 +55,10 @@ export const users = sqliteTable('users', {
   reminderTime: text('reminder_time'),
   /** One message on the day after a missed workout */
   nudges: integer('nudges', { mode: 'boolean' }).notNull().default(true),
+  /** Once you created or joined a group, also after you left it. For the badge. */
+  hadGroup: integer('had_group', { mode: 'boolean' }).notNull().default(false),
+  /** The account your workouts were sent to. With another one, everything is sent again. */
+  accountId: text('account_id'),
 });
 
 export type User = typeof users.$inferSelect;
@@ -225,6 +229,9 @@ export const workouts = sqliteTable(
     isComeback: integer('is_comeback', { mode: 'boolean' }).notNull().default(false),
     rating: integer('rating'),
     notes: text('notes'),
+    /** The last change since it is finished. Your account has that version if `sentAt` is the same. */
+    changedAt: integer('changed_at').notNull().default(0),
+    sentAt: integer('sent_at'),
   },
   (table) => [
     index('workouts_started_at').on(table.startedAt),

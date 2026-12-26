@@ -35,7 +35,8 @@ Strong, Hevy and JEFIT track workouts well, but none build a behavioural reinfor
 Rules: Home never shows other people. Groups never shows your detailed stats. Profile never shows "today". The current streak appears only on Home.
 
 ## 5. Onboarding (target: first workout within 90 s)
-1. Sign in (Google / phone OTP). Local-only until Phase 6.
+1. No sign-in needed. An account (Google, or email + password) is only for groups and to save your
+   workouts, and you can make one at any time. No phone OTP: every SMS costs money.
 2. Goal: Strength / Hypertrophy / Endurance / General
 3. Experience: Beginner / Inconsistent / Regular
 4. Days per week (2–6) and rest days
@@ -92,11 +93,15 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - **Later:** seasonal ranks (Summer / Monsoon / Winter Arc), soft reset of 2 tiers.
 
 ## 12. Groups (basic v1)
-1. Create a group (1 per user), invite by link `rizenapp.in/join/<code>`, no member limit
+1. Create a group (1 per user), invite with a code of 6. The link `rizenapp.in/join/<code>` comes with
+   the website (Phase 7). No member limit
 2. Weekly leaderboard by goal %, resets Monday, top 10 + you pinned
 3. Today's check-ins (auto-generated, no posts)
-4. Nudge: max 1 per member per day
-5. Leave group; the creator can remove members and reset the invite link
+4. Nudge: a member gets at most 1 a day, whoever sends it. Not if they trained that day.
+5. Leave group; the creator can remove members and make a new code. If the creator leaves, whoever is in
+   it the longest takes over.
+6. A group sees your name, your weekly goal and your finished workouts (name, day, minutes). Never sets,
+   weights, PRs, body weight, steps or notes.
 
 - **v1.1:** member card + Save plan, emoji reactions, group streaks, multiple groups
 - **Never:** follow, discover, public profiles, public feed, in-app chat (v1)

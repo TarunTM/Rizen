@@ -6,6 +6,7 @@ import { initialsOf } from '@/lib/format';
 import { colors, gradients, radius } from '@/theme';
 
 const SIZES = {
+  small: { diameter: 36, text: 'chip', icon: 18 },
   medium: { diameter: 50, text: 'heading', icon: 26 },
   large: { diameter: 80, text: 'display', icon: 40 },
 } as const;

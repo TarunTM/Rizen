@@ -4,6 +4,7 @@ import { db, type Transaction } from '@/db/client';
 import { getLifetime, getWorkoutsWithoutXp, type WorkoutSummary } from '@/db/history';
 import { getWeeklyGoal, readStreak, readWeekGoal } from '@/db/schedule';
 import { userBadges, users, workouts } from '@/db/schema';
+import { getUser } from '@/db/user';
 import type { FullWorkout } from '@/db/workouts';
 import {
   BADGES,
@@ -50,7 +51,7 @@ function giveXp(tx: Transaction, workout: WorkoutSummary) {
     goalReached: isGoalDue(tx, workout),
   });
   tx.update(workouts)
-    .set({ xpParts, xp: sumXp(xpParts) })
+    .set({ xpParts, xp: sumXp(xpParts), changedAt: Date.now() })
     .where(eq(workouts.id, id))
     .run();
 
@@ -93,7 +94,7 @@ export function readBadgeNumbers(day: Day): BadgeNumbers {
     bestStreak: readStreak(day).streak.best,
     comebacks,
     records,
-    groups: 0,
+    groups: getUser().hadGroup ? 1 : 0,
   };
 }
 

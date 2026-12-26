@@ -253,6 +253,7 @@ export function finishWorkout(session: Session, endedAt: number) {
       ...toWorkoutRow(done),
       endedAt: new Date(endedAt),
       volume: totalsOf(done).volume,
+      changedAt: Date.now(),
     };
     tx.insert(workouts)
       .values({ id: done.id, planDayId: done.planDayId, ...row })
@@ -273,7 +274,10 @@ export function deleteWorkout(id: string) {
 
 /** What you can add on the summary, after the workout is saved. */
 export function reviewWorkout(id: string, review: { rating?: number | null; notes?: string | null }) {
-  db.update(workouts).set(review).where(eq(workouts.id, id)).run();
+  db.update(workouts)
+    .set({ ...review, changedAt: Date.now() })
+    .where(eq(workouts.id, id))
+    .run();
 }
 
 /**

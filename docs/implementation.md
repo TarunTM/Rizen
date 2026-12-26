@@ -57,12 +57,19 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [ ] Before the Play Store: declare the steps permission, and show the privacy policy when Health Connect asks for it
 
 ## Phase 6 — Auth, sync, basic Groups (~1.5–2 weeks)
-- [ ] Supabase project; Google + phone OTP sign-in
-- [ ] Sync: push local workouts → Supabase (local stays the source of truth)
-- [ ] Groups: create, invite link (`rizenapp.in/join/<code>`), join
-- [ ] Weekly leaderboard (goal %, top 10 + me pinned)
-- [ ] Check-ins on workout finish; nudge (push, max 1/member/day)
-- [ ] Row-Level Security rules
+Tried with a stand-in for Supabase on the Mac: our SQL on a real Postgres. Not yet with Supabase itself.
+- [x] Sign-in with email + password: sign up, log in, new password, log out, delete account
+- [x] Sync: push local workouts → Supabase (local stays the source of truth)
+- [x] Groups: create, join with a code, invite, leave, remove a member, new code
+- [x] Weekly leaderboard (goal %, top 10 + me pinned)
+- [x] Check-ins on workout finish; nudge on the Groups page (max 1/member/day)
+- [x] Row-Level Security rules
+- [ ] Supabase project connected (Tarun, see `docs/supabase-setup.md` parts 1 and 2)
+- [ ] Google sign-in: the code is there, needs parts 3 and 4 and the installed app
+- [ ] Nudge as a push notification: the code is there, needs part 5 and the installed app
+- [ ] Email service (SMTP), before the beta
+- [ ] Invite link (`rizenapp.in/join/<code>`): together with the website, in Phase 7
+- [ ] Get your workouts back on a new phone (not in this plan yet; they are saved, but not read back)
 
 ## Phase 7 — Polish + beta (~1–2 weeks)
 - [ ] Onboarding flow (≤ 90 s to first workout)
@@ -74,7 +81,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 ## Data model (SQLite now, mirrored in Supabase in Phase 6)
 | Table | Key fields |
 |---|---|
-| users | id, name, goal, experience, weekly_goal (empty: as the plan), units, level, xp, step_goal, reminder_time, nudges |
+| users | id, name, goal, experience, weekly_goal (empty: as the plan), units, level, xp, step_goal, reminder_time, nudges, had_group, account_id (whose account has the workouts) |
 | exercises | id, name, muscle, equipment, image, cues, position (common ones first) |
 | plans | id, name, goal, days_per_week, rest_days, is_current, source |
 | daily_log | day, weight (kg), steps (typed), steps_counted (by the phone) |
@@ -82,8 +89,19 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 | plan_days | plan_id, day_index, name |
 | plan_exercises | plan_day_id, exercise_id, position, rest_sec |
 | plan_sets | plan_exercise_id, set_no, reps, weight (one row per set) |
-| workouts | id, plan_day_id, date, started_at, ended_at, rest_started_at, rest_ends_at, volume, xp, xp_parts (what it was for), is_comeback, rating, notes |
+| workouts | id, plan_day_id, date, started_at, ended_at, rest_started_at, rest_ends_at, volume, xp, xp_parts (what it was for), is_comeback, rating, notes, changed_at, sent_at (to know what to send) |
 | sets | workout_id, exercise_id, position, set_no, weight, reps, done, done_at, rest_sec, is_pr |
 | streak_state | current, best, freezes, last_evaluated_date (empty until Phase 6, see learnings) |
 | user_badges | badge_id, unlocked_at |
-| groups / group_members / checkins / nudges | Phase 6 only |
+
+Only on the server (`supabase/1-tables-and-rules.sql`):
+
+| Table | Key fields |
+|---|---|
+| profiles | id, name, weekly_goal: all a group sees of you, next to your check-ins |
+| workouts | user_id + id, and the fields of the phone; the sets are in one field (`sets`) |
+| groups | id, name, icon, code, owner_id |
+| group_members | user_id (so one group each), group_id, joined_at |
+| checkins | made by the server from each workout: day, name of the workout, minutes |
+| nudges | to_user + day (so one a day), from_user |
+| join_attempts, push_tokens | against guessing codes; where a nudge notification goes |

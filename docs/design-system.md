@@ -127,6 +127,14 @@ badges in Figma, the other three follow the same recipe with our own colours.
 - **Badge:** 64. On Profile in one row that runs off the edge, on Achievements four in a row with the
   name below it. Not earned yet = grey, and its ring fills up in colour.
 - **Best set:** exercise tile, name and estimated 1-rep max, the weight as statSmall on the right
+- **Group card:** picture of 48, name as title, members. "Together this week" with the % in lime and a bar.
+- **Leaderboard:** place, avatar of 36, name with "4 of 5" below it, % on the right. Your row is on lime at
+  a low strength with a lime "You". First place in amber. "Nudge" is a small outlined button, only for who
+  hasn't trained today; afterwards it says "Nudged". No red, and nothing about missed days.
+- **Check-ins:** avatar, "**Name** finished Push Day", minutes below it
+- **Group pictures:** 8 white icons on the gradients of the muscle groups, 4 in a row
+- **Sign-in:** the ring (120) in the centre, title, one grey line, then the form. Google is a pill on
+  surface2 below "OR".
 - **Page header:** round back button and a centred title. Settings has a plain arrow and a big title.
 - **Solid icons:** play, bolt, flame and the ones in Settings are copied from Figma into
   `src/components/SolidIcons.tsx`. All other icons are lucide outlines.

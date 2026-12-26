@@ -1,5 +1,5 @@
 import X from 'lucide-react-native/icons/x';
-import { useRef, useState, type RefObject } from 'react';
+import { useRef, useState, type ReactNode, type RefObject } from 'react';
 import { StyleSheet, TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
 
 import { Pressable } from '@/components/Pressable';
@@ -10,13 +10,15 @@ type TextFieldProps = Omit<TextInputProps, 'style' | 'value' | 'ref'> & {
   /** Screen readers say this. The placeholder disappears once you type. */
   label: string;
   value: string;
-  icon: IconType;
+  icon?: IconType;
   /** A little lower, for a search field above a list */
   compact?: boolean;
   /** Shows a small cross that empties the field */
   onClear?: () => void;
   /** Lets a page start typing for the user: ref.current?.focus() */
   ref?: RefObject<TextInputInstance | null>;
+  /** A button at the end of the field, 48 wide */
+  trailing?: ReactNode;
 };
 
 export function TextField({
@@ -26,6 +28,7 @@ export function TextField({
   compact = false,
   onClear,
   ref,
+  trailing,
   ...rest
 }: TextFieldProps) {
   const ownRef = useRef<TextInputInstance>(null);
@@ -39,7 +42,7 @@ export function TextField({
       onPress={() => inputRef.current?.focus()}
       style={[styles.field, compact && styles.compact, focused && styles.focused]}
     >
-      <Icon size={size.iconSmall} color={colors.textTertiary} />
+      {Icon ? <Icon size={size.iconSmall} color={colors.textTertiary} /> : null}
       <TextInput
         {...rest}
         ref={inputRef}
@@ -64,6 +67,7 @@ export function TextField({
           <X size={size.iconSmall} color={colors.textSecondary} />
         </Pressable>
       ) : null}
+      {trailing}
     </Pressable>
   );
 }

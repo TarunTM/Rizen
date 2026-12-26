@@ -4,6 +4,8 @@ import Palette from 'lucide-react-native/icons/palette';
 import { useCallback, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { useAccount } from '@/cloud/account';
+import { AccountSheet } from '@/components/AccountSheet';
 import { AppText } from '@/components/AppText';
 import { Page } from '@/components/Page';
 import { ProfileRow } from '@/components/ProfileRow';
@@ -13,6 +15,7 @@ import { Sheet, SheetRow } from '@/components/Sheet';
 import {
   BellIcon,
   DumbbellIcon,
+  PersonIcon,
   PlanListIcon,
   StepsIcon,
   TargetIcon,
@@ -41,8 +44,9 @@ export default function SettingsScreen() {
   const refresh = useCallback(() => setSettings(readSettings()), []);
   // You may come back with a new name, or another plan.
   useFocusEffect(refresh);
-  const [sheet, setSheet] = useState<'goal' | 'steps' | 'units' | 'reminders' | null>(null);
+  const [sheet, setSheet] = useState<'goal' | 'steps' | 'units' | 'reminders' | 'account' | null>(null);
   const units = useUnits();
+  const { status, email } = useAccount();
   const canNotify = useNotificationAccess((state) => state.access === 'allowed');
 
   const { name, xp, weeklyGoal, reminderTime, nudges, stepGoal } = user;
@@ -110,6 +114,14 @@ export default function SettingsScreen() {
               label="Reminders"
               value={reminders}
               onPress={() => setSheet('reminders')}
+            />
+            <SettingsRow
+              icon={PersonIcon}
+              label="Account"
+              value={status === 'signed in' ? (email ?? 'Logged in') : 'Log in'}
+              onPress={() =>
+                status === 'signed in' ? setSheet('account') : router.navigate('/sign-in')
+              }
             />
           </View>
         </Section>
@@ -202,6 +214,7 @@ export default function SettingsScreen() {
       </Sheet>
 
       <ReminderSheet open={sheet === 'reminders'} onClose={closeSheet} />
+      <AccountSheet open={sheet === 'account'} email={email} onClose={closeSheet} />
     </Page>
   );
 }
