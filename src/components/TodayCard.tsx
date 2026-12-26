@@ -121,7 +121,7 @@ export function TodayCard({
 
   return (
     <WorkoutCard
-      label={missed ? 'Catch-up day' : "Today's workout"}
+      label={missed ? 'Catch-up day' : 'Today’s workout'}
       title={next.day.name}
       text={catchUp || undefined}
       exercises={exercises}

@@ -36,7 +36,7 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
   const isComeback = todo === 'comeback';
   // On a rest day, or after today's workout, this one is for later. You can still start it.
   const isForLater = todo === 'rest' || todo === 'done';
-  const label = isForLater ? 'Next workout' : "Today's workout";
+  const label = isForLater ? 'Next workout' : 'Today’s workout';
   const weekProgress = toProgress(week.done, week.goal);
 
   const [shown] = useState(() => new Animated.Value(0));

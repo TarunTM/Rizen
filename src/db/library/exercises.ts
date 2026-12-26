@@ -39,14 +39,14 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Stand with the bar over the middle of your feet.',
       'Keep your back flat and the bar close to your legs.',
-      "Push the floor away and stand tall. Don't lean back at the top.",
+      'Push the floor away and stand tall. Don’t lean back at the top.',
     ],
   },
   {
     id: 'overhead-press', name: 'Barbell Overhead Press', muscle: 'shoulders', equipment: 'barbell',
     cues: [
       'Start with the bar at your collarbone, hands just outside your shoulders.',
-      "Squeeze your glutes so your lower back doesn't arch.",
+      'Squeeze your glutes so your lower back doesn’t arch.',
       'Press straight up and finish with the bar over your head, not in front of it.',
     ],
   },
@@ -87,7 +87,7 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Place your feet shoulder-width apart in the middle of the plate.',
       'Lower until your knees are at about 90 degrees, hips flat on the seat.',
-      "Push through your heels and don't lock your knees hard.",
+      'Push through your heels and don’t lock your knees hard.',
     ],
   },
   {
@@ -173,9 +173,9 @@ export const EXERCISES: LibraryExercise[] = [
   {
     id: 'leg-extension', name: 'Leg Extension', muscle: 'quads', equipment: 'machine',
     cues: [
-      "Line up your knees with the machine's hinge.",
+      'Line up your knees with the machine’s hinge.',
       'Straighten your legs and pause at the top.',
-      "Lower slowly. Don't let the weight drop.",
+      'Lower slowly. Don’t let the weight drop.',
     ],
   },
   {
@@ -279,7 +279,7 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Hang still with your arms straight.',
       'Raise your legs until they are level with your hips.',
-      "Lower slowly. Don't swing.",
+      'Lower slowly. Don’t swing.',
     ],
   },
   {
@@ -408,7 +408,7 @@ export const EXERCISES: LibraryExercise[] = [
     id: 'one-arm-dumbbell-bench-press', name: 'One-Arm Dumbbell Bench Press', muscle: 'chest', equipment: 'dumbbell',
     cues: [
       'Place your feet wide so you stay balanced.',
-      "Tighten your core and don't let your body roll.",
+      'Tighten your core and don’t let your body roll.',
       'Do all reps on one side, then switch.',
     ],
   },
@@ -464,7 +464,7 @@ export const EXERCISES: LibraryExercise[] = [
     id: 'decline-push-up', name: 'Decline Push-Up', muscle: 'chest', equipment: 'bodyweight',
     cues: [
       'Put your feet on a bench and your hands on the floor.',
-      "Tighten your core so your hips don't drop.",
+      'Tighten your core so your hips don’t drop.',
       'Lower your chest close to the floor, then push up.',
     ],
   },
@@ -481,7 +481,7 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Run the band under an incline bench.',
       'Press up until your arms are straight.',
-      "Return slowly. Don't let the band snap back.",
+      'Return slowly. Don’t let the band snap back.',
     ],
   },
   {
@@ -603,7 +603,7 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Place your hands well outside your shoulders.',
       'Pull your chest up towards the bar.',
-      "Lower slowly. Don't swing.",
+      'Lower slowly. Don’t swing.',
     ],
   },
   {
@@ -651,7 +651,7 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Hold the bar in front of your thighs with straight arms.',
       'Lift your shoulders straight up towards your ears.',
-      "Pause, then lower slowly. Don't roll your shoulders.",
+      'Pause, then lower slowly. Don’t roll your shoulders.',
     ],
   },
   {
@@ -715,7 +715,7 @@ export const EXERCISES: LibraryExercise[] = [
   {
     id: 'seated-leg-curl', name: 'Seated Leg Curl', muscle: 'hamstrings', equipment: 'machine',
     cues: [
-      "Line up your knees with the machine's hinge.",
+      'Line up your knees with the machine’s hinge.',
       'Pull your heels down and back as far as you can.',
       'Return slowly until your legs are almost straight.',
     ],
@@ -741,7 +741,7 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Place your feet shoulder-width apart on the plate.',
       'Lower slowly with your back flat on the pad.',
-      "Push up and don't lock your knees hard.",
+      'Push up and don’t lock your knees hard.',
     ],
   },
   {
@@ -796,7 +796,7 @@ export const EXERCISES: LibraryExercise[] = [
     id: 'dumbbell-step-up', name: 'Dumbbell Step-Up', muscle: 'quads', equipment: 'dumbbell',
     cues: [
       'Put your whole foot on the bench.',
-      "Push through that foot. Don't push off with the back leg.",
+      'Push through that foot. Don’t push off with the back leg.',
       'Step down slowly.',
     ],
   },
@@ -821,7 +821,7 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Sit with your back on the pad.',
       'Push your knees apart and pause.',
-      "Return slowly. Don't let the weight drop.",
+      'Return slowly. Don’t let the weight drop.',
     ],
   },
   {
@@ -884,7 +884,7 @@ export const EXERCISES: LibraryExercise[] = [
     id: 'box-squat', name: 'Barbell Box Squat', muscle: 'quads', equipment: 'barbell',
     cues: [
       'Place a bench behind you.',
-      "Sit back until you touch it lightly. Don't drop onto it.",
+      'Sit back until you touch it lightly. Don’t drop onto it.',
       'Push through your whole foot to stand up.',
     ],
   },
@@ -1149,7 +1149,7 @@ export const EXERCISES: LibraryExercise[] = [
   {
     id: 'machine-biceps-curl', name: 'Machine Biceps Curl', muscle: 'biceps', equipment: 'machine',
     cues: [
-      "Line up your elbows with the machine's hinge.",
+      'Line up your elbows with the machine’s hinge.',
       'Curl up and squeeze.',
       'Lower slowly until your arms are almost straight.',
     ],
@@ -1157,7 +1157,7 @@ export const EXERCISES: LibraryExercise[] = [
   {
     id: 'machine-triceps-extension', name: 'Machine Triceps Extension', muscle: 'triceps', equipment: 'machine',
     cues: [
-      "Line up your elbows with the machine's hinge.",
+      'Line up your elbows with the machine’s hinge.',
       'Straighten your arms and pause.',
       'Return slowly.',
     ],
@@ -1181,7 +1181,7 @@ export const EXERCISES: LibraryExercise[] = [
   {
     id: 'seated-dumbbell-curl', name: 'Seated Dumbbell Curl', muscle: 'biceps', equipment: 'dumbbell',
     cues: [
-      "Sit tall, so you can't swing your body.",
+      'Sit tall, so you can’t swing your body.',
       'Curl up without moving your elbows.',
       'Lower slowly, all the way down.',
     ],
@@ -1295,7 +1295,7 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Stand on the band and hold the ends.',
       'Curl up without moving your elbows.',
-      "Lower slowly. Don't let the band pull you down.",
+      'Lower slowly. Don’t let the band pull you down.',
     ],
   },
   {
@@ -1448,7 +1448,7 @@ export const EXERCISES: LibraryExercise[] = [
     id: 'dumbbell-front-raise', name: 'Dumbbell Front Raise', muscle: 'shoulders', equipment: 'dumbbell',
     cues: [
       'Raise one arm in front of you to shoulder height.',
-      "Keep your body still. Don't swing.",
+      'Keep your body still. Don’t swing.',
       'Lower slowly, then switch arms.',
     ],
   },
@@ -1642,7 +1642,7 @@ export const EXERCISES: LibraryExercise[] = [
     id: 'ab-wheel-rollout', name: 'Ab Wheel Rollout', muscle: 'abs', equipment: 'other',
     cues: [
       'Start on your knees with your arms straight.',
-      "Roll forward only as far as your back doesn't sag.",
+      'Roll forward only as far as your back doesn’t sag.',
       'Pull back with your abs.',
     ],
   },
@@ -1667,7 +1667,7 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Hang still with your arms straight.',
       'Pull your knees up towards your chest.',
-      "Lower slowly. Don't swing.",
+      'Lower slowly. Don’t swing.',
     ],
   },
   {
@@ -1779,14 +1779,14 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Sit on the edge of a bench and lean back a little.',
       'Pull your knees to your chest.',
-      "Stretch your legs out again, but don't touch the floor.",
+      'Stretch your legs out again, but don’t touch the floor.',
     ],
   },
   {
     id: 'barbell-rollout', name: 'Barbell Rollout', muscle: 'abs', equipment: 'barbell',
     cues: [
       'Kneel with your hands on a loaded bar.',
-      "Roll forward only as far as your back doesn't sag.",
+      'Roll forward only as far as your back doesn’t sag.',
       'Pull back with your abs.',
     ],
   },
@@ -1795,7 +1795,7 @@ export const EXERCISES: LibraryExercise[] = [
     cues: [
       'Hang still with your arms straight.',
       'Lift your legs until your toes touch the bar.',
-      "Lower slowly. Don't swing.",
+      'Lower slowly. Don’t swing.',
     ],
   },
 ];

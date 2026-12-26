@@ -136,7 +136,7 @@ export default function BasicsStep() {
           </View>
           {leftOut.length > 0 ? (
             <AppText color="amber">
-              {leftOut.map(({ name }) => name).join(' and ')} won&apos;t be saved with {workoutDays}{' '}
+              {leftOut.map(({ name }) => name).join(' and ')} won’t be saved with {workoutDays}{' '}
               days a week.
             </AppText>
           ) : null}

@@ -8,9 +8,9 @@ import { Screen } from '@/components/Screen';
 export function DatabaseError({ onRetry }: { onRetry: () => void }) {
   return (
     <Screen contentStyle={styles.centered}>
-      <AppText variant="title">We couldn't open your workouts</AppText>
+      <AppText variant="title">We couldn’t open your workouts</AppText>
       <AppText color="textSecondary">
-        Nothing was deleted. Try again. If that doesn't help, restart your phone.
+        Nothing was deleted. Try again. If that doesn’t help, restart your phone.
       </AppText>
       <Button label="Try again" onPress={onRetry} />
     </Screen>

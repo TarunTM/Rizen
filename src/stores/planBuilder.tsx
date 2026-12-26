@@ -130,7 +130,7 @@ export function PlanBuilderProvider({ planId, children }: { planId: string; chil
       <Sheet
         open={saveFailed}
         onClose={() => setSaveFailed(false)}
-        title="We couldn't save your plan"
+        title="We couldn’t save your plan"
         text="It is still here. Check if your phone has free storage, then try again."
       >
         <SheetButtons>
