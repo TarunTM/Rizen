@@ -15,7 +15,7 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | progress (dawn) | #A9B8F5 | Progress and what you did: rings, bars, charts, ticked sets, days you trained. 35% as a line, 14% behind text |
 | secondary (purple) | #7C5CFF | Rank, XP accents |
 | flame | #FF6B35 | Streak, rest timer |
-| amber | #E0A22A | Records, first place |
+| amber | #E0A22A | First place, stars you give a workout |
 | info (blue) | #4DA3FF | Streak freezes (on the same blue at 15%) |
 | danger | #FF4D6D | Delete, log out (on the same red at 20%) |
 | text | #FFFFFF | Primary text, what is selected or active, links |
@@ -32,7 +32,8 @@ Text on lime: #0B0F1A.
 **One colour, one meaning (Tarun, 27 Dec 2026).** Lime was on everything, so no button stood out. Now:
 - Lime = do this now. One lime button on a page; the others are secondary or outlined.
 - Dawn = progress and what you did. White = selected, active, or text you can tap.
-- Flame = streak and rest timer. Amber = records and first place. Blue = streak freezes.
+- Flame = streak and rest timer. Amber = first place. Blue = streak freezes.
+- Personal records are neutral: "PR" in white on surface2.
 - Tags and numbers without one of these meanings stay grey or white.
 
 This overrides the colours in the Figma screens. Sizes and layout still follow Figma.
@@ -110,7 +111,7 @@ badges in Figma, the other three follow the same recipe with our own colours.
   "Add Set" and "Remove Set" as outlined buttons of 48.
 - **Keypad:** keys 52 high on surface2, radius 12. + and − in white text, "Next" as a lime key
 - **Rest bar:** surface, flame line on top that gets shorter, big numbers, two buttons of 48
-- **Number cards (summary):** two in a row, small grey name above a white stat. New PRs in amber
+- **Number cards (summary):** two in a row, small grey name above a white stat.
 - **Streak (Home):** flame in a circle of 32 (flame at 16%), number in stat, freezes in blue. Without a
   streak the flame is grey, next to "Best 33".
 - **Week strip (Home):** on the background, right below your name and streak, as on the Stats page in
@@ -118,7 +119,7 @@ badges in Figma, the other three follow the same recipe with our own colours.
   with a white dot of 5 above it. Workout done = dawn with a dark check, made up on a rest day =
   dawn outline with a check, rest = moon on surface2, freeze = blue snowflake, moved to the next rest day =
   arrow, still to come = outline, missed = only a small dot. Opens History.
-- **Bar chart:** bars 24 wide, rounded 4 at the top, on one thin line. One dawn bar, the others in
+- **Bar chart (Steps):** bars 24 wide, rounded 4 at the top, on one thin line. One dawn bar, the others in
   chartMuted. The number of that bar is written above the chart, tap another bar to see its own.
 - **Calendar:** 7 columns of at least 48. Day with a workout = dawn circle of 36, today = white outline
 - **XP card (summary):** "+325 XP" as a dawn title in the centre, below it one line for each reason

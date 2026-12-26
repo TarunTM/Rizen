@@ -32,7 +32,7 @@ export const colors = {
   /** Streak and rest. The faint one is the circle behind the flame. */
   flame: '#FF6B35',
   flameFaint: 'rgba(255, 107, 53, 0.16)',
-  /** Records and first place */
+  /** First place, and the stars you give a workout */
   amber: '#E0A22A',
   /** Blue: streak freezes. The faint one is the fill behind the icon. */
   info: '#4DA3FF',

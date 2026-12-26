@@ -13,7 +13,6 @@ import { Screen } from '@/components/Screen';
 import { StreakBadge } from '@/components/StreakBadge';
 import { StreakSheet } from '@/components/StreakSheet';
 import { TodayCard } from '@/components/TodayCard';
-import { VolumeChart, WEEKS_IN_CHART } from '@/components/VolumeChart';
 import { WeekStrip } from '@/components/WeekStrip';
 import { readDailyNumbers } from '@/db/daily';
 import {
@@ -21,7 +20,6 @@ import {
   getMusclesOf,
   getRecentRecords,
   getTimeBefore,
-  getWeeklyVolumes,
 } from '@/db/history';
 import { readToday } from '@/db/today';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
@@ -48,14 +46,13 @@ function readHome() {
     greeting: greeting(new Date()),
     last: last && { workout: last, muscles: getMusclesOf(last.id), before: getTimeBefore(last) },
     records: getRecentRecords(3),
-    volumes: getWeeklyVolumes(today.today, WEEKS_IN_CHART),
   };
 }
 
 /** What do I do today? */
 export default function HomeScreen() {
   const router = useRouter();
-  const { today, name, lifetimeXp, rank, daily, greeting, last, records, volumes } =
+  const { today, name, lifetimeXp, rank, daily, greeting, last, records } =
     useDatabaseRead(readHome);
   const session = useSession((state) => state.session);
   const { start } = useStartWorkout();
@@ -63,7 +60,6 @@ export default function HomeScreen() {
   const canAsk = useNotificationAccess((state) => state.access === 'can ask');
 
   const { newRestDaysFrom } = today;
-  const lifted = volumes.some(({ volume }) => volume > 0);
 
   return (
     <Screen>
@@ -139,12 +135,6 @@ export default function HomeScreen() {
             today={today.today}
             onOpen={(id) => router.navigate(`/history/${id}`)}
           />
-        </Section>
-      ) : null}
-
-      {lifted ? (
-        <Section title="Weekly volume">
-          <VolumeChart weeks={volumes} />
         </Section>
       ) : null}
 

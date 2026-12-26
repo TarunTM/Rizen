@@ -5,7 +5,7 @@ import { colors, radius, type ColorToken } from '@/theme';
 
 type TagProps = {
   label: string;
-  /** Grey for facts, with a dot for the plan you are following, amber for a new record */
+  /** Grey for facts, with a dot for the plan you are following, white for a new record */
   variant?: 'info' | 'active' | 'record';
 };
 
@@ -27,7 +27,7 @@ export function Tag({ label, variant = 'info' }: TagProps) {
 const TEXT_COLORS = {
   info: 'textSecondary',
   active: 'progress',
-  record: 'onPrimary',
+  record: 'text',
 } as const satisfies Record<string, ColorToken>;
 
 const styles = StyleSheet.create({
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   record: {
     paddingHorizontal: 10,
     paddingVertical: 4,
-    backgroundColor: colors.amber,
+    backgroundColor: colors.surface2,
   },
   dot: {
     width: 6,

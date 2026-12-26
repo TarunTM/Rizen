@@ -6,7 +6,6 @@ import {
   countDistinct,
   desc,
   eq,
-  gte,
   isNotNull,
   isNull,
   lt,
@@ -17,7 +16,7 @@ import {
 
 import { db } from '@/db/client';
 import { exercises, sets, workouts, type Exercise } from '@/db/schema';
-import { addDays, mondayOf, type Day } from '@/lib/date';
+import type { Day } from '@/lib/date';
 import type { Muscle } from '@/lib/muscles';
 import { bestOf, topSet, type LoggedSet } from '@/lib/pr';
 
@@ -222,27 +221,4 @@ export function getLifetime() {
     .where(isFinished)
     .get()!;
   return { ...totals, ...logged };
-}
-
-export type WeekVolume = { monday: Day; volume: number };
-
-/** Kilos lifted in each of the last weeks, this week last. */
-export function getWeeklyVolumes(today: Day, weeks: number): WeekVolume[] {
-  const first = addDays(mondayOf(today), -7 * (weeks - 1));
-  const byWeek = new Map<Day, number>();
-
-  const rows = db
-    .select({ date: workouts.date, volume: workouts.volume })
-    .from(workouts)
-    .where(and(isFinished, gte(workouts.date, first)))
-    .all();
-  for (const { date, volume } of rows) {
-    const monday = mondayOf(date);
-    byWeek.set(monday, (byWeek.get(monday) ?? 0) + volume);
-  }
-
-  return Array.from({ length: weeks }, (_, index) => {
-    const monday = addDays(first, 7 * index);
-    return { monday, volume: byWeek.get(monday) ?? 0 };
-  });
 }

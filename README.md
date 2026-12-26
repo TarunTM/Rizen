@@ -24,7 +24,7 @@ Most workout apps are built for people who never skip. Rizen (Rise + Zen) is for
 
 - 4 starter plans and a plan builder
 - 221 exercises with tips, most with a drawing
-- Personal records, a history calendar and weekly volume
+- Personal records and a history calendar
 - Daily weight with a 7-day average, and daily steps
 - 8 badges, workout reminders, and kg or lb
 

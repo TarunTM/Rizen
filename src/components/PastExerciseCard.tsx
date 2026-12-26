@@ -44,7 +44,7 @@ export function PastExerciseCard({ item }: { item: LoggedExercise }) {
       {records.length > 0 ? (
         <View>
           {records.map((record) => (
-            <AppText key={record.kind} variant="caption" color="amber">
+            <AppText key={record.kind} variant="captionStrong">
               {describeRecord(record, units)}
             </AppText>
           ))}

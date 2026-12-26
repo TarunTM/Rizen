@@ -22,7 +22,7 @@ export function WorkoutNumbers({ workout, exercises }: WorkoutNumbersProps) {
         },
         { label: 'Volume', value: formatVolume(volume, units) },
         { label: 'Sets', value: plural(sets.length, 'set') },
-        { label: 'PRs', value: `${records} new`, color: records > 0 ? 'amber' : 'text' },
+        { label: 'PRs', value: `${records} new` },
       ]}
     />
   );

@@ -30,7 +30,7 @@ export function LoggedExercises({ exercises }: { exercises: LoggedExercise[] }) 
               {firstTime ? ' · First time' : ''}
             </AppText>
             {records.map((record) => (
-              <AppText key={record.kind} variant="caption" color="amber">
+              <AppText key={record.kind} variant="captionStrong">
                 {describeRecord(record, units)}
               </AppText>
             ))}

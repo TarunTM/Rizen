@@ -28,7 +28,7 @@ Strong, Hevy and JEFIT track workouts well, but none build a behavioural reinfor
 
 | Page | Answers | Shows |
 |---|---|---|
-| Home | What do I do today? | Streak + freezes, rank + level + XP, today card (workout / rest day / Comeback), Mon–Sun week strip, daily weight and steps, last workout vs last time, recent PRs + volume |
+| Home | What do I do today? | Streak + freezes, rank + level + XP, today card (workout / rest day / Comeback), Mon–Sun week strip, daily weight and steps, last workout vs last time, recent PRs |
 | Groups | How is my crew doing this week? | Weekly leaderboard (goal %, top 10 + you pinned), today's check-ins, who needs a nudge, group pulse, invite |
 | Profile | Who am I over time? | Name, level, rank, current plan, lifetime stats, best streak, badges with progress, all-time PRs, settings |
 
