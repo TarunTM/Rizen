@@ -53,6 +53,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] Ranks on the level card, Profile and summary; "XP and Ranks" page that explains it
 - [x] Steps counted by the phone (Health Connect, `react-native-health-connect` 5.2): code, tried with a stand-in
 - [ ] A test build of Rizen on the phone, and real steps in it (Expo Go can't read Health Connect)
+  - Build it in Expo's cloud: `npx eas-cli@latest build -p android -e preview`
 - [ ] Before the Play Store: declare the steps permission, and show the privacy policy when Health Connect asks for it
 
 ## Phase 6 — Auth, sync, basic Groups (~1.5–2 weeks)
