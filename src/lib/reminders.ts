@@ -19,7 +19,10 @@ type Situation = {
   /** Every day with a finished workout */
   trained: ReadonlySet<Day>;
   lastTrained: Day | null;
-  /** The next workout of your plan, and how long it takes: all of it, or only the main part */
+  /**
+   * The next workout of your plan, and how long it takes: all of it, or only the main part. 0
+   * minutes if it has no exercises yet.
+   */
   next: { name: string; minutes: number; shortMinutes: number } | null;
   /** A workout is running right now. */
   training: boolean;
@@ -37,6 +40,7 @@ const DAYS_AHEAD = 14;
 const DAYS_BETWEEN_NUDGES = 3;
 /** For a message after a missed workout, if you didn't choose a time */
 const NUDGE_TIME: ClockTime = '10:00';
+const READY = 'Ready when you are.';
 
 /**
  * What the phone should tell you in the next days if you do nothing. As soon as you use the app,
@@ -74,10 +78,16 @@ export function planReminders(situation: Situation): Reminder[] {
       todo === 'comeback'
         ? {
             title: 'Let’s get back in',
-            body: `A ${next.shortMinutes}-min version of ${next.name} is waiting for you.`,
+            body:
+              next.shortMinutes > 0
+                ? `A ${next.shortMinutes}-min version of ${next.name} is waiting for you.`
+                : `${next.name} is waiting for you.`,
           }
         : reminds
-          ? { title: `${next.name} today`, body: `About ${next.minutes} min. Ready when you are.` }
+          ? {
+              title: `${next.name} today`,
+              body: next.minutes > 0 ? `About ${next.minutes} min. ${READY}` : READY,
+            }
           : describeNudge(next, streak, day, lastTrained === null);
     reminders.push({ day, at, ...message });
   }
@@ -94,7 +104,7 @@ function describeNudge(
   if (isFirst) {
     return {
       title: 'Your first workout is ready',
-      body: `${name}, about ${minutes} min. Start whenever you like.`,
+      body: `${minutes > 0 ? `${name}, about ${minutes} min` : name}. Start whenever you like.`,
     };
   }
   if (open?.catchUp === day) {

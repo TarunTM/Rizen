@@ -63,8 +63,9 @@ const SECONDS_PER_SET = 45;
 /** Walking to the next machine, loading it and warming up */
 const SECONDS_TO_SET_UP = 180;
 
-/** Roughly how long a workout takes, in steps of 5 minutes. */
+/** Roughly how long a workout takes, in steps of 5 minutes. 0 if it has no exercises yet. */
 export function estimateMinutes(exercises: { restSec: number; sets: unknown[] }[]): number {
+  if (exercises.length === 0) return 0;
   const seconds = exercises.reduce(
     (total, { restSec, sets }) =>
       total + sets.length * (SECONDS_PER_SET + restSec) - restSec + SECONDS_TO_SET_UP,

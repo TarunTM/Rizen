@@ -92,11 +92,15 @@ export function TodayCard({
 
   if (todo === 'comeback') {
     const minutes = estimateMinutes(exercises);
+    const offer =
+      minutes > 0
+        ? `Here’s a ${minutes}-min version of ${next.day.name}.`
+        : `${next.day.name} has no exercises yet. Add them as you go.`;
     return (
       <WorkoutCard
         label="Comeback"
         title="Welcome back"
-        text={`Here’s a ${minutes}-min version of ${next.day.name}. ${catchUp}`}
+        text={`${offer} ${catchUp}`}
         exercises={exercises}
         xp={xpToEarn({ planned: true, comeback: true })}
       >

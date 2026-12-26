@@ -104,7 +104,8 @@ describe('estimateMinutes', () => {
   it('gives a round number that fits a normal workout', () => {
     expect(estimateMinutes(day([4, 120], [4, 120], [3, 90], [3, 90], [3, 60], [3, 60]))).toBe(55);
     expect(estimateMinutes(day([3, 90]))).toBe(10);
-    expect(estimateMinutes([])).toBe(5);
+    expect(estimateMinutes(day([1, 30]))).toBe(5);
+    expect(estimateMinutes([])).toBe(0);
   });
 });
 

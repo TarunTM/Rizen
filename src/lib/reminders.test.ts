@@ -18,6 +18,7 @@ function plan({
   hour?: number;
   trained?: number[];
   schedule?: Schedule;
+  next?: { name: string; minutes: number; shortMinutes: number };
   reminderTime?: string | null;
   nudges?: boolean;
   training?: boolean;
@@ -76,6 +77,21 @@ describe('reminders on workout days', () => {
     expect(plan({ today: 0, schedule: [{ from: MONDAY, restDays: null }], ...settings })).toEqual(
       [],
     );
+  });
+});
+
+describe('a day without exercises', () => {
+  const next = { name: 'Day 2', minutes: 0, shortMinutes: 0 };
+
+  it('gets no minutes in any message', () => {
+    const settings = { next, reminderTime: '18:30' };
+    expect(plan({ today: 0, ...settings })[0]?.body).toBe('Ready when you are.');
+    expect(plan({ today: 1, trained: [0], ...settings })[1]?.title).toBe('Wednesday can still count');
+    expect(plan({ today: 4, trained: [0], ...settings })[0]).toMatchObject({
+      title: 'Let’s get back in',
+      body: 'Day 2 is waiting for you.',
+    });
+    expect(plan({ today: 0, next })[0]?.body).toBe('Day 2. Start whenever you like.');
   });
 });
 
