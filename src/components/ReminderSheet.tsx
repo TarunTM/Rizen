@@ -73,6 +73,7 @@ function ReminderSettings() {
             <IconButton
               icon={Minus}
               label="15 minutes earlier"
+              repeat
               onPress={() => setTime(stepTime(reminderTime, -1))}
             />
             <AppText variant="stat" aria-live="polite">
@@ -81,6 +82,7 @@ function ReminderSettings() {
             <IconButton
               icon={Plus}
               label="15 minutes later"
+              repeat
               onPress={() => setTime(stepTime(reminderTime, 1))}
             />
           </View>

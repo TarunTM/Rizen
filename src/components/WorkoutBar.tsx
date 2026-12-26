@@ -1,7 +1,8 @@
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
 import { useNow } from '@/hooks/useNow';
 import { formatClock } from '@/lib/date';
 import type { Session } from '@/lib/session';

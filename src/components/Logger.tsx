@@ -2,7 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import Check from 'lucide-react-native/icons/check';
 import Plus from 'lucide-react-native/icons/plus';
 import { useCallback, useEffect, useState } from 'react';
-import { AppState, Pressable, StyleSheet, View } from 'react-native';
+import { AppState, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -13,6 +13,7 @@ import { Keypad } from '@/components/Keypad';
 import { LoggerExercise } from '@/components/LoggerExercise';
 import { LoggerHeader } from '@/components/LoggerHeader';
 import { LoggerMenu } from '@/components/LoggerMenu';
+import { Pressable } from '@/components/Pressable';
 import { RestBar } from '@/components/RestBar';
 import { findSet, isDone, totalsOf, type Session } from '@/lib/session';
 import {

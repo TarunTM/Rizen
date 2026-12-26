@@ -1,8 +1,9 @@
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { MusclePicture } from '@/components/PlanPicture';
+import { Pressable } from '@/components/Pressable';
 import type { WorkoutSummary } from '@/db/history';
 import { formatClock, formatPastDay, type Day } from '@/lib/date';
 import { capitalize, formatNumber } from '@/lib/format';

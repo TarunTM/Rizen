@@ -1,8 +1,9 @@
 import PenLine from 'lucide-react-native/icons/pen-line';
 import { useRef, useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
+import { StyleSheet, TextInput, View, type TextInputInstance } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
 import { Sheet, SheetRow } from '@/components/Sheet';
 import { plural } from '@/lib/format';
 import { copyDay, dayName, usedDays } from '@/lib/planDraft';

@@ -3,11 +3,12 @@ import Minus from 'lucide-react-native/icons/minus';
 import PenLine from 'lucide-react-native/icons/pen-line';
 import Plus from 'lucide-react-native/icons/plus';
 import { memo, useRef } from 'react';
-import { Pressable, StyleSheet, View, type TextInputInstance } from 'react-native';
+import { StyleSheet, View, type TextInputInstance } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { ExerciseTile } from '@/components/ExerciseTile';
 import { NumberField } from '@/components/NumberField';
+import { Pressable } from '@/components/Pressable';
 import { addSet, changeSet, MAX_SETS, removeSet, type DraftExercise } from '@/lib/planDraft';
 import { formatRest } from '@/lib/sets';
 import { useUnits } from '@/stores/units';
@@ -126,6 +127,7 @@ export const SetsCard = memo(function SetsCard({
 
       {sets.length < MAX_SETS ? (
         <Pressable
+          repeat
           role="button"
           onPress={() => onChange(exercise.id, addSet)}
           style={({ pressed }) => [styles.action, pressed && styles.pressed]}

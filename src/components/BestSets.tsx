@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
 import { ExerciseTile } from '@/components/ExerciseTile';
+import { Pressable } from '@/components/Pressable';
 import type { BestSet } from '@/db/history';
 import { capitalize } from '@/lib/format';
 import { formatEstimate, formatWeight } from '@/lib/units';

@@ -4,9 +4,10 @@ import Check from 'lucide-react-native/icons/check';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Moon from 'lucide-react-native/icons/moon';
 import Snowflake from 'lucide-react-native/icons/snowflake';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
 import { ProgressRing } from '@/components/ProgressRing';
 import type { WeekGoal } from '@/db/schedule';
 import { weekdayOf } from '@/lib/date';

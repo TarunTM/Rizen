@@ -1,10 +1,11 @@
 import type { LucideIcon } from 'lucide-react-native';
 import Check from 'lucide-react-native/icons/check';
 import { useEffect, type ReactNode } from 'react';
-import { Keyboard, Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Keyboard, Modal, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
 import { colors, radius, screenPadding, size, spacing } from '@/theme';
 
 type SheetProps = {
@@ -34,7 +35,7 @@ export function Sheet({ open, onClose, title, text, children }: SheetProps) {
       statusBarTranslucent
       navigationBarTranslucent
     >
-      <View style={[styles.frame, !open && styles.closing]}>
+      <View style={styles.frame}>
         <Pressable role="button" aria-label="Close" onPress={onClose} style={styles.outside} />
         <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
           <View style={styles.heading}>
@@ -65,6 +66,8 @@ type SheetRowProps = {
   selected?: boolean;
   danger?: boolean;
   disabled?: boolean;
+  /** You can press it several times in a row. */
+  repeat?: boolean;
   onPress: () => void;
 };
 
@@ -76,12 +79,14 @@ export function SheetRow({
   selected,
   danger,
   disabled,
+  repeat,
   onPress,
 }: SheetRowProps) {
   const color = danger ? 'danger' : selected ? 'primary' : 'text';
 
   return (
     <Pressable
+      repeat={repeat}
       role="button"
       aria-selected={selected}
       aria-disabled={disabled}
@@ -111,11 +116,6 @@ const styles = StyleSheet.create({
   frame: {
     flex: 1,
     justifyContent: 'flex-end',
-  },
-  // While it slides away, a quick second tap must not do the same thing twice. The sheet catches
-  // it, so it doesn't land on the page below either.
-  closing: {
-    pointerEvents: 'box-only',
   },
   outside: {
     ...StyleSheet.absoluteFill,

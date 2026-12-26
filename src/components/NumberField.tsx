@@ -1,6 +1,7 @@
 import { useImperativeHandle, useRef, useState, type Ref } from 'react';
-import { Pressable, StyleSheet, TextInput, type TextInputInstance } from 'react-native';
+import { StyleSheet, TextInput, type TextInputInstance } from 'react-native';
 
+import { Pressable } from '@/components/Pressable';
 import { parseReps } from '@/lib/sets';
 import { formatWeight, parseWeight, type Units } from '@/lib/units';
 import { useUnits } from '@/stores/units';

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
 import type { WeekVolume } from '@/db/history';
 import { formatDate, type Day } from '@/lib/date';
 import { toProgress } from '@/lib/progress';

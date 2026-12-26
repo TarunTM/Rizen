@@ -4,12 +4,13 @@ import Ellipsis from 'lucide-react-native/icons/ellipsis';
 import Minus from 'lucide-react-native/icons/minus';
 import Plus from 'lucide-react-native/icons/plus';
 import { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { ExerciseTile } from '@/components/ExerciseTile';
 import { useKeepInView } from '@/components/KeepInView';
 import { LoggerColumns, LoggerSetRow } from '@/components/LoggerSetRow';
+import { Pressable } from '@/components/Pressable';
 import { plural } from '@/lib/format';
 import {
   canRemoveSet,
@@ -125,6 +126,7 @@ export const LoggerExercise = memo(function LoggerExercise({
 
       <View style={styles.actions}>
         <Pressable
+          repeat
           role="button"
           aria-disabled={sets.length >= MAX_SETS}
           disabled={sets.length >= MAX_SETS}
@@ -142,6 +144,7 @@ export const LoggerExercise = memo(function LoggerExercise({
         </Pressable>
         {canRemoveSet(item) ? (
           <Pressable
+            repeat
             role="button"
             onPress={remove}
             style={({ pressed }) => [styles.action, pressed && styles.pressed]}

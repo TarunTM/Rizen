@@ -1,6 +1,7 @@
 import Star from 'lucide-react-native/icons/star';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Pressable } from '@/components/Pressable';
 import { colors, size } from '@/theme';
 
 const STARS = [1, 2, 3, 4, 5];

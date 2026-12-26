@@ -1,8 +1,9 @@
 import Play from 'lucide-react-native/icons/play';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { PillButton } from '@/components/PillButton';
+import { Pressable } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Tag } from '@/components/Tag';
 import type { PlanSummary } from '@/db/plans';

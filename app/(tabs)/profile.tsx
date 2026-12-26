@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import Settings from 'lucide-react-native/icons/settings';
 import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { BadgeGrid } from '@/components/BadgeGrid';
@@ -12,6 +12,7 @@ import { HEADER_BUTTON_PADDING, HeaderButton } from '@/components/HeaderButton';
 import { LevelCard } from '@/components/LevelCard';
 import { LifetimeStats } from '@/components/LifetimeStats';
 import { LinkButton } from '@/components/LinkButton';
+import { Pressable } from '@/components/Pressable';
 import { Screen } from '@/components/Screen';
 import { readProfile } from '@/db/profile';
 import type { BadgeStatus } from '@/db/rewards';

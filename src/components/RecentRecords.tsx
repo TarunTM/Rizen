@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { ExerciseTile } from '@/components/ExerciseTile';
+import { Pressable } from '@/components/Pressable';
 import { Tag } from '@/components/Tag';
 import type { RecentRecord } from '@/db/history';
 import { formatPastDay, type Day } from '@/lib/date';

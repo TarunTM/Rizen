@@ -1,7 +1,8 @@
 import Bell from 'lucide-react-native/icons/bell';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
 import { useNow } from '@/hooks/useNow';
 import { formatClock } from '@/lib/date';
@@ -57,6 +58,7 @@ export function RestBar({ rest, session, openId }: RestBarProps) {
         <RestButton
           label="+30s"
           description="30 seconds more"
+          repeat
           onPress={() => changeSession((s) => extendRest(s, 30))}
         />
         <RestButton label="Skip" description="Skip rest" onPress={() => changeSession(stopRest)} />
@@ -81,11 +83,18 @@ export function RestBar({ rest, session, openId }: RestBarProps) {
   );
 }
 
-type RestButtonProps = { label: string; description: string; onPress: () => void };
+type RestButtonProps = {
+  label: string;
+  description: string;
+  /** You can press it several times in a row. */
+  repeat?: boolean;
+  onPress: () => void;
+};
 
-function RestButton({ label, description, onPress }: RestButtonProps) {
+function RestButton({ label, description, repeat, onPress }: RestButtonProps) {
   return (
     <Pressable
+      repeat={repeat}
       role="button"
       aria-label={description}
       onPress={onPress}

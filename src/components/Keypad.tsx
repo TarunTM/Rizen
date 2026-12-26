@@ -1,9 +1,10 @@
 import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import Delete from 'lucide-react-native/icons/delete';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
 import { useBackButton } from '@/hooks/useBackButton';
 import { stepOf } from '@/lib/keypad';
 import {
@@ -94,6 +95,7 @@ const ACTIVATE = [{ name: 'activate' }];
 function Key({ label, onPress, tone = 'digit', children }: KeyProps) {
   return (
     <Pressable
+      repeat="keypad"
       role="button"
       aria-label={label}
       // Reacts when the finger lands, like a keyboard, not when it lifts.

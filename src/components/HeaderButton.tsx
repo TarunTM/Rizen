@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react-native';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
+import { Pressable } from '@/components/Pressable';
 import { colors, size } from '@/theme';
 
 type HeaderButtonProps = {

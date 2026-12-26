@@ -1,14 +1,9 @@
 import type { LucideIcon } from 'lucide-react-native';
 import X from 'lucide-react-native/icons/x';
 import { useRef, useState, type RefObject } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  TextInput,
-  type TextInputInstance,
-  type TextInputProps,
-} from 'react-native';
+import { StyleSheet, TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
 
+import { Pressable } from '@/components/Pressable';
 import { colors, radius, size, spacing, typography } from '@/theme';
 
 type TextFieldProps = Omit<TextInputProps, 'style' | 'value' | 'ref'> & {

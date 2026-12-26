@@ -3,20 +3,13 @@ import Pencil from 'lucide-react-native/icons/pencil';
 import Play from 'lucide-react-native/icons/play';
 import Zap from 'lucide-react-native/icons/zap';
 import { useEffect, useState } from 'react';
-import {
-  Animated,
-  Easing,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { Animated, Easing, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { LinkButton } from '@/components/LinkButton';
 import { PlanPicture } from '@/components/PlanPicture';
+import { Pressable } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
 import { WorkoutCard } from '@/components/WorkoutCard';
 import { readToday } from '@/db/today';

@@ -1,7 +1,8 @@
 import Pencil from 'lucide-react-native/icons/pencil';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
 import type { PlanSummary } from '@/db/plans';
 import { plural } from '@/lib/format';
 import { colors, radius, size, spacing } from '@/theme';

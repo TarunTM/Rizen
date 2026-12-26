@@ -1,9 +1,10 @@
 import Check from 'lucide-react-native/icons/check';
 import { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { useKeepInView } from '@/components/KeepInView';
+import { Pressable } from '@/components/Pressable';
 import type { NumberKind } from '@/lib/keypad';
 import type { LoggedSet } from '@/lib/pr';
 import { isDone, type SessionSet } from '@/lib/session';

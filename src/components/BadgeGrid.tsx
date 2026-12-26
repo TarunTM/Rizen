@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { BadgePicture } from '@/components/BadgePicture';
+import { Pressable } from '@/components/Pressable';
 import type { BadgeStatus } from '@/db/rewards';
 import { toProgress } from '@/lib/progress';
 import { spacing } from '@/theme';

@@ -1,8 +1,9 @@
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
 import { addMonths, monthOf, weeksOf, type Month } from '@/lib/calendar';
 import { formatLongDay, formatMonth, type Day } from '@/lib/date';
 import { WEEKDAYS } from '@/lib/week';
@@ -100,6 +101,7 @@ function Arrow({ label, back = false, disabled, onPress }: ArrowProps) {
   const Icon = back ? ChevronLeft : ChevronRight;
   return (
     <Pressable
+      repeat
       role="button"
       aria-label={label}
       aria-disabled={disabled}

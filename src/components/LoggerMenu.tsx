@@ -126,12 +126,14 @@ export function LoggerMenu({ session, exerciseId, open, onClose }: LoggerMenuPro
         label="Move up"
         icon={ArrowUp}
         disabled={position <= 0}
+        repeat
         onPress={() => changeSession((current) => moveExercise(current, id, -1))}
       />
       <SheetRow
         label="Move down"
         icon={ArrowDown}
         disabled={position === session.exercises.length - 1}
+        repeat
         onPress={() => changeSession((current) => moveExercise(current, id, 1))}
       />
       <SheetRow

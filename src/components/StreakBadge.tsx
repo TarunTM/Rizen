@@ -1,8 +1,9 @@
 import Flame from 'lucide-react-native/icons/flame';
 import Snowflake from 'lucide-react-native/icons/snowflake';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
 import { plural } from '@/lib/format';
 import type { Streak } from '@/lib/streak';
 import { colors, radius, size, spacing } from '@/theme';

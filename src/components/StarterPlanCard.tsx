@@ -1,8 +1,9 @@
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { PlanPicture } from '@/components/PlanPicture';
+import { Pressable } from '@/components/Pressable';
 import { Tag } from '@/components/Tag';
 import type { PlanSummary } from '@/db/plans';
 import { capitalize, plural } from '@/lib/format';

@@ -2,11 +2,12 @@ import Check from 'lucide-react-native/icons/check';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import Plus from 'lucide-react-native/icons/plus';
 import { memo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { ExerciseTile } from '@/components/ExerciseTile';
 import { PillButton } from '@/components/PillButton';
+import { Pressable } from '@/components/Pressable';
 import type { Exercise } from '@/db/schema';
 import { capitalize } from '@/lib/format';
 import { colors, radius, size, spacing } from '@/theme';

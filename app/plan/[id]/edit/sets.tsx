@@ -163,12 +163,14 @@ export default function SetsStep() {
           label="Move up"
           icon={ArrowUp}
           disabled={position <= 0}
+          repeat
           onPress={() => move(-1)}
         />
         <SheetRow
           label="Move down"
           icon={ArrowDown}
           disabled={position === day.exercises.length - 1}
+          repeat
           onPress={() => move(1)}
         />
         <SheetRow label={`Remove from ${name}`} icon={Trash2} danger onPress={remove} />
