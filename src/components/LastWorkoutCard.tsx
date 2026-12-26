@@ -87,7 +87,7 @@ function Comparison({ volume, before }: { volume: number; before: number }) {
   if (before === 0) return null;
   const more = volume - before;
   return Math.round(toUnits(more, units)) > 0 ? (
-    <AppText variant="captionStrong" color="primary">
+    <AppText variant="captionStrong">
       {formatVolume(more, units)} more than last time
     </AppText>
   ) : (

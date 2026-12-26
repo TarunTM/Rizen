@@ -2,7 +2,7 @@ import type { GroupServer } from '@/cloud/groupServer';
 import { getWorkoutsBetween } from '@/db/history';
 import { readWeekGoal } from '@/db/schedule';
 import { getUser } from '@/db/user';
-import { addDays, mondayOf, toDay, type Day } from '@/lib/date';
+import { addDays, mondayOf, type Day } from '@/lib/date';
 import type { Checkin, Group, Member } from '@/lib/group';
 
 /** [name, goal, days since Monday with a workout, trained today] */

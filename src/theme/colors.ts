@@ -44,6 +44,12 @@ export const colors = {
   /** Placeholders, column names, inactive tabs. Too faint for text people must read (3:1). */
   textTertiary: '#5A637B',
 
+  /**
+   * Progress on Home: rings, bars, days you trained. Light grey, so that the main button is the only
+   * lime thing there.
+   */
+  neutral: '#CBD2DF',
+
   /** Bars of a chart that aren't the one you look at. Just light enough to see on a card (3:1). */
   chartMuted: '#647089',
 

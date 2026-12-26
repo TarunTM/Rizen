@@ -47,7 +47,13 @@ export function DailyCards({ numbers, today, onWeight, onSteps }: DailyCardsProp
         onPress={onWeight}
       >
         {weights.length > 1 ? (
-          <WeightLine weights={weights} to={today} days={LINE_DAYS} height={GRAPH_HEIGHT} />
+          <WeightLine
+            weights={weights}
+            to={today}
+            days={LINE_DAYS}
+            height={GRAPH_HEIGHT}
+            color="neutral"
+          />
         ) : null}
       </DailyCard>
 
@@ -58,7 +64,7 @@ export function DailyCards({ numbers, today, onWeight, onSteps }: DailyCardsProp
         invite={counter === 'can connect' ? 'Count my steps' : undefined}
         onPress={onSteps}
       >
-        <ProgressBar progress={toProgress(steps ?? 0, stepGoal)} />
+        <ProgressBar progress={toProgress(steps ?? 0, stepGoal)} color="neutral" />
       </DailyCard>
     </View>
   );
@@ -112,7 +118,7 @@ function DailyCard({
         ) : null}
       </AppText>
       <View style={styles.graph}>{children}</View>
-      <AppText variant="captionStrong" color={note ? 'textSecondary' : 'primary'}>
+      <AppText variant="captionStrong" color={note ? 'textSecondary' : 'text'}>
         {note ?? invite}
       </AppText>
     </Pressable>

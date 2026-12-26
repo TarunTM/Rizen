@@ -37,14 +37,6 @@ const MUSCLES = ['All', 'Chest', 'Back', 'Legs', 'Arms', 'Shoulders', 'Core'];
 const GOALS = ['Strength', 'Hypertrophy'];
 const TEXT_VARIANTS = Object.keys(typography) as TextVariant[];
 const WEEKLY_GOAL = 5;
-const LIFETIME = {
-  workouts: 57,
-  comebacks: 2,
-  durationMs: 41 * 3_600_000,
-  volume: 182_400,
-  sets: 912,
-  records: 64,
-};
 const COUNT_TABLES = sql`
   SELECT count(*) AS total FROM sqlite_master
   WHERE type = 'table' AND name NOT IN ('sqlite_sequence', '__drizzle_migrations')
@@ -146,7 +138,7 @@ export default function GalleryScreen() {
       <Section title="Level and lifetime numbers">
         <LevelCard lifetimeXp={3250} rank={RANKS[1]} onPress={() => {}} />
         <LevelCard lifetimeXp={0} rank={null} onPress={() => {}} />
-        <LifetimeStats lifetime={LIFETIME} bestStreak={33} rank={RANKS[4]} />
+        <LifetimeStats workouts={57} bestStreak={33} rank={RANKS[4]} />
       </Section>
 
       <Section title="Badges: earned, and halfway there">

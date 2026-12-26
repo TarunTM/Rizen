@@ -44,7 +44,7 @@ export function WeekCard({ week: { done, goal, days }, note, onPress }: WeekCard
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={styles.row}>
-        <ProgressRing value={done} max={goal} label="Weekly goal">
+        <ProgressRing value={done} max={goal} label="Weekly goal" color="neutral">
           <AppText variant="stat" maxFontSizeMultiplier={1.2}>
             {done}
             <AppText variant="captionStrong" color="textSecondary" maxFontSizeMultiplier={1.2}>
@@ -57,7 +57,7 @@ export function WeekCard({ week: { done, goal, days }, note, onPress }: WeekCard
           <View style={styles.heading}>
             <View style={styles.title}>
               <AppText variant="cardTitle">Weekly goal</AppText>
-              <AppText variant="caption" color={left > 0 ? 'textSecondary' : 'primary'}>
+              <AppText variant="caption" color={left > 0 ? 'textSecondary' : 'text'}>
                 {status}
               </AppText>
             </View>
@@ -83,9 +83,9 @@ export function WeekCard({ week: { done, goal, days }, note, onPress }: WeekCard
 type Look = { icon?: LucideIcon; iconColor?: ColorToken; fill?: ColorToken; line?: ColorToken };
 
 const LOOKS: Record<WeekDay['state'], Look> = {
-  trained: { icon: Check, iconColor: 'onPrimary', fill: 'primary' },
+  trained: { icon: Check, iconColor: 'onPrimary', fill: 'neutral' },
   // Done, but on another day
-  'made up': { icon: Check, iconColor: 'primary', line: 'primary' },
+  'made up': { icon: Check, iconColor: 'neutral', line: 'neutral' },
   rest: { icon: Moon, iconColor: 'textSecondary', fill: 'surface2' },
   frozen: { icon: Snowflake, iconColor: 'info', fill: 'infoFaint' },
   // Moved: you can still do it on your next rest day.
@@ -98,7 +98,7 @@ const LOOKS: Record<WeekDay['state'], Look> = {
 
 function DayMark({ day, state, isToday }: WeekDay) {
   const { icon: Icon, iconColor = 'text', fill, line } = LOOKS[state];
-  const outline = isToday && state !== 'trained' ? 'primary' : line;
+  const outline = isToday && state !== 'trained' ? 'text' : line;
 
   return (
     <View style={styles.day}>

@@ -4,21 +4,14 @@ import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
 import { RankPicture } from '@/components/RankPicture';
 import { FlameIcon } from '@/components/SolidIcons';
-import type { Lifetime } from '@/db/profile';
-import { formatHours } from '@/lib/date';
 import { formatShort } from '@/lib/format';
 import type { Rank } from '@/lib/ranks';
-import { toUnits } from '@/lib/units';
-import { useUnits } from '@/stores/units';
 import { colors, radius, spacing } from '@/theme';
 
-type LifetimeStatsProps = { lifetime: Lifetime; bestStreak: number; rank: Rank };
+type LifetimeStatsProps = { workouts: number; bestStreak: number; rank: Rank };
 
-/** Everything you did since your first workout, and your rank. */
-export function LifetimeStats({ lifetime, bestStreak, rank }: LifetimeStatsProps) {
-  const units = useUnits();
-  const { workouts, durationMs, volume, records } = lifetime;
-
+/** Your best streak, all workouts since the first one, and your rank. */
+export function LifetimeStats({ workouts, bestStreak, rank }: LifetimeStatsProps) {
   return (
     <Card style={styles.card}>
       <View style={styles.row}>
@@ -34,13 +27,6 @@ export function LifetimeStats({ lifetime, bestStreak, rank }: LifetimeStatsProps
             {rank.name}
           </AppText>
         </View>
-      </View>
-      <View style={styles.row}>
-        <Stat label={`Volume (${units})`} value={formatShort(toUnits(volume, units))} />
-        <View style={styles.line} />
-        <Stat label="Hours" value={formatHours(durationMs)} />
-        <View style={styles.line} />
-        <Stat label="PRs" value={formatShort(records)} />
       </View>
     </Card>
   );

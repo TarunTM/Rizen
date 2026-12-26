@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.chartMuted,
   },
   selected: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.neutral,
   },
   date: {
     paddingTop: spacing.sm,

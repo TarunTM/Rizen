@@ -202,21 +202,18 @@ export function getBestSets(): BestSet[] {
   });
 }
 
-/** Everything you ever did, in numbers */
+/** What badges and Profile count, over all your workouts */
 export function getLifetime() {
   const totals = db
     .select({
       workouts: count(),
       comebacks: sql<number>`coalesce(sum(${workouts.isComeback}), 0)`,
-      durationMs: sql<number>`coalesce(sum(${workouts.endedAt} - ${workouts.startedAt}), 0)`,
-      volume: sql<number>`coalesce(sum(${workouts.volume}), 0)`,
     })
     .from(workouts)
     .where(isFinished)
     .get()!;
   const logged = db
     .select({
-      sets: count(),
       // Records in the same exercise count again in another workout, but not twice in the same one.
       records: sql<number>`count(DISTINCT CASE WHEN ${sets.isPr} THEN ${sets.workoutId} || ${sets.exerciseId} END)`,
     })

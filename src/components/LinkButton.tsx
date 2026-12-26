@@ -3,25 +3,26 @@ import { StyleSheet } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Pressable } from '@/components/Pressable';
 import type { IconType } from '@/components/SolidIcons';
-import { colors, size, spacing } from '@/theme';
+import { colors, size, spacing, type ColorToken } from '@/theme';
 
 type LinkButtonProps = {
   label: string;
   /** Before the label */
   icon?: IconType;
+  color?: ColorToken;
   onPress: () => void;
 };
 
-/** Lime text you can tap, for the choice that isn't the main one. */
-export function LinkButton({ label, icon: Icon, onPress }: LinkButtonProps) {
+/** Text you can tap, for the choice that isn't the main one. */
+export function LinkButton({ label, icon: Icon, color = 'primary', onPress }: LinkButtonProps) {
   return (
     <Pressable
       role="button"
       onPress={onPress}
       style={({ pressed }) => [styles.link, pressed && styles.pressed]}
     >
-      {Icon ? <Icon size={ICON_SIZE} color={colors.primary} /> : null}
-      <AppText variant="bodyStrong" color="primary">
+      {Icon ? <Icon size={ICON_SIZE} color={colors[color]} /> : null}
+      <AppText variant="bodyStrong" color={color}>
         {label}
       </AppText>
     </Pressable>

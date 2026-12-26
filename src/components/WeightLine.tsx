@@ -19,9 +19,10 @@ type WeightLineProps = {
   selected?: Day;
   /** The card behind it: a thin edge in this colour keeps the last dot free from the line. */
   background?: ColorToken;
+  color?: ColorToken;
 };
 
-/** Your 7-day average as a lime line. It fills the width it gets. */
+/** Your 7-day average as a line. It fills the width it gets. */
 export function WeightLine({
   weights,
   to,
@@ -30,6 +31,7 @@ export function WeightLine({
   dots = false,
   selected,
   background = 'surface',
+  color = 'primary',
 }: WeightLineProps) {
   const [width, setWidth] = useState(0);
 
@@ -67,7 +69,7 @@ export function WeightLine({
           <Polyline
             points={line.map(({ day, value }) => `${x(day)},${y(value)}`).join(' ')}
             fill="none"
-            stroke={colors.primary}
+            stroke={colors[color]}
             strokeWidth={2}
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -76,7 +78,7 @@ export function WeightLine({
             cx={x(last.day)}
             cy={y(last.value)}
             r={4}
-            fill={colors.primary}
+            fill={colors[color]}
             stroke={colors[background]}
             strokeWidth={2}
           />

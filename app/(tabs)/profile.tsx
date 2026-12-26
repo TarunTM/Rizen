@@ -25,7 +25,7 @@ const BEST_SETS_SHOWN = 5;
 /** Who am I over time? */
 export default function ProfileScreen() {
   const router = useRouter();
-  const { name, lifetimeXp, firstDay, plan, lifetime, bestStreak, badges, bestSets } =
+  const { name, lifetimeXp, firstDay, plan, workouts, bestStreak, badges, bestSets } =
     useDatabaseRead(readProfile);
   const { level } = levelOf(lifetimeXp);
   const rank = rankOf(level, firstDay !== null);
@@ -48,7 +48,7 @@ export default function ProfileScreen() {
       />
 
       {rank ? (
-        <LifetimeStats lifetime={lifetime} bestStreak={bestStreak} rank={rank} />
+        <LifetimeStats workouts={workouts} bestStreak={bestStreak} rank={rank} />
       ) : (
         <Card>
           <AppText variant="cardTitle">Your numbers start here</AppText>

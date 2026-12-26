@@ -8,7 +8,7 @@ import { colors, radius, size } from '@/theme';
 type HomeHeaderProps = {
   onSearch: () => void;
   onReminders: () => void;
-  /** A lime dot on the bell: the phone may not send notifications yet. */
+  /** A dot on the bell: the phone may not send notifications yet. */
   bellDot: boolean;
 };
 
@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     borderWidth: size.outline,
     borderColor: colors.bg,
-    backgroundColor: colors.primary,
+    backgroundColor: colors.text,
     // Taps go to the bell below it.
     pointerEvents: 'none',
   },

@@ -10,7 +10,7 @@ type ProgressBarProps = {
   thin?: boolean;
 };
 
-/** Lime bar on a dark track. */
+/** Bar on a dark track, lime unless you say otherwise. */
 export function ProgressBar({ progress, color = 'primary', thin = false }: ProgressBarProps) {
   return (
     <View style={[styles.track, thin && styles.thin]}>

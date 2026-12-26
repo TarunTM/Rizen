@@ -12,6 +12,7 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | border | #2A3142 | Lines around cards and fields, dividers |
 | borderFaint | #1A2130 | Line above the bar with the main button |
 | primary (lime) | #C8FF3D | Main CTA, active tab, selected chip, progress |
+| neutral | #CBD2DF | Progress on Home: rings, bars, days you trained, weight line |
 | secondary (purple) | #7C5CFF | Rank, XP accents |
 | flame | #FF6B35 | Streak, alerts |
 | amber | #E0A22A | Badges, warnings |
@@ -27,6 +28,9 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | badgeDisc | #050C14 | The disc behind the icon of a badge |
 
 Text on lime: #0B0F1A.
+
+**Home (Tarun, Dec 2026):** only the main button in the workout card is lime (and the active tab, as on
+every page). Progress is neutral, links are white. Other pages keep lime for progress.
 
 **Gradients:** current plan card #1B2335 → #121726 and today's workout #28324A → #10141F, top to
 bottom. Exercise tiles are diagonal, with #0B0F1A at 30% on top. The colour shows the muscle group:
@@ -101,11 +105,11 @@ badges in Figma, the other three follow the same recipe with our own colours.
 - **Number cards (summary):** two in a row, small grey name above a stat in blue, lime, amber or flame
 - **Streak (Home):** flame in a circle of 32 (flame at 16%), number in stat, freezes in blue. Without a
   streak the flame is grey, next to "Best 33".
-- **Week strip:** 7 circles of 26. Workout done = lime with a check, made up on a rest day = lime
-  outline with a check, rest = moon on surface2, freeze = blue snowflake, moved to the next rest day =
-  arrow, today = lime outline, missed = only a small dot.
-- **Bar chart:** bars 24 wide, rounded 4 at the top, on one thin line. One lime bar, the others in
-  chartMuted. The number of the lime bar is written above the chart, tap another bar to see its own.
+- **Week strip:** 7 circles of 26. Workout done = neutral with a dark check, made up on a rest day =
+  neutral outline with a check, rest = moon on surface2, freeze = blue snowflake, moved to the next rest day =
+  arrow, today = white outline, missed = only a small dot.
+- **Bar chart:** bars 24 wide, rounded 4 at the top, on one thin line. One neutral bar, the others in
+  chartMuted. The number of that bar is written above the chart, tap another bar to see its own.
 - **Calendar:** 7 columns of at least 48. Day with a workout = lime circle of 36, today = lime outline
 - **XP card (summary):** "+325 XP" as a lime title in the centre, below it one line for each reason
 - **Level card (Home):** right below the greeting. Ring of 72 with LEVEL and the number, the name of
@@ -113,16 +117,16 @@ badges in Figma, the other three follow the same recipe with our own colours.
   "Do a workout to unlock your rank" and a faint Iron emblem with a lock. Opens "XP and Ranks".
 - **Rank emblem:** the six pictures from Figma in `assets/ranks/`. Not reached = 35 %, with a lock.
 - **Daily cards (Home):** two next to each other, 8 apart. Name in grey, the number as display, a graph
-  of 32 high, one line below it: lime "Log today", or grey once you did.
+  of 32 high, one line below it: white "Log today", or grey once you did.
 - **Steps page:** "Stop typing your steps" with one lime button until the phone counts. After that the
   number field is only there for days nobody counted, or that you typed yourself.
-- **Weight line:** 7-day average in lime (2), what you logged as grey dots. Never red or green, and no
+- **Weight line:** 7-day average in lime (2), on Home in neutral, what you logged as grey dots. Never red or green, and no
   word about good or bad.
 - **Profile header:** page name, search and settings, then the cover (127 high, edge to edge) with the
   avatar of 80 over its lower edge. Name (20 / 700) with a white "LVL 6" pill, one line about you,
   "Current Split" pill (27 high), two buttons of 40 on surface, radius 10.
 - **Avatar:** your initials on #C8FF3D → #4DA3FF, 80 on Profile and 50 in Settings
-- **Lifetime numbers (Profile):** 3 in a row, stat above a tag in grey, thin lines of 1 × 40 between
+- **Lifetime numbers (Profile):** best streak, workouts and rank in one row, stat above a tag in grey, thin lines of 1 × 40 between
   them. The best streak has the flame in a circle of 24, the rank its emblem with a blue name.
 - **Badge:** 64. On Profile in one row that runs off the edge, on Achievements four in a row with the
   name below it. Not earned yet = grey, and its ring fills up in colour.

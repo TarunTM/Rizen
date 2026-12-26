@@ -14,11 +14,9 @@ export function readProfile() {
     lifetimeXp: xp,
     firstDay: getFirstDay(),
     plan: getPlans().find(({ isCurrent }) => isCurrent),
-    lifetime: getLifetime(),
+    workouts: getLifetime().workouts,
     bestStreak: readStreak(toDay(new Date())).streak.best,
     badges,
     bestSets: getBestSets(),
   };
 }
-
-export type Lifetime = ReturnType<typeof getLifetime>;
