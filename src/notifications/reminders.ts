@@ -43,8 +43,10 @@ function readReminders(): Reminder[] {
  */
 export function updateReminders() {
   inOrder(async () => {
-    const allowed = useNotificationAccess.getState().access === 'allowed';
-    const reminders = allowed ? readReminders() : [];
+    const { access } = useNotificationAccess.getState();
+    // The app just opened. This runs again once we know, so leave what the phone holds alone.
+    if (access === 'unknown') return;
+    const reminders = access === 'allowed' ? readReminders() : [];
 
     for (const { day, at, title, body } of reminders) {
       await Notifications.scheduleNotificationAsync({

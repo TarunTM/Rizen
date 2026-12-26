@@ -49,7 +49,19 @@ export function useRestAlarm() {
   // The phone keeps this one, so it also rings while Android has paused the app.
   useEffect(() => {
     if (!rest || !allowed) return;
-    if (rest.endsAt > Date.now()) scheduleRestAlert(rest.endsAt, describeNextSet());
-    return removeRestAlert;
+
+    const schedule = () => {
+      if (rest.endsAt > Date.now()) scheduleRestAlert(rest.endsAt, describeNextSet());
+    };
+    schedule();
+    // You may have changed your next set during the rest. You read the alert outside the app, so
+    // it is enough to write it again when you leave.
+    const listener = AppState.addEventListener('change', (state) => {
+      if (state === 'background') schedule();
+    });
+    return () => {
+      listener.remove();
+      removeRestAlert();
+    };
   }, [rest, allowed]);
 }
