@@ -85,9 +85,11 @@ export function savePlan(draft: PlanDraft, originalId: string | null): string {
     // A new plan. Also when you edit a starter plan: that one stays as it is, and you get your own.
     const id = insertPlan(tx, draft);
     const current = tx.select().from(plans).where(eq(plans.isCurrent, true)).get();
-    // The first plan you make is the one you want to follow. The same goes for your own version of
-    // the plan you were following.
-    if (!current || current.id === original?.id) makeCurrent(tx, id);
+    const followed = current !== undefined && current.id === original?.id;
+    // Your own version of the plan you follow goes on where you were.
+    if (followed) moveWorkouts(tx, current.id, id);
+    // The first plan you make is also the one you want to follow.
+    if (followed || !current) makeCurrent(tx, id);
     return id;
   });
 }
@@ -134,6 +136,22 @@ function insertPlan(tx: Transaction, draft: PlanDraft): string {
   const { id } = tx.insert(plans).values(planValues(draft)).returning({ id: plans.id }).get();
   writeDays(tx, id, daysToSave(draft));
   return id;
+}
+
+/**
+ * Links the workouts you did with one plan to the same days of the other. That is how the app knows
+ * which day comes next, and what you did last time.
+ */
+function moveWorkouts(tx: Transaction, fromPlanId: string, toPlanId: string) {
+  const daysOf = (planId: string) =>
+    tx.select().from(planDays).where(eq(planDays.planId, planId)).all();
+
+  const from = daysOf(fromPlanId);
+  for (const { id, dayIndex } of daysOf(toPlanId)) {
+    const old = from.find((day) => day.dayIndex === dayIndex);
+    if (!old) continue;
+    tx.update(workouts).set({ planDayId: id }).where(eq(workouts.planDayId, old.id)).run();
+  }
 }
 
 /** The old one has to stop first: the database allows only one current plan. */
