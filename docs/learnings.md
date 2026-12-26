@@ -63,3 +63,6 @@ Things learned while building. Claude Code adds a line after any surprise, bug o
 | 2026-12-26 | `assets/cover.jpg` is the campfire photo from the Figma file, for everyone, until you can pick your own photo. Check that we may use it, or replace it, before the app goes to a store. |
 | 2026-12-26 | Counting steps by itself isn't possible in Expo Go on Android: it lacks the permission for it. Expo's own pedometer (`expo-sensors`) also stops when the app is in the background. Steps of the whole day come from Health Connect, which needs a package and a development build. Until then you type them in. |
 | 2026-12-26 | Don't change the database file from outside while the app has it open. The app then can't save any more ("Error code 5") until you restart it. |
+| 2026-12-26 | Health Connect on Android 14 and newer (with recent updates) counts steps itself, from the moment one app may read them. So the days before you connect can be empty. Older Android needs another app that saves steps there. |
+| 2026-12-26 | `react-native-health-connect` stays on 5.2: version 6 needs React Native 0.89. It crashes Expo Go as soon as it is loaded, so `stepCounter.ts` first looks if its native half is there. |
+| 2026-12-26 | Daily totals from Health Connect start each day at the time you ask from. Ask from midnight (`startOfDay`), not from `toDate`, which is noon. |

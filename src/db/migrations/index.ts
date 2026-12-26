@@ -37,6 +37,12 @@ export default {
         "when": 1798286230623,
         "tag": "0005_daily_log",
         "breakpoints": true
+      },
+      {
+        "idx": 6,
+        "when": 1798287830396,
+        "tag": "0006_steps_counted",
+        "breakpoints": true
       }
     ]
   },
@@ -46,6 +52,7 @@ export default {
     "m0002": "ALTER TABLE `sets` ADD `done_at` integer;--> statement-breakpoint\nALTER TABLE `sets` ADD `rest_sec` integer DEFAULT 90 NOT NULL;--> statement-breakpoint\nALTER TABLE `workouts` ADD `date` text DEFAULT '' NOT NULL;--> statement-breakpoint\nALTER TABLE `workouts` ADD `rest_started_at` integer;--> statement-breakpoint\nALTER TABLE `workouts` ADD `rest_ends_at` integer;--> statement-breakpoint\nCREATE INDEX `workouts_date` ON `workouts` (`date`);",
     "m0003": "CREATE TABLE `rest_schedule` (\n\t`from_day` text PRIMARY KEY NOT NULL,\n\t`rest_days` text\n);\n--> statement-breakpoint\nPRAGMA foreign_keys=OFF;--> statement-breakpoint\nCREATE TABLE `__new_users` (\n\t`id` text PRIMARY KEY DEFAULT (lower(hex(randomblob(16)))) NOT NULL,\n\t`name` text,\n\t`goal` text,\n\t`experience` text,\n\t`weekly_goal` integer,\n\t`units` text DEFAULT 'kg' NOT NULL,\n\t`level` integer DEFAULT 1 NOT NULL,\n\t`xp` integer DEFAULT 0 NOT NULL,\n\t`reminder_time` text,\n\t`nudges` integer DEFAULT true NOT NULL\n);\n--> statement-breakpoint\nINSERT INTO `__new_users`(\"id\", \"name\", \"goal\", \"experience\", \"units\", \"level\", \"xp\") SELECT \"id\", \"name\", \"goal\", \"experience\", \"units\", \"level\", \"xp\" FROM `users`;--> statement-breakpoint\nDROP TABLE `users`;--> statement-breakpoint\nALTER TABLE `__new_users` RENAME TO `users`;--> statement-breakpoint\nPRAGMA foreign_keys=ON;",
     "m0004": "ALTER TABLE `workouts` ADD `xp_parts` text;",
-    "m0005": "CREATE TABLE `daily_log` (\n\t`day` text PRIMARY KEY NOT NULL,\n\t`weight` real,\n\t`steps` integer\n);\n--> statement-breakpoint\nALTER TABLE `users` ADD `step_goal` integer DEFAULT 8000 NOT NULL;"
+    "m0005": "CREATE TABLE `daily_log` (\n\t`day` text PRIMARY KEY NOT NULL,\n\t`weight` real,\n\t`steps` integer\n);\n--> statement-breakpoint\nALTER TABLE `users` ADD `step_goal` integer DEFAULT 8000 NOT NULL;",
+    "m0006": "ALTER TABLE `daily_log` ADD `steps_counted` integer;"
   }
 };

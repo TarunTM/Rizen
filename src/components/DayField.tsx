@@ -18,6 +18,8 @@ type DayFieldProps = {
   /** "Weight in kg" */
   label: string;
   icon: IconType;
+  /** Opens the keyboard right away for a day that has nothing yet. */
+  autoFocus?: boolean;
   /** What this day has now, as text. Empty: nothing yet. */
   saved: string;
   placeholder: string;
@@ -38,6 +40,7 @@ export function DayField({
   onDay,
   label,
   icon,
+  autoFocus = true,
   saved,
   placeholder,
   parse,
@@ -57,18 +60,7 @@ export function DayField({
 
   return (
     <View style={styles.box}>
-      <View style={styles.days}>
-        <Arrow icon={ChevronLeft} label="Day before" onPress={() => onDay(addDays(day, -1))} />
-        <AppText variant="cardTitle" role="heading">
-          {formatPastDay(day, today)}
-        </AppText>
-        <Arrow
-          icon={ChevronRight}
-          label="Day after"
-          disabled={day >= today}
-          onPress={() => onDay(addDays(day, 1))}
-        />
-      </View>
+      <DayPicker day={day} today={today} onDay={onDay} />
 
       <View style={styles.row}>
         <View style={styles.field}>
@@ -81,7 +73,7 @@ export function DayField({
             inputMode="decimal"
             maxLength={7}
             // Opens ready to type, unless this day is done already.
-            autoFocus={day === today && saved === ''}
+            autoFocus={autoFocus && day === today && saved === ''}
             selectTextOnFocus
             returnKeyType="done"
             onSubmitEditing={save}
@@ -99,6 +91,26 @@ export function DayField({
           {hint}
         </AppText>
       ) : null}
+    </View>
+  );
+}
+
+type DayPickerProps = Pick<DayFieldProps, 'day' | 'today' | 'onDay'>;
+
+/** The day, with arrows to the one before and after */
+export function DayPicker({ day, today, onDay }: DayPickerProps) {
+  return (
+    <View style={styles.days}>
+      <Arrow icon={ChevronLeft} label="Day before" onPress={() => onDay(addDays(day, -1))} />
+      <AppText variant="cardTitle" role="heading">
+        {formatPastDay(day, today)}
+      </AppText>
+      <Arrow
+        icon={ChevronRight}
+        label="Day after"
+        disabled={day >= today}
+        onPress={() => onDay(addDays(day, 1))}
+      />
     </View>
   );
 }

@@ -86,6 +86,7 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - Anti-cheat: only workouts ≥ 10 min with ≥ 3 ticked sets earn XP.
 - Levels are lifetime. Level n needs 500 + 250 × (n − 1) XP.
 - Weight and steps earn no XP: only training does.
+- Steps: counted by the phone if you allow it, else typed in. With both, the higher number shows.
 - **Ranks** follow the level and never go down. The first finished workout unlocks Iron, before that the level card says "Do a workout to unlock your rank". Iron · Bronze (level 3) · Silver (6) · Gold (10) · Diamond (14) · Elite Rizen (19).
 - Badges (8): First Rep, Week One, Iron Habit (30-day streak), Comeback Kid, PR Hunter, Ten Down, Fifty Strong, Crew Starter.
 - **Later:** seasonal ranks (Summer / Monsoon / Winter Arc), soft reset of 2 tiers.
@@ -104,7 +105,7 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - **v1:** everything above
 - **v1.1:** member card, Save plan, reactions, plan-day reminders, weekly summary, goals, set types
 - **v2:** meal planning
-- **Later:** seasonal ranks, challenges, share cards, body metrics and photos, videos, Health Connect, wearables
+- **Later:** seasonal ranks, challenges, share cards, body metrics and photos, videos, more from Health Connect than steps, wearables
 
 ## 14. Metrics
 - **North star:** week-4 retention (target ≥ 25%)

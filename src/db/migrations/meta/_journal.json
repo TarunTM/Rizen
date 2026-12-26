@@ -43,6 +43,13 @@
       "when": 1798286230623,
       "tag": "0005_daily_log",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798287830396,
+      "tag": "0006_steps_counted",
+      "breakpoints": true
     }
   ]
 }

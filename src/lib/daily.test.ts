@@ -1,4 +1,11 @@
-import { averageAt, parseBodyWeight, parseSteps, weekChange } from '@/lib/daily';
+import {
+  averageAt,
+  parseBodyWeight,
+  parseSteps,
+  stepsOf,
+  toCountedSteps,
+  weekChange,
+} from '@/lib/daily';
 
 describe('parseBodyWeight', () => {
   test('reads kg, also with a comma', () => {
@@ -52,5 +59,31 @@ describe('the 7-day average', () => {
   test('weekChange compares it with the week before', () => {
     expect(weekChange(values, '2026-12-20')).toBe(-2);
     expect(weekChange(values.slice(2), '2026-12-20')).toBeNull();
+  });
+});
+
+describe('steps your phone counted', () => {
+  test('the higher number of the two is shown', () => {
+    expect(stepsOf(5100, 8240)).toBe(8240);
+    expect(stepsOf(9000, 3000)).toBe(9000);
+  });
+
+  test('one of them is enough', () => {
+    expect(stepsOf(5100, null)).toBe(5100);
+    expect(stepsOf(null, 3000)).toBe(3000);
+    expect(stepsOf(null, null)).toBeNull();
+  });
+
+  test('a day nobody counted stays empty, so you can type it', () => {
+    expect(
+      toCountedSteps([
+        { startTime: '2026-12-24T00:00', count: 6240 },
+        { startTime: '2026-12-25T00:00', count: 0 },
+        { startTime: '2026-12-26T00:00:00', count: 812 },
+      ]),
+    ).toEqual([
+      { day: '2026-12-24', value: 6240 },
+      { day: '2026-12-26', value: 812 },
+    ]);
   });
 });

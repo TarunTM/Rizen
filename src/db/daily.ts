@@ -1,9 +1,9 @@
-import { and, asc, between, desc, isNotNull } from 'drizzle-orm';
+import { and, asc, between, desc, isNotNull, or } from 'drizzle-orm';
 
 import { db } from '@/db/client';
 import { dailyLog } from '@/db/schema';
 import { getUser } from '@/db/user';
-import type { DayValue } from '@/lib/daily';
+import { stepsOf, type DayValue } from '@/lib/daily';
 import { addDays, type Day } from '@/lib/date';
 
 /** Your weight in kg, for the days that have one, oldest first */
@@ -29,15 +29,45 @@ export function getLastWeight(): DayValue | undefined {
   return last && { day: last.day, value: last.weight! };
 }
 
+/** `value` is what we show, `typed` only what you filled in yourself. */
+export type DaySteps = DayValue & { typed: number | null };
+
 /** Your steps, for the days that have them, oldest first */
-export function getSteps(from: Day, to: Day): DayValue[] {
+export function getSteps(from: Day, to: Day): DaySteps[] {
   return db
-    .select({ day: dailyLog.day, steps: dailyLog.steps })
+    .select({ day: dailyLog.day, typed: dailyLog.steps, counted: dailyLog.stepsCounted })
     .from(dailyLog)
-    .where(and(between(dailyLog.day, from, to), isNotNull(dailyLog.steps)))
+    .where(
+      and(
+        between(dailyLog.day, from, to),
+        or(isNotNull(dailyLog.steps), isNotNull(dailyLog.stepsCounted)),
+      ),
+    )
     .orderBy(asc(dailyLog.day))
     .all()
-    .map(({ day, steps }) => ({ day, value: steps! }));
+    .map(({ day, typed, counted }) => ({ day, typed, value: stepsOf(typed, counted)! }));
+}
+
+/** What your phone counted. Tells if anything is different from last time. */
+export function saveCountedSteps(days: DayValue[]): boolean {
+  return db.transaction((tx) => {
+    const saved = new Map(
+      tx
+        .select({ day: dailyLog.day, counted: dailyLog.stepsCounted })
+        .from(dailyLog)
+        .all()
+        .map(({ day, counted }) => [day, counted]),
+    );
+    const changed = days.filter(({ day, value }) => saved.get(day) !== value);
+    for (const { day, value } of changed) {
+      const change = { stepsCounted: value };
+      tx.insert(dailyLog)
+        .values({ day, ...change })
+        .onConflictDoUpdate({ target: dailyLog.day, set: change })
+        .run();
+    }
+    return changed.length > 0;
+  });
 }
 
 /** Changes one number and leaves the other one of that day alone. Null takes it away. */

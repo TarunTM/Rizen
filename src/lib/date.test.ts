@@ -14,6 +14,7 @@ import {
   formatPastDay,
   formatTime,
   mondayOf,
+  startOfDay,
   toDate,
   toDay,
   weekdayOf,
@@ -27,6 +28,10 @@ describe('days', () => {
 
   it('goes back and forth without changing the day', () => {
     expect(toDay(toDate('2026-03-01'))).toBe('2026-03-01');
+  });
+
+  it('starts a day at midnight', () => {
+    expect(startOfDay('2026-12-26')).toEqual(new Date(2026, 11, 26, 0, 0, 0, 0));
   });
 
   it('counts across months, years and leap days', () => {

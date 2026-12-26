@@ -15,7 +15,10 @@
         "backgroundColor": "#0B0F1A"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"]
+      "permissions": [
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.health.READ_STEPS"
+      ]
     },
     "plugins": [
       "expo-router",
@@ -33,7 +36,9 @@
           "icon": "./assets/notification-icon.png",
           "color": "#C8FF3D"
         }
-      ]
+      ],
+      "react-native-health-connect",
+      ["./plugins/withMinAndroid", 26]
     ],
     "experiments": {
       "typedRoutes": true

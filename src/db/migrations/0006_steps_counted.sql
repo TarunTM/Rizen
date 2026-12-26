@@ -1,0 +1,1 @@
+ALTER TABLE `daily_log` ADD `steps_counted` integer;

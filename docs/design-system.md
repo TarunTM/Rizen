@@ -114,6 +114,8 @@ badges in Figma, the other three follow the same recipe with our own colours.
 - **Rank emblem:** the six pictures from Figma in `assets/ranks/`. Not reached = 35 %, with a lock.
 - **Daily cards (Home):** two next to each other, 8 apart. Name in grey, the number as display, a graph
   of 32 high, one line below it: lime "Log today", or grey once you did.
+- **Steps page:** "Stop typing your steps" with one lime button until the phone counts. After that the
+  number field is only there for days nobody counted, or that you typed yourself.
 - **Weight line:** 7-day average in lime (2), what you logged as grey dots. Never red or green, and no
   word about good or bad.
 - **Profile header:** page name, search and settings, then the cover (127 high, edge to edge) with the

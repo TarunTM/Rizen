@@ -65,7 +65,10 @@ export const dailyLog = sqliteTable('daily_log', {
   day: text('day').primaryKey(),
   /** Your bodyweight in kg */
   weight: real('weight'),
+  /** Typed by you */
   steps: integer('steps'),
+  /** Counted by your phone or watch, from Health Connect */
+  stepsCounted: integer('steps_counted'),
 });
 
 export const exercises = sqliteTable('exercises', {

@@ -51,7 +51,9 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] Daily weight on Home: log per day, 7-day average, 30-day line
 - [x] Daily steps on Home: typed in by hand, 7-day bars, goal in Settings
 - [x] Ranks on the level card, Profile and summary; "XP and Ranks" page that explains it
-- [ ] Steps counted automatically (Health Connect): needs a new package and a development build
+- [x] Steps counted by the phone (Health Connect, `react-native-health-connect` 5.2): code, tried with a stand-in
+- [ ] A test build of Rizen on the phone, and real steps in it (Expo Go can't read Health Connect)
+- [ ] Before the Play Store: declare the steps permission, and show the privacy policy when Health Connect asks for it
 
 ## Phase 6 — Auth, sync, basic Groups (~1.5–2 weeks)
 - [ ] Supabase project; Google + phone OTP sign-in
@@ -74,7 +76,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 | users | id, name, goal, experience, weekly_goal (empty: as the plan), units, level, xp, step_goal, reminder_time, nudges |
 | exercises | id, name, muscle, equipment, image, cues, position (common ones first) |
 | plans | id, name, goal, days_per_week, rest_days, is_current, source |
-| daily_log | day, weight (kg), steps |
+| daily_log | day, weight (kg), steps (typed), steps_counted (by the phone) |
 | rest_schedule | from_day, rest_days (one row for every change of rest days) |
 | plan_days | plan_id, day_index, name |
 | plan_exercises | plan_day_id, exercise_id, position, rest_sec |

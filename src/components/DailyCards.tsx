@@ -6,6 +6,7 @@ import { Pressable } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
 import { WeightLine } from '@/components/WeightLine';
 import type { DailyNumbers } from '@/db/daily';
+import { useStepCounter } from '@/health/stepCounter';
 import { averageAt } from '@/lib/daily';
 import type { Day } from '@/lib/date';
 import { formatNumber } from '@/lib/format';
@@ -24,7 +25,10 @@ type DailyCardsProps = {
 /** Your weight and your steps, next to each other. Tap one to log today's number. */
 export function DailyCards({ numbers, today, onWeight, onSteps }: DailyCardsProps) {
   const units = useUnits();
-  const { weights, lastWeight, steps, stepGoal } = numbers;
+  const counter = useStepCounter((state) => state.status);
+  const { weights, lastWeight, stepGoal } = numbers;
+  // Your phone counts: early in the morning that is 0, not a number you still have to log.
+  const steps = numbers.steps ?? (counter === 'on' ? 0 : null);
   const average = averageAt(weights, today);
   const weighedToday = lastWeight?.day === today;
 
@@ -51,6 +55,7 @@ export function DailyCards({ numbers, today, onWeight, onSteps }: DailyCardsProp
         label="Steps"
         value={steps === null ? null : formatNumber(steps)}
         note={steps === null ? undefined : `Goal ${formatNumber(stepGoal)}`}
+        invite={counter === 'can connect' ? 'Count my steps' : undefined}
         onPress={onSteps}
       >
         <ProgressBar progress={toProgress(steps ?? 0, stepGoal)} />
@@ -64,19 +69,28 @@ type DailyCardProps = {
   /** Null if there is nothing to show yet */
   value: string | null;
   unit?: string;
-  /** Without one, the card invites you to log today. */
   note?: string;
+  /** What the card says without a note */
+  invite?: string;
   onPress: () => void;
   children: ReactNode;
 };
 
-function DailyCard({ label, value, unit, note, onPress, children }: DailyCardProps) {
+function DailyCard({
+  label,
+  value,
+  unit,
+  note,
+  invite = 'Log today',
+  onPress,
+  children,
+}: DailyCardProps) {
   const number = value === null ? 'nothing yet' : [value, unit].filter(Boolean).join(' ');
 
   return (
     <Pressable
       role="button"
-      aria-label={`${label}: ${number}. ${note ?? 'Log today'}`}
+      aria-label={`${label}: ${number}. ${note ?? invite}`}
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
@@ -99,7 +113,7 @@ function DailyCard({ label, value, unit, note, onPress, children }: DailyCardPro
       </AppText>
       <View style={styles.graph}>{children}</View>
       <AppText variant="captionStrong" color={note ? 'textSecondary' : 'primary'}>
-        {note ?? 'Log today'}
+        {note ?? invite}
       </AppText>
     </Pressable>
   );

@@ -43,3 +43,22 @@ export function weekChange(values: DayValue[], day: Day): number | null {
   const before = averageAt(values, addDays(day, -7));
   return now === null || before === null ? null : now - before;
 }
+
+/**
+ * Your steps of a day, from what you typed and what your phone counted. The higher one: a number you
+ * typed at noon is behind by the evening, and a phone on your desk misses what your watch saw.
+ */
+export function stepsOf(typed: number | null, counted: number | null): number | null {
+  if (typed === null || counted === null) return typed ?? counted;
+  return Math.max(typed, counted);
+}
+
+/**
+ * The days Health Connect has steps for. `startTime` is the phone's own time, "2026-12-26T00:00".
+ * A day of 0 is a day nobody counted, so you can still type that one.
+ */
+export function toCountedSteps(days: { startTime: string; count: number }[]): DayValue[] {
+  return days
+    .map(({ startTime, count }) => ({ day: startTime.slice(0, 10), value: Math.round(count) }))
+    .filter(({ value }) => value > 0);
+}

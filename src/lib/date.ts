@@ -36,6 +36,13 @@ export function toDate(day: Day): Date {
   return new Date(year, month - 1, date, 12);
 }
 
+/** The first moment of the day, in your own time zone */
+export function startOfDay(day: Day): Date {
+  const date = toDate(day);
+  date.setHours(0, 0, 0, 0);
+  return date;
+}
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
