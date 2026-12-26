@@ -1,0 +1,131 @@
+import type { ReactNode } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { AppText } from '@/components/AppText';
+import { Pressable } from '@/components/Pressable';
+import { ProgressBar } from '@/components/ProgressBar';
+import { WeightLine } from '@/components/WeightLine';
+import type { DailyNumbers } from '@/db/daily';
+import { averageAt } from '@/lib/daily';
+import type { Day } from '@/lib/date';
+import { formatNumber } from '@/lib/format';
+import { toProgress } from '@/lib/progress';
+import { formatEstimate, formatWeight } from '@/lib/units';
+import { useUnits } from '@/stores/units';
+import { colors, radius, spacing } from '@/theme';
+
+type DailyCardsProps = {
+  numbers: DailyNumbers;
+  today: Day;
+  onWeight: () => void;
+  onSteps: () => void;
+};
+
+/** Your weight and your steps, next to each other. Tap one to log today's number. */
+export function DailyCards({ numbers, today, onWeight, onSteps }: DailyCardsProps) {
+  const units = useUnits();
+  const { weights, lastWeight, steps, stepGoal } = numbers;
+  const average = averageAt(weights, today);
+  const weighedToday = lastWeight?.day === today;
+
+  return (
+    <View style={styles.row}>
+      <DailyCard
+        label="Weight"
+        value={lastWeight ? formatWeight(lastWeight.value, units) : null}
+        unit={units}
+        // Never a word about more or less: not everyone wants the same.
+        note={
+          weighedToday && average !== null
+            ? `7-day avg ${formatEstimate(average, units)}`
+            : undefined
+        }
+        onPress={onWeight}
+      >
+        {weights.length > 1 ? (
+          <WeightLine weights={weights} to={today} days={LINE_DAYS} height={GRAPH_HEIGHT} />
+        ) : null}
+      </DailyCard>
+
+      <DailyCard
+        label="Steps"
+        value={steps === null ? null : formatNumber(steps)}
+        note={steps === null ? undefined : `Goal ${formatNumber(stepGoal)}`}
+        onPress={onSteps}
+      >
+        <ProgressBar progress={toProgress(steps ?? 0, stepGoal)} />
+      </DailyCard>
+    </View>
+  );
+}
+
+type DailyCardProps = {
+  label: string;
+  /** Null if there is nothing to show yet */
+  value: string | null;
+  unit?: string;
+  /** Without one, the card invites you to log today. */
+  note?: string;
+  onPress: () => void;
+  children: ReactNode;
+};
+
+function DailyCard({ label, value, unit, note, onPress, children }: DailyCardProps) {
+  const number = value === null ? 'nothing yet' : [value, unit].filter(Boolean).join(' ');
+
+  return (
+    <Pressable
+      role="button"
+      aria-label={`${label}: ${number}. ${note ?? 'Log today'}`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.card, pressed && styles.pressed]}
+    >
+      <AppText variant="bodyStrong" color="textSecondary">
+        {label}
+      </AppText>
+      <AppText
+        variant="display"
+        color={value === null ? 'textTertiary' : 'text'}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+      >
+        {value ?? '–'}
+        {value !== null && unit ? (
+          <AppText variant="bodyStrong" color="textSecondary">
+            {' '}
+            {unit}
+          </AppText>
+        ) : null}
+      </AppText>
+      <View style={styles.graph}>{children}</View>
+      <AppText variant="captionStrong" color={note ? 'textSecondary' : 'primary'}>
+        {note ?? 'Log today'}
+      </AppText>
+    </Pressable>
+  );
+}
+
+const LINE_DAYS = 30;
+const GRAPH_HEIGHT = 32;
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  card: {
+    flex: 1,
+    gap: spacing.xs,
+    padding: spacing.md,
+    borderRadius: radius.card,
+    backgroundColor: colors.surface,
+  },
+  graph: {
+    // The same for both cards, so their last lines stay next to each other.
+    height: GRAPH_HEIGHT,
+    justifyContent: 'center',
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+});

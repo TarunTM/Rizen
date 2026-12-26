@@ -13,19 +13,22 @@ import {
   BellIcon,
   DumbbellIcon,
   PlanListIcon,
+  StepsIcon,
   TargetIcon,
   WeightIcon,
 } from '@/components/SolidIcons';
 import { DEFAULT_WEEKLY_GOAL, getPlanGoal } from '@/db/schedule';
 import { getUser, updateUser } from '@/db/user';
 import { formatTime, toDay } from '@/lib/date';
-import { plural } from '@/lib/format';
+import { formatNumber, plural } from '@/lib/format';
 import { toMoment } from '@/lib/reminders';
 import { DAYS_PER_WEEK } from '@/lib/week';
 import { levelOf } from '@/lib/xp';
 import { useNotificationAccess } from '@/notifications/setup';
 import { changeUnits, useUnits } from '@/stores/units';
 import { screenPadding, spacing } from '@/theme';
+
+const STEP_GOALS = [4000, 6000, 8000, 10_000, 12_000];
 
 const readSettings = () => ({ user: getUser(), planGoal: getPlanGoal(toDay(new Date())) });
 
@@ -36,11 +39,11 @@ export default function SettingsScreen() {
   const refresh = useCallback(() => setSettings(readSettings()), []);
   // You may come back with a new name, or another plan.
   useFocusEffect(refresh);
-  const [sheet, setSheet] = useState<'goal' | 'units' | 'reminders' | null>(null);
+  const [sheet, setSheet] = useState<'goal' | 'steps' | 'units' | 'reminders' | null>(null);
   const units = useUnits();
   const canNotify = useNotificationAccess((state) => state.access === 'allowed');
 
-  const { name, xp, weeklyGoal, reminderTime, nudges } = user;
+  const { name, xp, weeklyGoal, reminderTime, nudges, stepGoal } = user;
 
   const closeSheet = () => {
     setSheet(null);
@@ -89,6 +92,12 @@ export default function SettingsScreen() {
               onPress={() => setSheet('goal')}
             />
             <SettingsRow
+              icon={StepsIcon}
+              label="Daily Steps"
+              value={formatNumber(stepGoal)}
+              onPress={() => setSheet('steps')}
+            />
+            <SettingsRow
               icon={WeightIcon}
               label="Weights"
               value={units}
@@ -135,6 +144,25 @@ export default function SettingsScreen() {
             label={plural(count, 'workout')}
             selected={weeklyGoal === count}
             onPress={() => chooseGoal(count)}
+          />
+        ))}
+      </Sheet>
+
+      <Sheet
+        open={sheet === 'steps'}
+        onClose={closeSheet}
+        title="Daily steps"
+        text="Your goal for a day. A small one that fits your life beats a big one."
+      >
+        {STEP_GOALS.map((goal) => (
+          <SheetRow
+            key={goal}
+            label={`${formatNumber(goal)} steps`}
+            selected={stepGoal === goal}
+            onPress={() => {
+              updateUser({ stepGoal: goal });
+              closeSheet();
+            }}
           />
         ))}
       </Sheet>

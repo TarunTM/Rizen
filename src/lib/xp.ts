@@ -1,8 +1,8 @@
 /** What a workout is worth, from docs/PRD.md. We tune these numbers after the beta. */
-const XP = { planned: 100, unplanned: 60, comeback: 75, record: 25, weeklyGoal: 150 } as const;
+export const XP = { planned: 100, unplanned: 60, comeback: 75, record: 25, weeklyGoal: 150 } as const;
 
 /** More records than this in one workout earn nothing extra. */
-const MAX_RECORDS = 3;
+export const MAX_RECORDS = 3;
 
 // Otherwise, starting and stopping a workout all day would be the fastest way to the next level.
 export const MIN_MINUTES = 10;
@@ -58,6 +58,13 @@ export type Level = {
 };
 
 const xpNeededFor = (level: number) => 500 + 250 * (level - 1);
+
+/** All XP you need to get to this level */
+export function xpToReach(level: number): number {
+  let total = 0;
+  for (let before = 1; before < level; before += 1) total += xpNeededFor(before);
+  return total;
+}
 
 /** Lifetime XP never goes down, so neither does your level. Each one needs 250 more than the last. */
 export function levelOf(lifetimeXp: number): Level {

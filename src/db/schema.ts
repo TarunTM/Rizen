@@ -49,6 +49,8 @@ export const users = sqliteTable('users', {
   level: integer('level').notNull().default(1),
   /** Lifetime total */
   xp: integer('xp').notNull().default(0),
+  /** Steps you want to take in a day */
+  stepGoal: integer('step_goal').notNull().default(8000),
   /** "18:30": when to remind you on workout days. Empty: never. */
   reminderTime: text('reminder_time'),
   /** One message on the day after a missed workout */
@@ -56,6 +58,15 @@ export const users = sqliteTable('users', {
 });
 
 export type User = typeof users.$inferSelect;
+
+/** What you note once a day, next to your workouts. One row for each day with something in it. */
+export const dailyLog = sqliteTable('daily_log', {
+  /** "2026-12-31", your own calendar day */
+  day: text('day').primaryKey(),
+  /** Your bodyweight in kg */
+  weight: real('weight'),
+  steps: integer('steps'),
+});
 
 export const exercises = sqliteTable('exercises', {
   /** Readable and permanent, for example "barbell-bench-press". Plans and history point to it. */

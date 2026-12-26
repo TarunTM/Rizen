@@ -15,6 +15,7 @@ import { Screen } from '@/components/Screen';
 import { readProfile } from '@/db/profile';
 import type { BadgeStatus } from '@/db/rewards';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
+import { rankOf } from '@/lib/ranks';
 import { levelOf } from '@/lib/xp';
 import { colors, size, spacing } from '@/theme';
 
@@ -26,6 +27,8 @@ export default function ProfileScreen() {
   const router = useRouter();
   const { name, lifetimeXp, firstDay, plan, lifetime, bestStreak, badges, bestSets } =
     useDatabaseRead(readProfile);
+  const { level } = levelOf(lifetimeXp);
+  const rank = rankOf(level, firstDay !== null);
   const [sheetOpen, setSheetOpen] = useState(false);
   /** The badge the sheet is about. Stays while the sheet slides away. */
   const [chosen, setChosen] = useState<BadgeStatus | null>(null);
@@ -34,7 +37,7 @@ export default function ProfileScreen() {
     <Screen contentStyle={styles.content}>
       <ProfileHeader
         name={name}
-        level={levelOf(lifetimeXp).level}
+        level={level}
         firstDay={firstDay}
         plan={plan}
         onSearch={() => router.navigate('/exercises')}
@@ -44,8 +47,8 @@ export default function ProfileScreen() {
         onPlan={(id) => router.navigate(`/plan/${id}`)}
       />
 
-      {firstDay ? (
-        <LifetimeStats lifetime={lifetime} bestStreak={bestStreak} />
+      {rank ? (
+        <LifetimeStats lifetime={lifetime} bestStreak={bestStreak} rank={rank} />
       ) : (
         <Card>
           <AppText variant="cardTitle">Your numbers start here</AppText>

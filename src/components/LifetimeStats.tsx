@@ -2,20 +2,22 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
+import { RankPicture } from '@/components/RankPicture';
 import { FlameIcon } from '@/components/SolidIcons';
 import type { Lifetime } from '@/db/profile';
 import { formatHours } from '@/lib/date';
 import { formatShort } from '@/lib/format';
+import type { Rank } from '@/lib/ranks';
 import { toUnits } from '@/lib/units';
 import { useUnits } from '@/stores/units';
 import { colors, radius, spacing } from '@/theme';
 
-type LifetimeStatsProps = { lifetime: Lifetime; bestStreak: number };
+type LifetimeStatsProps = { lifetime: Lifetime; bestStreak: number; rank: Rank };
 
-/** Everything you did since your first workout, in six numbers. */
-export function LifetimeStats({ lifetime, bestStreak }: LifetimeStatsProps) {
+/** Everything you did since your first workout, and your rank. */
+export function LifetimeStats({ lifetime, bestStreak, rank }: LifetimeStatsProps) {
   const units = useUnits();
-  const { workouts, durationMs, volume, sets, records } = lifetime;
+  const { workouts, durationMs, volume, records } = lifetime;
 
   return (
     <Card style={styles.card}>
@@ -24,12 +26,19 @@ export function LifetimeStats({ lifetime, bestStreak }: LifetimeStatsProps) {
         <View style={styles.line} />
         <Stat label="Workouts" value={formatShort(workouts)} />
         <View style={styles.line} />
-        <Stat label="Hours" value={formatHours(durationMs)} />
+        <View accessible aria-label={`Rank: ${rank.name}`} style={styles.stat}>
+          <View style={styles.rank}>
+            <RankPicture id={rank.id} size={RANK_SIZE} />
+          </View>
+          <AppText variant="tag" color="info">
+            {rank.name}
+          </AppText>
+        </View>
       </View>
       <View style={styles.row}>
         <Stat label={`Volume (${units})`} value={formatShort(toUnits(volume, units))} />
         <View style={styles.line} />
-        <Stat label="Sets" value={formatShort(sets)} />
+        <Stat label="Hours" value={formatHours(durationMs)} />
         <View style={styles.line} />
         <Stat label="PRs" value={formatShort(records)} />
       </View>
@@ -61,6 +70,7 @@ function Stat({ label, value, flame = false }: StatProps) {
 
 const CIRCLE_SIZE = 24;
 const ICON_SIZE = 16;
+const RANK_SIZE = 40;
 
 const styles = StyleSheet.create({
   card: {
@@ -81,6 +91,10 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     gap: spacing.xs,
+  },
+  /** Taller than the numbers next to it, without making the row higher */
+  rank: {
+    marginVertical: -7,
   },
   value: {
     flexDirection: 'row',

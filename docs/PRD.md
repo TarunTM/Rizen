@@ -28,9 +28,9 @@ Strong, Hevy and JEFIT track workouts well, but none build a behavioural reinfor
 
 | Page | Answers | Shows |
 |---|---|---|
-| Home | What do I do today? | Streak + freezes, level + XP, today card (workout / rest day / Comeback), Mon–Sun week strip + weekly goal ring, last workout vs last time, recent PRs + volume |
+| Home | What do I do today? | Streak + freezes, rank + level + XP, today card (workout / rest day / Comeback), Mon–Sun week strip + weekly goal ring, daily weight and steps, last workout vs last time, recent PRs + volume |
 | Groups | How is my crew doing this week? | Weekly leaderboard (goal %, top 10 + you pinned), today's check-ins, who needs a nudge, group pulse, invite |
-| Profile | Who am I over time? | Name, level, current plan, lifetime stats, best streak, badges with progress, all-time PRs, settings |
+| Profile | Who am I over time? | Name, level, rank, current plan, lifetime stats, best streak, badges with progress, all-time PRs, settings |
 
 Rules: Home never shows other people. Groups never shows your detailed stats. Profile never shows "today". The current streak appears only on Home.
 
@@ -85,6 +85,8 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 
 - Anti-cheat: only workouts ≥ 10 min with ≥ 3 ticked sets earn XP.
 - Levels are lifetime. Level n needs 500 + 250 × (n − 1) XP.
+- Weight and steps earn no XP: only training does.
+- **Ranks** follow the level and never go down. The first finished workout unlocks Iron, before that the level card says "Do a workout to unlock your rank". Iron · Bronze (level 3) · Silver (6) · Gold (10) · Diamond (14) · Elite Rizen (19).
 - Badges (8): First Rep, Week One, Iron Habit (30-day streak), Comeback Kid, PR Hunter, Ten Down, Fifty Strong, Crew Starter.
 - **Later:** seasonal ranks (Summer / Monsoon / Winter Arc), soft reset of 2 tiers.
 
@@ -100,7 +102,7 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 
 ## 13. Roadmap
 - **v1:** everything above
-- **v1.1:** member card, Save plan, reactions, plan-day reminders, weekly summary, goals, bodyweight, set types
+- **v1.1:** member card, Save plan, reactions, plan-day reminders, weekly summary, goals, set types
 - **v2:** meal planning
 - **Later:** seasonal ranks, challenges, share cards, body metrics and photos, videos, Health Connect, wearables
 

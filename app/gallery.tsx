@@ -30,6 +30,7 @@ import { TextField } from '@/components/TextField';
 import { XPBar } from '@/components/XPBar';
 import { db } from '@/db/client';
 import { BADGES } from '@/lib/badges';
+import { RANKS } from '@/lib/ranks';
 import { spacing, typography, type TextVariant } from '@/theme';
 
 const MUSCLES = ['All', 'Chest', 'Back', 'Legs', 'Arms', 'Shoulders', 'Core'];
@@ -143,8 +144,9 @@ export default function GalleryScreen() {
       </Section>
 
       <Section title="Level and lifetime numbers">
-        <LevelCard lifetimeXp={3250} onPress={() => {}} />
-        <LifetimeStats lifetime={LIFETIME} bestStreak={33} />
+        <LevelCard lifetimeXp={3250} rank={RANKS[1]} onPress={() => {}} />
+        <LevelCard lifetimeXp={0} rank={null} onPress={() => {}} />
+        <LifetimeStats lifetime={LIFETIME} bestStreak={33} rank={RANKS[4]} />
       </Section>
 
       <Section title="Badges: earned, and halfway there">

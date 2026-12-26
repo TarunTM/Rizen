@@ -3,6 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { DailyCards } from '@/components/DailyCards';
 import { HomeHeader } from '@/components/HomeHeader';
 import { LastWorkoutCard } from '@/components/LastWorkoutCard';
 import { LevelCard } from '@/components/LevelCard';
@@ -14,6 +15,7 @@ import { StreakSheet } from '@/components/StreakSheet';
 import { TodayCard } from '@/components/TodayCard';
 import { VolumeChart, WEEKS_IN_CHART } from '@/components/VolumeChart';
 import { WeekCard } from '@/components/WeekCard';
+import { readDailyNumbers } from '@/db/daily';
 import {
   getLastWorkout,
   getMusclesOf,
@@ -21,13 +23,14 @@ import {
   getTimeBefore,
   getWeeklyVolumes,
 } from '@/db/history';
-import { getShownBadge } from '@/db/rewards';
 import { readToday } from '@/db/today';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
 import { getUser } from '@/db/user';
 import { useStartWorkout } from '@/hooks/useStartWorkout';
 import { formatComingDay, formatLongDay } from '@/lib/date';
+import { rankOf } from '@/lib/ranks';
 import { greeting } from '@/lib/today';
+import { levelOf } from '@/lib/xp';
 import { useNotificationAccess } from '@/notifications/setup';
 import { startEmpty, useSession } from '@/stores/session';
 import { screenPadding, spacing } from '@/theme';
@@ -40,7 +43,8 @@ function readHome() {
     today,
     name,
     lifetimeXp: xp,
-    badge: getShownBadge(),
+    rank: rankOf(levelOf(xp).level, last !== undefined),
+    daily: readDailyNumbers(today.today),
     greeting: greeting(new Date()),
     last: last && { workout: last, muscles: getMusclesOf(last.id), before: getTimeBefore(last) },
     records: getRecentRecords(3),
@@ -51,7 +55,7 @@ function readHome() {
 /** What do I do today? */
 export default function HomeScreen() {
   const router = useRouter();
-  const { today, name, lifetimeXp, badge, greeting, last, records, volumes } =
+  const { today, name, lifetimeXp, rank, daily, greeting, last, records, volumes } =
     useDatabaseRead(readHome);
   const session = useSession((state) => state.session);
   const { start } = useStartWorkout();
@@ -84,8 +88,8 @@ export default function HomeScreen() {
       <View style={styles.wide}>
         <LevelCard
           lifetimeXp={lifetimeXp}
-          badge={badge}
-          onPress={() => router.navigate('/profile')}
+          rank={rank}
+          onPress={() => router.navigate('/ranks')}
         />
       </View>
 
@@ -111,6 +115,15 @@ export default function HomeScreen() {
               : undefined
           }
           onPress={() => router.navigate('/history')}
+        />
+      </View>
+
+      <View style={styles.wide}>
+        <DailyCards
+          numbers={daily}
+          today={today.today}
+          onWeight={() => router.navigate('/weight')}
+          onSteps={() => router.navigate('/steps')}
         />
       </View>
 

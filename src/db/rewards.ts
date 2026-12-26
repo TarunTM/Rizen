@@ -1,4 +1,4 @@
-import { and, between, eq, gt, isNotNull, lt, lte, max, sql } from 'drizzle-orm';
+import { and, between, count, eq, gt, isNotNull, lt, lte, max, sql } from 'drizzle-orm';
 
 import { db, type Transaction } from '@/db/client';
 import { getLifetime, getWorkoutsWithoutXp, type WorkoutSummary } from '@/db/history';
@@ -13,6 +13,7 @@ import {
   type BadgeNumbers,
 } from '@/lib/badges';
 import { addDays, mondayOf, toDay, type Day } from '@/lib/date';
+import { rankOf, type Rank } from '@/lib/ranks';
 import { earnXp, levelOf, sumXp } from '@/lib/xp';
 
 /**
@@ -122,10 +123,15 @@ export function readBadges(): BadgeStatus[] {
   }));
 }
 
-/** For the level card: your newest badge. Before your first one: the first you can earn. */
-export function getShownBadge(): BadgeStatus | undefined {
-  const time = ({ unlockedAt }: BadgeStatus) => unlockedAt?.getTime() ?? 0;
-  return readBadges().sort((a, b) => time(b) - time(a))[0];
+/** The rank this workout brought you, if it is a new one. The first workout always unlocks one. */
+export function getNewRank({ startedAt, xp }: FullWorkout): Rank | null {
+  const before = db
+    .select({ count: count(), xp: sql<number>`coalesce(sum(${workouts.xp}), 0)` })
+    .from(workouts)
+    .where(and(isNotNull(workouts.endedAt), lt(workouts.startedAt, startedAt)))
+    .get()!;
+  const rank = rankOf(levelOf(before.xp + xp).level, true);
+  return rank === rankOf(levelOf(before.xp).level, before.count > 0) ? null : rank;
 }
 
 /**

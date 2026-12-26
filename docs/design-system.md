@@ -108,15 +108,20 @@ badges in Figma, the other three follow the same recipe with our own colours.
   chartMuted. The number of the lime bar is written above the chart, tap another bar to see its own.
 - **Calendar:** 7 columns of at least 48. Day with a workout = lime circle of 36, today = lime outline
 - **XP card (summary):** "+325 XP" as a lime title in the centre, below it one line for each reason
-- **Level card (Home):** right below the greeting. Ring of 72 with LEVEL and the number, "750 XP to
-  level 3", XP bar, and your newest badge (70). Figma has a rank name and a rank picture there; ranks
-  come later, so the badge stands in.
+- **Level card (Home):** right below the greeting. Ring of 72 with LEVEL and the number, the name of
+  your rank, XP bar, and the emblem of the rank (84 with its empty edges). Before the first workout:
+  "Do a workout to unlock your rank" and a faint Iron emblem with a lock. Opens "XP and Ranks".
+- **Rank emblem:** the six pictures from Figma in `assets/ranks/`. Not reached = 35 %, with a lock.
+- **Daily cards (Home):** two next to each other, 8 apart. Name in grey, the number as display, a graph
+  of 32 high, one line below it: lime "Log today", or grey once you did.
+- **Weight line:** 7-day average in lime (2), what you logged as grey dots. Never red or green, and no
+  word about good or bad.
 - **Profile header:** page name, search and settings, then the cover (127 high, edge to edge) with the
   avatar of 80 over its lower edge. Name (20 / 700) with a white "LVL 6" pill, one line about you,
   "Current Split" pill (27 high), two buttons of 40 on surface, radius 10.
 - **Avatar:** your initials on #C8FF3D → #4DA3FF, 80 on Profile and 50 in Settings
 - **Lifetime numbers (Profile):** 3 in a row, stat above a tag in grey, thin lines of 1 × 40 between
-  them. The best streak has the flame in a circle of 24.
+  them. The best streak has the flame in a circle of 24, the rank its emblem with a blue name.
 - **Badge:** 64. On Profile in one row that runs off the edge, on Achievements four in a row with the
   name below it. Not earned yet = grey, and its ring fills up in colour.
 - **Best set:** exercise tile, name and estimated 1-rep max, the weight as statSmall on the right

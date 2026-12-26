@@ -36,6 +36,13 @@
       "when": 1798238725461,
       "tag": "0004_xp_parts",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798286230623,
+      "tag": "0005_daily_log",
+      "breakpoints": true
     }
   ]
 }

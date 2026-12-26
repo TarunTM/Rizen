@@ -1,32 +1,30 @@
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { BadgePicture } from '@/components/BadgePicture';
 import { Pressable } from '@/components/Pressable';
 import { ProgressRing } from '@/components/ProgressRing';
+import { RankPicture } from '@/components/RankPicture';
 import { XPBar } from '@/components/XPBar';
-import type { BadgeStatus } from '@/db/rewards';
-import { formatNumber } from '@/lib/format';
-import { toProgress } from '@/lib/progress';
+import type { Rank } from '@/lib/ranks';
 import { levelOf } from '@/lib/xp';
 import { colors, radius, spacing } from '@/theme';
 
 type LevelCardProps = {
   lifetimeXp: number;
-  /** Your newest badge, or the first one you can earn */
-  badge?: BadgeStatus;
+  /** Null until your first workout unlocks one */
+  rank: Rank | null;
   onPress: () => void;
 };
 
-/** Your level, how far the next one is, and a badge. */
-export function LevelCard({ lifetimeXp, badge, onPress }: LevelCardProps) {
+/** Your level, your rank, and how far the next level is. */
+export function LevelCard({ lifetimeXp, rank, onPress }: LevelCardProps) {
   const { level, xp, target } = levelOf(lifetimeXp);
-  const toGo = `${formatNumber(target - xp)} XP to level ${level + 1}`;
+  const title = rank ? rank.name : 'Do a workout to unlock your rank';
 
   return (
     <Pressable
       role="button"
-      aria-label={`Level ${level}. ${toGo}. Open profile.`}
+      aria-label={`${title}. Level ${level}, ${xp} of ${target} XP. How XP works.`}
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
@@ -39,22 +37,17 @@ export function LevelCard({ lifetimeXp, badge, onPress }: LevelCardProps) {
         </AppText>
       </ProgressRing>
       <View style={styles.main}>
-        <AppText variant="cardTitle">{toGo}</AppText>
+        <AppText variant="cardTitle">{title}</AppText>
         <XPBar xp={xp} target={target} />
       </View>
-      {badge ? (
-        <BadgePicture
-          id={badge.badge.id}
-          earned={badge.unlockedAt !== null}
-          progress={toProgress(badge.done, badge.badge.goal)}
-          size={BADGE_SIZE}
-        />
-      ) : null}
+      <View style={styles.rank}>
+        <RankPicture id={rank?.id ?? 'iron'} size={RANK_SIZE} locked={!rank} />
+      </View>
     </Pressable>
   );
 }
 
-const BADGE_SIZE = 70;
+const RANK_SIZE = 84;
 
 const styles = StyleSheet.create({
   card: {
@@ -68,6 +61,10 @@ const styles = StyleSheet.create({
   main: {
     flex: 1,
     gap: spacing.xs,
+  },
+  rank: {
+    // The picture has empty edges. They may reach into the space around it.
+    margin: -(RANK_SIZE - 70) / 2,
   },
   pressed: {
     opacity: 0.7,

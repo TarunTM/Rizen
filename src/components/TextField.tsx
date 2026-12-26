@@ -1,16 +1,16 @@
-import type { LucideIcon } from 'lucide-react-native';
 import X from 'lucide-react-native/icons/x';
 import { useRef, useState, type RefObject } from 'react';
 import { StyleSheet, TextInput, type TextInputInstance, type TextInputProps } from 'react-native';
 
 import { Pressable } from '@/components/Pressable';
+import type { IconType } from '@/components/SolidIcons';
 import { colors, radius, size, spacing, typography } from '@/theme';
 
 type TextFieldProps = Omit<TextInputProps, 'style' | 'value' | 'ref'> & {
   /** Screen readers say this. The placeholder disappears once you type. */
   label: string;
   value: string;
-  icon: LucideIcon;
+  icon: IconType;
   /** A little lower, for a search field above a list */
   compact?: boolean;
   /** Shows a small cross that empties the field */
