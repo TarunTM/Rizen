@@ -1,4 +1,5 @@
 import { useFocusEffect, useRouter } from 'expo-router';
+import FlaskConical from 'lucide-react-native/icons/flask-conical';
 import Palette from 'lucide-react-native/icons/palette';
 import { useCallback, useState, type ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -17,6 +18,7 @@ import {
   TargetIcon,
   WeightIcon,
 } from '@/components/SolidIcons';
+import { isDemo, switchDemo } from '@/db/demoMode';
 import { DEFAULT_WEEKLY_GOAL, getPlanGoal } from '@/db/schedule';
 import { getUser, updateUser } from '@/db/user';
 import { formatTime, toDay } from '@/lib/date';
@@ -114,11 +116,19 @@ export default function SettingsScreen() {
 
         {__DEV__ ? (
           <Section title="Only while we build the app">
-            <SettingsRow
-              icon={Palette}
-              label="See the components"
-              onPress={() => router.navigate('/gallery')}
-            />
+            <View>
+              <SettingsRow
+                icon={FlaskConical}
+                label="Demo Data"
+                value={isDemo ? 'On' : 'Off'}
+                onPress={() => switchDemo(!isDemo)}
+              />
+              <SettingsRow
+                icon={Palette}
+                label="See the components"
+                onPress={() => router.navigate('/gallery')}
+              />
+            </View>
           </Section>
         ) : null}
       </ScrollView>

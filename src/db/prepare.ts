@@ -1,6 +1,7 @@
 import { migrate } from 'drizzle-orm/expo-sqlite/migrator';
 
 import { db, sqlite } from '@/db/client';
+import { isDemo, markDemoFilled, shouldFillDemo, switchDemo } from '@/db/demoMode';
 import migrations from '@/db/migrations';
 import { updateRewards } from '@/db/rewards';
 import { updateSchedule } from '@/db/schedule';
@@ -23,6 +24,17 @@ export async function prepareDatabase() {
 
   createUser();
   seedLibrary();
+  if (__DEV__ && isDemo && shouldFillDemo()) {
+    try {
+      // Loaded only here, so the made-up workouts are not in the app people install.
+      (require('@/db/demo') as typeof import('@/db/demo')).fillDemo();
+      markDemoFilled();
+    } catch (error) {
+      // Back to your own data, or every start would end here.
+      console.error('Could not make the demo data:', error);
+      switchDemo(false);
+    }
+  }
   // For a plan picked in an older version of the app, which didn't note its rest days yet.
   db.transaction((tx) => updateSchedule(tx));
   // For workouts from before the app knew XP, or if something went wrong last time.
