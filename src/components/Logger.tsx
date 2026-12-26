@@ -91,8 +91,8 @@ export function Logger({ session }: { session: Session }) {
   };
 
   const discard = () => {
-    discardSession();
-    leave();
+    if (discardSession()) leave();
+    else setQuestion(null);
   };
 
   const editedSet = editing && findSet(session, editing.setId);

@@ -76,6 +76,8 @@ export function changeSession(change: (session: Session) => Session) {
 
 /** Finds the workout again after the phone closed the app. */
 export function restoreSession() {
+  // Android can draw the app anew without closing it. What is in memory is then the newest.
+  if (useSession.getState().session) return;
   open(getActiveSession());
 }
 
@@ -159,9 +161,14 @@ export function finishSession(): string | null {
   return session.id;
 }
 
-export function discardSession() {
+/** Deletes the workout. False if that didn't work: then it is still there. */
+export function discardSession(): boolean {
   const { session } = useSession.getState();
-  if (!session) return;
-  deleteWorkout(session.id);
+  if (!session) return true;
+  if (!trySaving(() => deleteWorkout(session.id))) {
+    useSession.setState({ saveFailed: true });
+    return false;
+  }
   open(null);
+  return true;
 }
