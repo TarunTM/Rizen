@@ -52,10 +52,10 @@ create table public.groups (
 create index on public.groups (owner_id);
 
 create table public.group_members (
-  -- The key is the person: one group each in v1.
-  user_id uuid primary key references public.profiles (id) on delete cascade,
+  user_id uuid not null references public.profiles (id) on delete cascade,
   group_id uuid not null references public.groups (id) on delete cascade,
-  joined_at timestamptz not null default now()
+  joined_at timestamptz not null default now(),
+  primary key (user_id, group_id)
 );
 create index on public.group_members (group_id);
 
@@ -72,7 +72,7 @@ create table public.checkins (
 );
 create index on public.checkins (user_id, date);
 
--- The key allows one nudge a day for each person, no matter how many friends they have.
+-- The key allows one nudge a day for each person, no matter how many friends and groups they have.
 create table public.nudges (
   to_user uuid not null references public.profiles (id) on delete cascade,
   day date not null,
@@ -194,6 +194,15 @@ begin
   return day;
 end $$;
 
+-- Ten groups are plenty, and it keeps the Groups page fast. Your profile is locked until we are
+-- done, so two taps at once can't slip through together.
+create function public.has_room() returns boolean
+language plpgsql volatile set search_path = '' as $$
+begin
+  perform 1 from public.profiles where id = auth.uid() for update;
+  return (select count(*) from public.group_members where user_id = auth.uid()) < 10;
+end $$;
+
 -- ───────────────────────── What the app can call ─────────────────────────
 
 create function public.save_profile(p_name text, p_weekly_goal integer) returns void
@@ -204,17 +213,19 @@ language sql security definer set search_path = '' as $$
     set name = excluded.name, weekly_goal = excluded.weekly_goal, updated_at = now();
 $$;
 
-create function public.create_group(p_name text, p_icon text) returns void
+-- Gives back the id of the new group.
+create function public.create_group(p_name text, p_icon text) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare
   new_id uuid;
 begin
-  if exists (select 1 from public.group_members where user_id = auth.uid()) then
-    raise exception 'already_in_group';
+  if not public.has_room() then
+    raise exception 'too_many_groups';
   end if;
   insert into public.groups (name, icon, code, owner_id)
     values (trim(p_name), p_icon, public.new_code(), auth.uid()) returning id into new_id;
   insert into public.group_members (user_id, group_id) values (auth.uid(), new_id);
+  return new_id;
 end $$;
 
 -- Says what went wrong instead of raising it: an error would also undo the count of attempts.
@@ -223,9 +234,6 @@ language plpgsql security definer set search_path = '' as $$
 declare
   found_id uuid;
 begin
-  if exists (select 1 from public.group_members where user_id = auth.uid()) then
-    return 'already_in_group';
-  end if;
   -- So nobody can guess codes until one fits
   delete from public.join_attempts where user_id = auth.uid() and at < now() - interval '1 hour';
   if (select count(*) from public.join_attempts where user_id = auth.uid()) >= 10 then
@@ -238,32 +246,42 @@ begin
   if found_id is null then
     return 'wrong_code';
   end if;
-  insert into public.group_members (user_id, group_id) values (auth.uid(), found_id);
+  if exists (
+    select 1 from public.group_members where user_id = auth.uid() and group_id = found_id
+  ) then
+    return 'joined';
+  end if;
+  if not public.has_room() then
+    return 'too_many_groups';
+  end if;
+  insert into public.group_members (user_id, group_id) values (auth.uid(), found_id)
+    on conflict do nothing;
   return 'joined';
 end $$;
 
-create function public.leave_group() returns void
+create function public.leave_group(p_group uuid) returns void
 language sql security definer set search_path = '' as $$
-  delete from public.group_members where user_id = auth.uid();
+  delete from public.group_members where user_id = auth.uid() and group_id = p_group;
 $$;
 
-create function public.remove_member(p_user uuid) returns void
+create function public.remove_member(p_group uuid, p_user uuid) returns void
 language plpgsql security definer set search_path = '' as $$
 begin
   delete from public.group_members m using public.groups g
-    where m.user_id = p_user and p_user <> auth.uid()
+    where m.group_id = p_group and m.user_id = p_user and p_user <> auth.uid()
       and g.id = m.group_id and g.owner_id = auth.uid();
   if not found then
     raise exception 'not_allowed';
   end if;
   -- Or they would come straight back with the old code.
-  update public.groups set code = public.new_code() where owner_id = auth.uid();
+  update public.groups set code = public.new_code() where id = p_group;
 end $$;
 
-create function public.reset_code() returns void
+create function public.reset_code(p_group uuid) returns void
 language plpgsql security definer set search_path = '' as $$
 begin
-  update public.groups set code = public.new_code() where owner_id = auth.uid();
+  update public.groups set code = public.new_code()
+    where id = p_group and owner_id = auth.uid();
   if not found then
     raise exception 'not_allowed';
   end if;
@@ -290,57 +308,57 @@ begin
   end if;
 end $$;
 
--- Everything the Groups page shows, in one go. Null if you are in no group.
-create function public.get_group(p_today date) returns jsonb
+-- Everything the Groups pages show, in one go: a list of your groups, the one you joined first on top.
+create function public.get_groups(p_today date) returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 declare
   monday date := date_trunc('week', public.check_day(p_today))::date;
-  mine public.groups;
 begin
-  select g.* into mine from public.groups g
-    join public.group_members m on m.group_id = g.id where m.user_id = auth.uid();
-  if mine.id is null then
-    return null;
-  end if;
-
-  return jsonb_build_object(
-    'id', mine.id,
-    'name', mine.name,
-    'icon', mine.icon,
-    'code', mine.code,
-    'ownerId', mine.owner_id,
-    'youId', auth.uid(),
-    'members', (
-      select jsonb_agg(jsonb_build_object(
-        'id', p.id,
-        'name', p.name,
-        'goal', p.weekly_goal,
-        'done', (select count(*) from public.checkins c
-          where c.user_id = p.id and c.date between monday and monday + 6),
-        'trainedToday', exists (select 1 from public.checkins c
-          where c.user_id = p.id and c.date = p_today),
-        'nudgedToday', exists (select 1 from public.nudges n
-          where n.to_user = p.id and n.day = p_today)
-      ) order by m.joined_at, p.id)
-      from public.group_members m join public.profiles p on p.id = m.user_id
-      where m.group_id = mine.id
-    ),
-    'checkins', (
-      select coalesce(jsonb_agg(jsonb_build_object(
-        'id', c.workout_id, 'userId', c.user_id, 'workout', c.name,
-        'date', c.date, 'minutes', c.minutes
-      ) order by c.ended_at desc), '[]')
-      from (
-        select k.* from public.checkins k
-        join public.group_members m on m.user_id = k.user_id
-        where m.group_id = mine.id and k.date between monday and monday + 6
-        order by k.ended_at desc limit 100
-      ) c
-    ),
-    'nudgedBy', (
-      select p.name from public.nudges n join public.profiles p on p.id = n.from_user
-      where n.to_user = auth.uid() and n.day = p_today
-    )
+  return (
+    select coalesce(jsonb_agg(jsonb_build_object(
+      'id', g.id,
+      'name', g.name,
+      'icon', g.icon,
+      'code', g.code,
+      'ownerId', g.owner_id,
+      'youId', auth.uid(),
+      'members', (
+        select jsonb_agg(jsonb_build_object(
+          'id', p.id,
+          'name', p.name,
+          'goal', p.weekly_goal,
+          'done', (select count(*) from public.checkins c
+            where c.user_id = p.id and c.date between monday and monday + 6),
+          'trainedToday', exists (select 1 from public.checkins c
+            where c.user_id = p.id and c.date = p_today),
+          'nudgedToday', exists (select 1 from public.nudges n
+            where n.to_user = p.id and n.day = p_today)
+        ) order by m.joined_at, p.id)
+        from public.group_members m join public.profiles p on p.id = m.user_id
+        where m.group_id = g.id
+      ),
+      'checkins', (
+        select coalesce(jsonb_agg(jsonb_build_object(
+          'id', c.workout_id, 'userId', c.user_id, 'workout', c.name,
+          'date', c.date, 'minutes', c.minutes
+        ) order by c.ended_at desc), '[]')
+        from (
+          select k.* from public.checkins k
+          join public.group_members m on m.user_id = k.user_id
+          where m.group_id = g.id and k.date between monday and monday + 6
+          order by k.ended_at desc limit 100
+        ) c
+      ),
+      -- Only in the groups you share with them: another group may not know them.
+      'nudgedBy', (
+        select p.name from public.nudges n
+        join public.profiles p on p.id = n.from_user
+        join public.group_members m on m.user_id = n.from_user and m.group_id = g.id
+        where n.to_user = auth.uid() and n.day = p_today
+      )
+    ) order by mine.joined_at, g.id), '[]')
+    from public.group_members mine join public.groups g on g.id = mine.group_id
+    where mine.user_id = auth.uid()
   );
 end $$;
 
@@ -368,14 +386,15 @@ revoke execute on function
   public.pass_on_group(),
   public.new_code(),
   public.check_day(date),
+  public.has_room(),
   public.save_profile(text, integer),
   public.create_group(text, text),
   public.join_group(text),
-  public.leave_group(),
-  public.remove_member(uuid),
-  public.reset_code(),
+  public.leave_group(uuid),
+  public.remove_member(uuid, uuid),
+  public.reset_code(uuid),
   public.nudge(uuid, date),
-  public.get_group(date),
+  public.get_groups(date),
   public.save_push_token(text),
   public.remove_push_token(text),
   public.delete_account()
@@ -384,11 +403,11 @@ grant execute on function
   public.save_profile(text, integer),
   public.create_group(text, text),
   public.join_group(text),
-  public.leave_group(),
-  public.remove_member(uuid),
-  public.reset_code(),
+  public.leave_group(uuid),
+  public.remove_member(uuid, uuid),
+  public.reset_code(uuid),
   public.nudge(uuid, date),
-  public.get_group(date),
+  public.get_groups(date),
   public.save_push_token(text),
   public.remove_push_token(text),
   public.delete_account()

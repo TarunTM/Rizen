@@ -21,8 +21,9 @@ export default function JoinGroupScreen() {
         code.length < CODE_LENGTH ? `A code has ${CODE_LENGTH} letters and numbers.` : null
       }
       onSubmit={async () => {
-        await joinGroup(code);
-        router.dismissTo('/groups');
+        const id = await joinGroup(code);
+        if (id) router.replace({ pathname: '/group/[id]', params: { id } });
+        else router.dismissTo('/groups');
       }}
     >
       <FormField label="Code">

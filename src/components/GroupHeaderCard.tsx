@@ -1,14 +1,16 @@
+import UserPlus from 'lucide-react-native/icons/user-plus';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { GroupIcon } from '@/components/GroupIcon';
+import { PillButton } from '@/components/PillButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { plural } from '@/lib/format';
 import { groupPercent, type Group } from '@/lib/group';
 import { gradients, radius, spacing } from '@/theme';
 
 /** The group, and how everybody together is doing this week */
-export function GroupHeaderCard({ group }: { group: Group }) {
+export function GroupHeaderCard({ group, onInvite }: { group: Group; onInvite: () => void }) {
   const percent = groupPercent(group.members);
 
   return (
@@ -21,6 +23,7 @@ export function GroupHeaderCard({ group }: { group: Group }) {
           </AppText>
           <AppText color="textSecondary">{plural(group.members.length, 'member')}</AppText>
         </View>
+        <PillButton label="Invite" icon={UserPlus} size="small" onPress={onInvite} />
       </View>
       <View style={styles.week}>
         <View style={styles.row}>

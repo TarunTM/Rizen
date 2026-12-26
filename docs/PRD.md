@@ -93,17 +93,18 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - **Later:** seasonal ranks (Summer / Monsoon / Winter Arc), soft reset of 2 tiers.
 
 ## 12. Groups (basic v1)
-1. Create a group (1 per user), invite with a code of 6. The link `rizenapp.in/join/<code>` comes with
+1. Create and join several groups, up to 10 each. The Groups tab lists them with your place and how the
+   group is doing; each has its own page. Invite with a code of 6. The link `rizenapp.in/join/<code>` comes with
    the website (Phase 7). No member limit
 2. Weekly leaderboard by goal %, resets Monday, top 10 + you pinned
 3. Today's check-ins (auto-generated, no posts)
-4. Nudge: a member gets at most 1 a day, whoever sends it. Not if they trained that day.
+4. Nudge: a member gets at most 1 a day, whoever sends it and however many groups they are in. Not if they trained that day.
 5. Leave group; the creator can remove members and make a new code. If the creator leaves, whoever is in
    it the longest takes over.
 6. A group sees your name, your weekly goal and your finished workouts (name, day, minutes). Never sets,
    weights, PRs, body weight, steps or notes.
 
-- **v1.1:** member card + Save plan, emoji reactions, group streaks, multiple groups
+- **v1.1:** member card + Save plan, emoji reactions, group streaks
 - **Never:** follow, discover, public profiles, public feed, in-app chat (v1)
 
 ## 13. Roadmap

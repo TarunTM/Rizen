@@ -7,7 +7,7 @@ import { Button } from '@/components/Button';
 import { Sheet, SheetButtons, SheetRow } from '@/components/Sheet';
 import type { Group, Member } from '@/lib/group';
 
-/** What the sheet on the Groups page is about */
+/** What the sheet on the page of a group is about */
 export type GroupQuestion =
   | { kind: 'menu' }
   | { kind: 'invite' }

@@ -15,8 +15,8 @@ const server: GroupServer =
     : groupServer;
 
 type GroupStore = {
-  /** Null: you are in none, or we don't know yet. See `loadedAt`. */
-  group: Group | null;
+  /** All groups you are in, the one you joined first on top */
+  groups: Group[];
   /** When the server told us. Null: not yet. */
   loadedAt: number | null;
   loading: boolean;
@@ -24,15 +24,15 @@ type GroupStore = {
   error: unknown;
 };
 
-const EMPTY: GroupStore = { group: null, loadedAt: null, loading: false, error: null };
+const EMPTY: GroupStore = { groups: [], loadedAt: null, loading: false, error: null };
 
-export const useGroup = create<GroupStore>(() => EMPTY);
+export const useGroups = create<GroupStore>(() => EMPTY);
 
 /** The last answer, so the page isn't empty without a connection */
-const KEY = 'group';
-type Saved = { userId: string; group: Group | null; loadedAt: number };
+const KEY = 'groups';
+type Saved = { userId: string; groups: Group[]; loadedAt: number };
 
-function readSaved(userId: string): Pick<GroupStore, 'group' | 'loadedAt'> | null {
+function readSaved(userId: string): Pick<GroupStore, 'groups' | 'loadedAt'> | null {
   try {
     const saved = JSON.parse(Storage.getItemSync(KEY) ?? 'null') as Saved | null;
     return saved?.userId === userId ? saved : null;
@@ -42,54 +42,60 @@ function readSaved(userId: string): Pick<GroupStore, 'group' | 'loadedAt'> | nul
 }
 
 /** After signing out, or with another account */
-export function forgetGroup() {
-  useGroup.setState(EMPTY);
+export function forgetGroups() {
+  useGroups.setState(EMPTY);
   if (!isDemo) Storage.removeItemSync(KEY);
 }
 
-/** Sends your own workouts first, so you see yourself as your group does. */
-export async function loadGroup() {
+/** Sends your own workouts first, so you see yourself as your groups do. */
+export async function loadGroups() {
   const { userId } = useAccount.getState();
   if (!userId) return;
-  if (useGroup.getState().loadedAt === null && !isDemo) {
+  if (useGroups.getState().loadedAt === null && !isDemo) {
     const saved = readSaved(userId);
-    if (saved) useGroup.setState({ group: saved.group, loadedAt: saved.loadedAt });
+    if (saved) useGroups.setState({ groups: saved.groups, loadedAt: saved.loadedAt });
   }
-  useGroup.setState({ loading: true });
+  useGroups.setState({ loading: true });
   try {
     await sync();
-    const group = await server.load(toDay(new Date()));
+    const groups = await server.load(toDay(new Date()));
     // You signed out while we waited.
     if (useAccount.getState().userId !== userId) return;
     const loadedAt = Date.now();
-    useGroup.setState({ group, loadedAt, loading: false, error: null });
-    if (group) updateUser({ hadGroup: true });
-    if (!isDemo) Storage.setItemSync(KEY, JSON.stringify({ userId, group, loadedAt } as Saved));
+    useGroups.setState({ groups, loadedAt, loading: false, error: null });
+    if (groups.length > 0) updateUser({ hadGroup: true });
+    if (!isDemo) Storage.setItemSync(KEY, JSON.stringify({ userId, groups, loadedAt } as Saved));
   } catch (error) {
-    if (useAccount.getState().userId === userId) useGroup.setState({ loading: false, error });
+    if (useAccount.getState().userId === userId) useGroups.setState({ loading: false, error });
   }
 }
 
-/** Does something on the server, then gets the group as it is now. Throws if it didn't work. */
-async function change(step: () => Promise<void>) {
+/** Does something on the server, then gets the groups as they are now. Throws if it didn't work. */
+async function change<T>(step: () => Promise<T>): Promise<T> {
   try {
-    await step();
+    return await step();
   } finally {
     // Also after a mistake: then what you saw was probably old.
-    await loadGroup();
+    await loadGroups();
   }
 }
 
+/** Gives back the id of the new group. */
 export const createGroup = async (name: string, icon: string) => {
   // Your name has to be there before the group.
   await sync();
-  await change(() => server.create(name, icon));
+  return change(() => server.create(name, icon));
 };
+
+/** Gives back the id of the group, or null if we couldn't load it yet. */
 export const joinGroup = async (code: string) => {
   await sync();
   await change(() => server.join(code));
+  return useGroups.getState().groups.find((group) => group.code === code)?.id ?? null;
 };
-export const leaveGroup = () => change(server.leave);
-export const removeMember = (userId: string) => change(() => server.remove(userId));
-export const resetCode = () => change(server.resetCode);
+
+export const leaveGroup = (groupId: string) => change(() => server.leave(groupId));
+export const removeMember = (groupId: string, userId: string) =>
+  change(() => server.remove(groupId, userId));
+export const resetCode = (groupId: string) => change(() => server.resetCode(groupId));
 export const nudge = (userId: string) => change(() => server.nudge(userId, toDay(new Date())));

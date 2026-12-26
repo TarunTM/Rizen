@@ -13,7 +13,7 @@ const TEXTS: Record<string, string> = {
 
   wrong_code: 'We don’t know this code. Check it with the friend who sent it.',
   too_many_attempts: 'That was a lot of tries. Wait an hour, then try again.',
-  already_in_group: 'You are in a group already. Leave that one first.',
+  too_many_groups: 'You are in 10 groups, and that is the most. Leave one first.',
   already_nudged: 'Somebody nudged them today already.',
   already_trained: 'They trained today already.',
   not_allowed: 'Your group has changed. Take another look.',

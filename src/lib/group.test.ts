@@ -3,8 +3,11 @@ import {
   groupPercent,
   inviteText,
   leaderboard,
+  nudgeFrom,
   percentOf,
   toCode,
+  yourPlace,
+  type Group,
   type Member,
 } from '@/lib/group';
 
@@ -58,6 +61,23 @@ describe('the leaderboard', () => {
   });
 });
 
+describe('your place', () => {
+  test('is the one on the leaderboard', () => {
+    const members = [member('you', 1), member('b', 4), member('c', 2)];
+    expect(yourPlace({ members, youId: 'you' })).toBe(3);
+  });
+
+  test('is shared with who has the same percent', () => {
+    const members = [member('b', 4), member('you', 2), member('c', 2)];
+    expect(yourPlace({ members, youId: 'you' })).toBe(2);
+  });
+
+  test('stays unsaid before your first workout of the week', () => {
+    const members = [member('you', 0), member('b', 4)];
+    expect(yourPlace({ members, youId: 'you' })).toBeNull();
+  });
+});
+
 describe('a nudge', () => {
   test('is for somebody else who still has something to do', () => {
     expect(canNudge(member('b', 1), 'you')).toBe(true);
@@ -68,6 +88,30 @@ describe('a nudge', () => {
     expect(canNudge(member('b', 1, 4, { trainedToday: true }), 'you')).toBe(false);
     expect(canNudge(member('b', 1, 4, { nudgedToday: true }), 'you')).toBe(false);
     expect(canNudge(member('b', 4), 'you')).toBe(false);
+  });
+});
+
+describe('the nudge you got', () => {
+  const group = (nudgedBy: string | null, trainedToday = false): Group => ({
+    id: 'g',
+    name: 'Iron Crew',
+    icon: 'flame',
+    code: 'K7M2XQ',
+    ownerId: 'you',
+    youId: 'you',
+    members: [member('you', 1, 4, { trainedToday })],
+    checkins: [],
+    nudgedBy,
+  });
+
+  test('can come from any of your groups', () => {
+    expect(nudgeFrom([group(null), group('Riya')])).toBe('Riya');
+    expect(nudgeFrom([group(null)])).toBeNull();
+    expect(nudgeFrom([])).toBeNull();
+  });
+
+  test('goes away once you trained', () => {
+    expect(nudgeFrom([group('Riya', true)])).toBeNull();
   });
 });
 

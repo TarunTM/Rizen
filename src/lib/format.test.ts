@@ -4,6 +4,7 @@ import {
   formatShort,
   initialsOf,
   listNames,
+  ordinal,
   plural,
 } from '@/lib/format';
 
@@ -69,4 +70,10 @@ test('initialsOf takes the first and the last name', () => {
   expect(initialsOf(' garvit  kumar sharma ')).toBe('GS');
   expect(initialsOf('💪 Max')).toBe('💪M');
   expect(initialsOf('')).toBe('');
+});
+
+test('ordinal writes places', () => {
+  expect([1, 2, 3, 4, 10, 11, 12, 13, 21, 22, 101, 111].map(ordinal)).toEqual(
+    ['1st', '2nd', '3rd', '4th', '10th', '11th', '12th', '13th', '21st', '22nd', '101st', '111th'],
+  );
 });

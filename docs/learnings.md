@@ -73,4 +73,5 @@ Things learned while building. Claude Code adds a line after any surprise, bug o
 | 2026-12-26 | Check-ins are made by the server from your workouts, not sent by the app. So they can't be missing or doubled, however often a workout is sent. |
 | 2026-12-26 | Saving workouts to the account goes one way for now. After a new phone or a reinstall they are on the server, but Rizen can't read them back yet. |
 | 2026-12-26 | Google sign-in crashes Expo Go as soon as its package is loaded, like Health Connect. `google.ts` first looks if its native half is there. |
-| 2026-12-26 | Demo Data has its own group ("Iron Crew") that only lives in memory. To try Groups without a server, turn on Demo Data. |
+| 2026-12-26 | Demo Data has its own groups ("Iron Crew" and "Office Lifters") that only live in memory. To try Groups without a server, turn on Demo Data. |
+| 2026-12-27 | A workout isn't sent to a group. It is saved once, and every group you are in counts it. So joining a second group shows your whole week right away, and nothing has to be sent again. |

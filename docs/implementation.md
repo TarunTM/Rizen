@@ -61,7 +61,8 @@ Tried with a stand-in for Supabase on the Mac: our SQL on a real Postgres. Not y
 - [x] Sign-in with email + password: sign up, log in, new password, log out, delete account
 - [x] Sync: push local workouts → Supabase (local stays the source of truth)
 - [x] Groups: create, join with a code, invite, leave, remove a member, new code
-- [x] Weekly leaderboard (goal %, top 10 + me pinned)
+- [x] Several groups per person, up to 10 (asked for by Tarun; was planned for v1.1)
+- [x] Weekly leaderboard for each group (goal %, top 10 + me pinned)
 - [x] Check-ins on workout finish; nudge on the Groups page (max 1/member/day)
 - [x] Row-Level Security rules
 - [ ] Supabase project connected (Tarun, see `docs/supabase-setup.md` parts 1 and 2)
@@ -101,7 +102,7 @@ Only on the server (`supabase/1-tables-and-rules.sql`):
 | profiles | id, name, weekly_goal: all a group sees of you, next to your check-ins |
 | workouts | user_id + id, and the fields of the phone; the sets are in one field (`sets`) |
 | groups | id, name, icon, code, owner_id |
-| group_members | user_id (so one group each), group_id, joined_at |
+| group_members | user_id + group_id, joined_at |
 | checkins | made by the server from each workout: day, name of the workout, minutes |
 | nudges | to_user + day (so one a day), from_user |
 | join_attempts, push_tokens | against guessing codes; where a nudge notification goes |

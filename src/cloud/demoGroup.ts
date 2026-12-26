@@ -12,6 +12,8 @@ const CREW = [
   ['Kabir Singh', 3, 3, true],
   ['Sara Thomas', 4, 1, false],
   ['Dev Nair', 6, 3, false],
+  ['Meera Joshi', 3, 3, false],
+  ['Arjun Rao', 4, 2, true],
 ] as const;
 
 const NAMES = ['Push Day', 'Pull Day', 'Leg Day', 'Upper A', 'Full Body A'];
@@ -65,58 +67,80 @@ function makeYou(today: Day) {
   return { member, mine };
 }
 
-/** Lives in memory: every start of the app brings the crew back. */
-let details: Pick<Group, 'name' | 'icon' | 'code'> | null = {
+/** Without who is in it, that is `people`: ids from the crew. */
+type DemoGroup = Pick<Group, 'id' | 'name' | 'icon' | 'code' | 'ownerId'> & { people: string[] };
+
+const IRON_CREW: DemoGroup = {
+  id: 'demo-iron',
   name: 'Iron Crew',
   icon: 'flame',
   code: 'K7M2XQ',
+  ownerId: 'you',
+  people: ['demo-0', 'demo-1', 'demo-2', 'demo-3', 'demo-4'],
 };
-let alone = false;
-const removed = new Set<string>();
+const OFFICE: DemoGroup = {
+  id: 'demo-office',
+  name: 'Office Lifters',
+  icon: 'rocket',
+  code: 'P4RT9W',
+  ownerId: 'demo-5',
+  people: ['demo-5', 'demo-6', 'demo-1'],
+};
+
+/** Lives in memory: every start of the app brings both groups back. */
+let groups = [IRON_CREW, OFFICE];
+let made = 0;
 const nudged = new Set<string>();
+
+/** As the server does: every code is another one. */
+const newCode = () => `NEW${CODE_LETTERS[made++ % CODE_LETTERS.length]}42`;
+const CODE_LETTERS = 'ABCDEFGHJKMNPQRSTUVWXYZ';
+
+const update = (id: string, values: (group: DemoGroup) => Partial<DemoGroup>) => {
+  groups = groups.map((group) => (group.id === id ? { ...group, ...values(group) } : group));
+};
 
 /** Plays the server while the demo data is on. */
 export const demoGroup: GroupServer = {
   load: async (today) => {
-    if (!details) return null;
-    const { member, mine } = makeYou(today);
-    const crew = alone ? { members: [], checkins: [] } : makeCrew(today);
-    const isThere = (id: string) => !removed.has(id);
-    return {
-      id: 'demo',
-      ...details,
-      ownerId: 'you',
+    const { member: you, mine } = makeYou(today);
+    const crew = makeCrew(today);
+    return groups.map(({ people, ...group }) => ({
+      ...group,
       youId: 'you',
       members: [
-        member,
+        you,
         ...crew.members
-          .filter(({ id }) => isThere(id))
+          .filter(({ id }) => people.includes(id))
           .map((other) => ({ ...other, nudgedToday: nudged.has(other.id) })),
       ],
-      checkins: [...mine, ...crew.checkins.filter(({ userId }) => isThere(userId))].sort((a, b) =>
-        b.date.localeCompare(a.date),
+      checkins: [...mine, ...crew.checkins.filter(({ userId }) => people.includes(userId))].sort(
+        (a, b) => b.date.localeCompare(a.date),
       ),
       nudgedBy: null,
-    };
+    }));
   },
   create: async (name, icon) => {
-    details = { name, icon, code: 'NEW42K' };
-    alone = true;
+    const code = newCode();
+    groups = [...groups, { id: code, name, icon, code, ownerId: 'you', people: [] }];
+    return code;
   },
   join: async (code) => {
-    if (code !== 'K7M2XQ') throw { message: 'wrong_code' };
-    details = { name: 'Iron Crew', icon: 'flame', code };
-    alone = false;
+    if (groups.some((group) => group.code === code)) return;
+    const found = [IRON_CREW, OFFICE].find((group) => group.code === code);
+    if (!found) throw { message: 'wrong_code' };
+    groups = [...groups.filter(({ id }) => id !== found.id), found];
   },
-  leave: async () => {
-    details = null;
+  leave: async (groupId) => {
+    groups = groups.filter(({ id }) => id !== groupId);
   },
-  remove: async (userId) => {
-    removed.add(userId);
+  remove: async (groupId, userId) => {
+    update(groupId, ({ people }) => ({
+      people: people.filter((id) => id !== userId),
+      code: newCode(),
+    }));
   },
-  resetCode: async () => {
-    if (details) details = { ...details, code: details.code === 'K7M2XQ' ? 'P4RT9W' : 'K7M2XQ' };
-  },
+  resetCode: async (groupId) => update(groupId, () => ({ code: newCode() })),
   nudge: async (userId) => {
     nudged.add(userId);
   },

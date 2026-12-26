@@ -127,7 +127,10 @@ badges in Figma, the other three follow the same recipe with our own colours.
 - **Badge:** 64. On Profile in one row that runs off the edge, on Achievements four in a row with the
   name below it. Not earned yet = grey, and its ring fills up in colour.
 - **Best set:** exercise tile, name and estimated 1-rep max, the weight as statSmall on the right
-- **Group card:** picture of 48, name as title, members. "Together this week" with the % in lime and a bar.
+- **Group in the list:** picture of 48, name, members and how many trained today, arrow. Below it "You’re 2nd
+  this week", "68% together" in lime and a bar. Before your first workout of the week it says only "This week".
+- **Group card (page of a group):** picture of 48, name as title, members, lime "Invite" pill. "Together this
+  week" with the % in lime and a bar.
 - **Leaderboard:** place, avatar of 36, name with "4 of 5" below it, % on the right. Your row is on lime at
   a low strength with a lime "You". First place in amber. "Nudge" is a small outlined button, only for who
   hasn't trained today; afterwards it says "Nudged". No red, and nothing about missed days.

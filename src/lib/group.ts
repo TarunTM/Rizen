@@ -1,6 +1,6 @@
 import type { Day } from '@/lib/date';
 
-/** What the server tells your group about each other. Never weights, reps, ratings or notes. */
+/** What the server tells a group about each other. Never weights, reps, ratings or notes. */
 export type Member = {
   id: string;
   name: string;
@@ -31,7 +31,7 @@ export type Group = {
   members: Member[];
   /** Of this week, the newest first */
   checkins: Checkin[];
-  /** Who nudged you today */
+  /** Who of this group nudged you today */
   nudgedBy: string | null;
 };
 
@@ -54,6 +54,20 @@ export function leaderboard({ members, youId }: Pick<Group, 'members' | 'youId'>
     place: sorted.findIndex((other) => other.percent === percent) + 1,
   }));
   return all.filter(({ member }, index) => index < SHOWN || member.id === youId);
+}
+
+/** Who nudged you today. Null once you trained: then it has done its work. */
+export function nudgeFrom(groups: Group[]): string | null {
+  const trained = groups.some(({ members, youId }) =>
+    members.some(({ id, trainedToday }) => id === youId && trainedToday),
+  );
+  return trained ? null : (groups.find(({ nudgedBy }) => nudgedBy)?.nudgedBy ?? null);
+}
+
+/** Your place this week. Null before your first workout: nobody needs to read that they are last. */
+export function yourPlace(group: Pick<Group, 'members' | 'youId'>): number | null {
+  const you = leaderboard(group).find(({ member }) => member.id === group.youId);
+  return you && you.percent > 0 ? you.place : null;
 }
 
 /** How the whole group is doing: the average of everybody's percent */

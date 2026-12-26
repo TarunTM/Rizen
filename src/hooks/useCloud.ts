@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
 import { keepSignedIn, useAccount, watchAccount } from '@/cloud/account';
-import { forgetGroup } from '@/cloud/group';
+import { forgetGroups } from '@/cloud/group';
 import { forgetSentProfile, sync } from '@/cloud/sync';
 import { isDemo } from '@/db/demoMode';
 import { receiveNudges } from '@/notifications/push';
@@ -35,7 +35,7 @@ export function useCloud(databaseReady: boolean) {
   useEffect(() => {
     if (status === 'signed out') {
       forgetSentProfile();
-      forgetGroup();
+      forgetGroups();
     }
     // Not while you train: the logger comes first.
     if (userId && !training) sync();

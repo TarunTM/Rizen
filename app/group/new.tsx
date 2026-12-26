@@ -26,8 +26,9 @@ export default function NewGroupScreen() {
       answer={name}
       missing={name.trim() === '' ? 'Give your group a name first.' : null}
       onSubmit={async () => {
-        await createGroup(name.trim(), icon);
-        router.dismissTo('/groups');
+        const id = await createGroup(name.trim(), icon);
+        // In place of this form, so going back leads to your groups.
+        router.replace({ pathname: '/group/[id]', params: { id } });
       }}
     >
       <FormField label="Group name">

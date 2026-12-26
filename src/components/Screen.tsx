@@ -32,18 +32,7 @@ export function Screen({
     <ScrollView
       style={styles.scroll}
       keyboardShouldPersistTaps="handled"
-      refreshControl={
-        onRefresh ? (
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            progressViewOffset={insets.top}
-            colors={[colors.onPrimary]}
-            progressBackgroundColor={colors.primary}
-            tintColor={colors.primary}
-          />
-        ) : undefined
-      }
+      refreshControl={pullToRefresh(onRefresh, refreshing, insets.top)}
       contentContainerStyle={[
         styles.content,
         {
@@ -56,6 +45,20 @@ export function Screen({
       {children}
     </ScrollView>
   );
+}
+
+/** For the `refreshControl` of a ScrollView. `offset` keeps the circle below the camera. */
+export function pullToRefresh(onRefresh: (() => void) | undefined, refreshing: boolean, offset = 0) {
+  return onRefresh ? (
+    <RefreshControl
+      refreshing={refreshing}
+      onRefresh={onRefresh}
+      progressViewOffset={offset}
+      colors={[colors.onPrimary]}
+      progressBackgroundColor={colors.primary}
+      tintColor={colors.primary}
+    />
+  ) : undefined;
 }
 
 const styles = StyleSheet.create({
