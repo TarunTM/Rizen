@@ -86,13 +86,16 @@ export function Logger({ session }: { session: Session }) {
     else setQuestion(done === 0 ? 'nothing done' : 'sets left');
   };
 
+  // Whatever we asked, the answer is: still training.
   const closeQuestion = () => {
-    if (question === 'forgotten') keepTraining();
+    keepTraining();
     setQuestion(null);
   };
 
   const discard = () => {
-    if (discardSession()) leave();
+    // You came for another question. Ask before it deletes sets you ticked.
+    if (question === 'forgotten' && done > 0) setQuestion('discard');
+    else if (discardSession()) leave();
     else setQuestion(null);
   };
 

@@ -33,6 +33,9 @@ export function FinishSheet({
 
   const { done, total } = totalsOf(asked.session);
   const open = question !== null;
+  const now = new Date();
+  // Hours ago. What you do now would count for that day, not for today.
+  const over = isOver(asked.session, now.getTime());
 
   const keep = (label: string, main = true) => (
     <Button label={label} variant={main ? 'primary' : 'secondary'} onPress={onClose} />
@@ -84,16 +87,14 @@ export function FinishSheet({
           }
         >
           <SheetButtons>
-            {keep('Keep training')}
+            {keep(over ? 'Keep it' : 'Keep training')}
             {discard}
           </SheetButtons>
         </Sheet>
       );
 
     case 'forgotten': {
-      const now = new Date();
       const since = formatMoment(new Date(lastActivity(asked.session)), now);
-      const over = isOver(asked.session, now.getTime());
 
       if (done > 0) {
         return (
@@ -105,7 +106,6 @@ export function FinishSheet({
           >
             <SheetButtons>
               {finish}
-              {/* What you do now would count for that day, not for today. */}
               {over ? null : keep('Keep training', false)}
               {discard}
             </SheetButtons>
