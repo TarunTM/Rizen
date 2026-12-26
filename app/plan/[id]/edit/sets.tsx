@@ -53,7 +53,7 @@ export default function SetsStep() {
 
   const open = useCallback(
     (exerciseId: string) =>
-      router.push({
+      router.navigate({
         pathname: '/plan/[id]/edit/exercise/[exerciseId]',
         params: { id: planId, exerciseId },
       }),

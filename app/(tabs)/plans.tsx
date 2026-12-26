@@ -37,8 +37,8 @@ export default function PlansScreen() {
   const { current, lastDone, own, starters } = useDatabaseRead(readPlans);
   const { label, start } = useStartWorkout();
 
-  const open = (id: string) => router.push({ pathname: '/plan/[id]', params: { id } });
-  const edit = (id: string) => router.push({ pathname: '/plan/[id]/edit', params: { id } });
+  const open = (id: string) => router.navigate({ pathname: '/plan/[id]', params: { id } });
+  const edit = (id: string) => router.navigate({ pathname: '/plan/[id]/edit', params: { id } });
 
   return (
     <View style={styles.page}>
@@ -50,7 +50,7 @@ export default function PlansScreen() {
           <IconButton
             icon={Search}
             label="Search exercises"
-            onPress={() => router.push('/exercises')}
+            onPress={() => router.navigate('/exercises')}
           />
         </View>
 

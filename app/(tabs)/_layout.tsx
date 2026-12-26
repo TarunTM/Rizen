@@ -26,7 +26,7 @@ export default function TabLayout() {
 
   // The phone closed the app in the middle of a workout: open it where you were.
   useEffect(() => {
-    if (useSession.getState().session) router.push('/workout');
+    if (useSession.getState().session) router.navigate('/workout');
   }, [router]);
 
   const pressRecord = () => {

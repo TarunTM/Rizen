@@ -34,7 +34,7 @@ export function Sheet({ open, onClose, title, text, children }: SheetProps) {
       statusBarTranslucent
       navigationBarTranslucent
     >
-      <View style={styles.frame}>
+      <View style={[styles.frame, !open && styles.closing]}>
         <Pressable role="button" aria-label="Close" onPress={onClose} style={styles.outside} />
         <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, spacing.md) }]}>
           <View style={styles.heading}>
@@ -111,6 +111,11 @@ const styles = StyleSheet.create({
   frame: {
     flex: 1,
     justifyContent: 'flex-end',
+  },
+  // While it slides away, a quick second tap must not do the same thing twice. The sheet catches
+  // it, so it doesn't land on the page below either.
+  closing: {
+    pointerEvents: 'box-only',
   },
   outside: {
     ...StyleSheet.absoluteFill,

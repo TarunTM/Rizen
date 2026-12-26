@@ -31,7 +31,7 @@ export default function RecordsScreen() {
             <AppText variant="label" color="textSecondary" role="heading">
               {group}
             </AppText>
-            <BestSets bestSets={own} onOpen={(id) => router.push(`/history/${id}`)} />
+            <BestSets bestSets={own} onOpen={(id) => router.navigate(`/history/${id}`)} />
           </View>
         ))}
       </ScrollView>

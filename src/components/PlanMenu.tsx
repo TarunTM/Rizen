@@ -26,7 +26,7 @@ export function PlanMenu({ plan }: { plan: FullPlan }) {
 
   const edit = () => {
     setOpen(false);
-    router.push({ pathname: '/plan/[id]/edit', params: { id: plan.id } });
+    router.navigate({ pathname: '/plan/[id]/edit', params: { id: plan.id } });
   };
 
   const duplicate = () => {

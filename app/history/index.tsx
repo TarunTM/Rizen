@@ -29,7 +29,7 @@ export default function HistoryScreen() {
     ),
   );
 
-  const open = (id: string) => router.push({ pathname: '/history/[id]', params: { id } });
+  const open = (id: string) => router.navigate({ pathname: '/history/[id]', params: { id } });
 
   return (
     <Page title="History">

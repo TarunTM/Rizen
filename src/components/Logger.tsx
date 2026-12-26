@@ -135,7 +135,7 @@ export function Logger({ session }: { session: Session }) {
           variant={session.exercises.length === 0 ? 'primary' : 'secondary'}
           onPress={() => {
             closeKeypad();
-            router.push('/workout/add');
+            router.navigate('/workout/add');
           }}
         />
         <Pressable

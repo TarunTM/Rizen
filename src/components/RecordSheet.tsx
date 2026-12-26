@@ -67,7 +67,7 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
     if (closing) return;
     startWorkout();
     onClose();
-    router.push('/workout');
+    router.navigate('/workout');
   };
 
   const choosePlan = () => {

@@ -67,7 +67,7 @@ export default function BasicsStep() {
       nameField.current?.focus();
       return;
     }
-    router.push({ pathname: '/plan/[id]/edit/exercises', params: { id: planId } });
+    router.navigate({ pathname: '/plan/[id]/edit/exercises', params: { id: planId } });
   };
 
   return (

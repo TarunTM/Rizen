@@ -32,7 +32,7 @@ export default function ProfileScreen() {
   const [chosen, setChosen] = useState<BadgeStatus | null>(null);
 
   const mine = badges.filter(({ unlockedAt }) => unlockedAt !== null).length;
-  const openSettings = () => router.push('/settings');
+  const openSettings = () => router.navigate('/settings');
 
   return (
     <Screen contentStyle={styles.content}>
@@ -94,7 +94,7 @@ export default function ProfileScreen() {
               <Pressable
                 role="button"
                 aria-label="View all PRs"
-                onPress={() => router.push('/records')}
+                onPress={() => router.navigate('/records')}
                 style={({ pressed }) => [styles.link, pressed && styles.pressed]}
               >
                 <AppText variant="chip" color="textSecondary">
@@ -106,7 +106,7 @@ export default function ProfileScreen() {
         >
           <BestSets
             bestSets={bestSets.slice(0, BEST_SETS_SHOWN)}
-            onOpen={(id) => router.push(`/history/${id}`)}
+            onOpen={(id) => router.navigate(`/history/${id}`)}
           />
         </Section>
       ) : null}

@@ -75,7 +75,7 @@ export default function PlanScreen() {
             day={day}
             next={plan.isCurrent && day.dayIndex === next}
             onOpenExercise={(exerciseId) =>
-              router.push({ pathname: '/exercises/[id]', params: { id: exerciseId } })
+              router.navigate({ pathname: '/exercises/[id]', params: { id: exerciseId } })
             }
           />
         ))}

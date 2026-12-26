@@ -32,14 +32,14 @@ export default function ExercisesStep() {
 
   const open = useCallback(
     (exercise: Exercise) =>
-      router.push({
+      router.navigate({
         pathname: '/plan/[id]/edit/exercise/[exerciseId]',
         params: { id: planId, exerciseId: exercise.id },
       }),
     [router, planId],
   );
 
-  const next = () => router.push({ pathname: '/plan/[id]/edit/sets', params: { id: planId } });
+  const next = () => router.navigate({ pathname: '/plan/[id]/edit/sets', params: { id: planId } });
 
   return (
     <ExerciseListPage

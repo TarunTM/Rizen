@@ -101,7 +101,7 @@ export default function SettingsScreen() {
             <SettingsRow
               icon={Dumbbell}
               label="Workout history"
-              onPress={() => router.push('/history')}
+              onPress={() => router.navigate('/history')}
             />
           </View>
         </Section>
@@ -111,7 +111,7 @@ export default function SettingsScreen() {
             <SettingsRow
               icon={Palette}
               label="See the components"
-              onPress={() => router.push('/gallery')}
+              onPress={() => router.navigate('/gallery')}
             />
           </Section>
         ) : null}

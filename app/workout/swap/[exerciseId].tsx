@@ -31,7 +31,7 @@ export default function SwapExerciseScreen() {
   );
 
   const open = useCallback(
-    ({ id }: Exercise) => router.push({ pathname: '/exercises/[id]', params: { id } }),
+    ({ id }: Exercise) => router.navigate({ pathname: '/exercises/[id]', params: { id } }),
     [router],
   );
 

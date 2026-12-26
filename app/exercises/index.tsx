@@ -10,7 +10,7 @@ export default function ExercisesScreen() {
 
   const open = useCallback(
     (exercise: Exercise) =>
-      router.push({ pathname: '/exercises/[id]', params: { id: exercise.id } }),
+      router.navigate({ pathname: '/exercises/[id]', params: { id: exercise.id } }),
     [router],
   );
 

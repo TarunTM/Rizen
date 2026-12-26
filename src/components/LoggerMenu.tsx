@@ -105,7 +105,7 @@ export function LoggerMenu({ session, exerciseId, open, onClose }: LoggerMenuPro
         icon={BookOpen}
         onPress={() => {
           onClose();
-          router.push({ pathname: '/exercises/[id]', params: { id } });
+          router.navigate({ pathname: '/exercises/[id]', params: { id } });
         }}
       />
       <SheetRow
@@ -119,7 +119,7 @@ export function LoggerMenu({ session, exerciseId, open, onClose }: LoggerMenuPro
         icon={ArrowLeftRight}
         onPress={() => {
           onClose();
-          router.push({ pathname: '/workout/swap/[exerciseId]', params: { exerciseId: id } });
+          router.navigate({ pathname: '/workout/swap/[exerciseId]', params: { exerciseId: id } });
         }}
       />
       <SheetRow

@@ -58,7 +58,7 @@ export default function HomeScreen() {
   return (
     <Screen>
       <HomeHeader
-        onSearch={() => router.push('/exercises')}
+        onSearch={() => router.navigate('/exercises')}
         onReminders={() => setSheet('reminders')}
         bellDot={canAsk}
       />
@@ -83,7 +83,7 @@ export default function HomeScreen() {
               ? `Your new rest days start ${formatComingDay(newRestDaysFrom, today.today)}.`
               : undefined
           }
-          onPress={() => router.push('/history')}
+          onPress={() => router.navigate('/history')}
         />
       </View>
 
@@ -105,7 +105,7 @@ export default function HomeScreen() {
           <LastWorkoutCard
             {...last}
             today={today.today}
-            onPress={() => router.push(`/history/${last.workout.id}`)}
+            onPress={() => router.navigate(`/history/${last.workout.id}`)}
           />
         </Section>
       ) : null}
@@ -115,7 +115,7 @@ export default function HomeScreen() {
           <RecentRecords
             records={records}
             today={today.today}
-            onOpen={(id) => router.push(`/history/${id}`)}
+            onOpen={(id) => router.navigate(`/history/${id}`)}
           />
         </Section>
       ) : null}
