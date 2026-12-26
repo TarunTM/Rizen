@@ -37,10 +37,11 @@ export function WeekStrip({ week: { done, goal, days }, onPress }: WeekStripProp
 
 type Look = { icon?: LucideIcon; iconColor?: ColorToken; fill?: ColorToken; line?: ColorToken };
 
+// The brand colour, as in Figma: showing up is what Rizen is about.
 const LOOKS: Record<WeekDay['state'], Look> = {
-  trained: { icon: Check, iconColor: 'onPrimary', fill: 'progress' },
+  trained: { icon: Check, iconColor: 'onPrimary', fill: 'primary' },
   // Done, but on another day
-  'made up': { icon: Check, iconColor: 'progress', line: 'progress' },
+  'made up': { icon: Check, iconColor: 'primary', line: 'primary' },
   rest: { icon: Moon, iconColor: 'textSecondary', fill: 'surface2' },
   frozen: { icon: Snowflake, iconColor: 'info', fill: 'infoFaint' },
   // Moved: you can still do it on your next rest day.
@@ -106,7 +107,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
   },
   today: {
-    backgroundColor: colors.text,
+    backgroundColor: colors.primary,
   },
   circle: {
     width: CIRCLE_SIZE,

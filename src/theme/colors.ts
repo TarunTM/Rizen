@@ -14,7 +14,10 @@ export const colors = {
   /** Fainter line, above the bar that holds the main button */
   borderFaint: '#1A2130',
 
-  /** Lime: only for what you should do now. The main button, and the set you tick next. */
+  /**
+   * Lime: only for what you should do now. The main button, and the set you tick next. One
+   * exception: the days you trained at the top of Home.
+   */
   primary: '#C8FF3D',
   /** Text and icons on lime, white or `progress` */
   onPrimary: '#0B0F1A',

@@ -11,7 +11,7 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | surface2 | #1F2638 | Fields inside a card, empty progress tracks |
 | border | #2A3142 | Lines around cards and fields, dividers |
 | borderFaint | #1A2130 | Line above the bar with the main button |
-| primary (lime) | #C8FF3D | Only what to do now: main button, "Next" on the keypad, "Resume", the set to tick next |
+| primary (lime) | #C8FF3D | Only what to do now: main button, "Next" on the keypad, "Resume", the set to tick next. And the week strip on Home |
 | progress (dawn) | #A9B8F5 | Progress and what you did: rings, bars, charts, ticked sets, days you trained. 35% as a line, 14% behind text |
 | secondary (purple) | #7C5CFF | Rank, XP accents |
 | flame | #FF6B35 | Streak, rest timer |
@@ -31,6 +31,7 @@ Text on lime: #0B0F1A.
 
 **One colour, one meaning (Tarun, 27 Dec 2026).** Lime was on everything, so no button stood out. Now:
 - Lime = do this now. One lime button on a page; the others are secondary or outlined.
+  One exception: the ticks and the dot of the week strip on Home, because showing up is the brand.
 - Dawn = progress and what you did. White = selected, active, or text you can tap.
 - Flame = streak and rest timer. Amber = first place. Blue = streak freezes.
 - Personal records are neutral: "PR" in white on surface2.
@@ -112,18 +113,21 @@ badges in Figma, the other three follow the same recipe with our own colours.
 - **Keypad:** keys 52 high on surface2, radius 12. + and − in white text, "Next" as a lime key
 - **Rest bar:** surface, flame line on top that gets shorter, big numbers, two buttons of 48
 - **Number cards (summary):** two in a row, small grey name above a white stat.
-- **Streak (Home):** flame in a circle of 32 (flame at 16%), number in stat, freezes in blue. Without a
+- **Streak (Home):** flame in a circle of 32 (flame at 16%), number in stat. Without a
   streak the flame is grey, next to "Best 33".
+- **Streak sheet:** opens from the streak on Home. Now and Best, then a card with the freezes you have left:
+  a circle of 32 for each of the 2, blue if you have it, grey if not. Home itself doesn't count freezes.
 - **Week strip (Home):** on the background, right below your name and streak, as on the Stats page in
   Figma. 7 columns of 38, Monday first: letter (14 / 700, grey), then a circle of 28. Today = white letter
-  with a white dot of 5 above it. Workout done = dawn with a dark check, made up on a rest day =
-  dawn outline with a check, rest = moon on surface2, freeze = blue snowflake, moved to the next rest day =
+  with a lime dot of 5 above it. Workout done = lime with a dark check, made up on a rest day =
+  lime outline with a check, rest = moon on surface2, freeze = blue snowflake, moved to the next rest day =
   arrow, still to come = outline, missed = only a small dot. Opens History.
 - **Bar chart (Steps):** bars 24 wide, rounded 4 at the top, on one thin line. One dawn bar, the others in
   chartMuted. The number of that bar is written above the chart, tap another bar to see its own.
 - **Calendar:** 7 columns of at least 48. Day with a workout = dawn circle of 36, today = white outline
 - **XP card (summary):** "+325 XP" as a dawn title in the centre, below it one line for each reason
-- **Level card (Home):** below the week strip. Ring of 72 with LEVEL and the number, the name of
+- **Level card (Home):** below the week strip. Ring of 72 with the number exactly in
+  the middle and LEVEL (6 / 700) right above it. 6 between name, XP and bar. The name of
   your rank, XP bar, and the emblem of the rank (84 with its empty edges). Before the first workout:
   "Do a workout to unlock your rank" and a faint Iron emblem with a lock. Opens "XP and Ranks".
 - **Rank emblem:** the six pictures from Figma in `assets/ranks/`. Not reached = 35 %, with a lock.

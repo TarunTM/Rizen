@@ -61,6 +61,8 @@ export const typography = {
   },
   /** Smallest text: tags, column names, bottom navigation */
   tag: { fontFamily: fonts.bold, fontSize: 10, lineHeight: 12 },
+  /** Only for LEVEL inside the ring, where the number says enough without it */
+  ringLabel: { fontFamily: fonts.bold, fontSize: 6, lineHeight: 7, letterSpacing: 0.06 },
 } as const satisfies Record<string, TextStyle>;
 
 export type TextVariant = keyof typeof typography;

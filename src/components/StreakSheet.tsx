@@ -1,16 +1,16 @@
-import type { LucideIcon } from 'lucide-react-native';
 import CalendarCheck from 'lucide-react-native/icons/calendar-check';
 import Snowflake from 'lucide-react-native/icons/snowflake';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { Card } from '@/components/Card';
 import { Sheet } from '@/components/Sheet';
 import { StatGrid } from '@/components/StatGrid';
 import { formatComingDay, weekdayOf, type Day } from '@/lib/date';
 import { plural } from '@/lib/format';
 import { MAX_FREEZES, type Streak } from '@/lib/streak';
 import { WEEKDAYS } from '@/lib/week';
-import { colors, size, spacing } from '@/theme';
+import { colors, radius, size, spacing } from '@/theme';
 
 type StreakSheetProps = {
   open: boolean;
@@ -37,20 +37,18 @@ export function StreakSheet({ open, onClose, streak, today }: StreakSheetProps) 
             { label: 'Best', value: plural(best, 'day') },
           ]}
         />
-        <Rule
-          icon={CalendarCheck}
-          title="Missed a workout?"
-          text={
-            streak.open
-              ? describeOpen(streak.open, today)
-              : 'Do it on your next rest day, and both days count.'
-          }
-        />
-        <Rule
-          icon={Snowflake}
-          title={`Freezes: ${freezes} of ${MAX_FREEZES}`}
-          text="A full week on plan earns you one. It saves your streak when you miss a workout."
-        />
+        <Freezes left={freezes} />
+        <View style={styles.rule}>
+          <CalendarCheck size={size.iconMedium} color={colors.textSecondary} />
+          <View style={styles.text}>
+            <AppText variant="rowTitle">Missed a workout?</AppText>
+            <AppText color="textSecondary">
+              {streak.open
+                ? describeOpen(streak.open, today)
+                : 'Do it on your next rest day, and both days count.'}
+            </AppText>
+          </View>
+        </View>
       </View>
     </Sheet>
   );
@@ -61,25 +59,60 @@ function describeOpen({ missed, catchUp }: { missed: Day; catchUp: Day }, today:
   return `${WEEKDAYS[weekdayOf(missed)]} can still count. Train ${when}, and both days are in.`;
 }
 
-type RuleProps = { icon: LucideIcon; title: string; text: string };
-
-function Rule({ icon: Icon, title, text }: RuleProps) {
+/** How many you have left, and what they do. Only here: Home shows just the streak. */
+function Freezes({ left }: { left: number }) {
   return (
-    <View style={styles.rule}>
-      <Icon size={size.iconMedium} color={colors.info} />
-      <View style={styles.text}>
-        <AppText variant="rowTitle">{title}</AppText>
-        <AppText color="textSecondary">{text}</AppText>
+    <Card outlined>
+      <View style={styles.freezes}>
+        <AppText variant="cardTitle" style={styles.text}>
+          {left > 0 ? `${plural(left, 'streak freeze')} left` : 'No streak freezes right now'}
+        </AppText>
+        <View aria-hidden style={styles.flakes}>
+          {Array.from({ length: MAX_FREEZES }, (_, index) => (
+            <View key={index} style={[styles.flake, index < left && styles.flakeLeft]}>
+              <Snowflake
+                size={size.iconSmall}
+                color={index < left ? colors.info : colors.textTertiary}
+              />
+            </View>
+          ))}
+        </View>
       </View>
-    </View>
+      <AppText color="textSecondary">
+        Miss a workout, and a freeze saves your streak by itself. Every full week on plan earns you
+        one, up to {MAX_FREEZES}.
+      </AppText>
+    </Card>
   );
 }
+
+const FLAKE_SIZE = 32;
 
 const styles = StyleSheet.create({
   content: {
     gap: spacing.ml,
     paddingTop: spacing.xs,
     paddingBottom: spacing.sm,
+  },
+  freezes: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.ms,
+  },
+  flakes: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  flake: {
+    width: FLAKE_SIZE,
+    height: FLAKE_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.full,
+    backgroundColor: colors.surface2,
+  },
+  flakeLeft: {
+    backgroundColor: colors.infoFaint,
   },
   rule: {
     flexDirection: 'row',

@@ -1,4 +1,3 @@
-import Snowflake from 'lucide-react-native/icons/snowflake';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
@@ -6,23 +5,23 @@ import { Pressable } from '@/components/Pressable';
 import { FlameIcon } from '@/components/SolidIcons';
 import { plural } from '@/lib/format';
 import type { Streak } from '@/lib/streak';
-import { colors, radius, size, spacing } from '@/theme';
+import { colors, radius, size } from '@/theme';
 
 type StreakBadgeProps = {
-  streak: Pick<Streak, 'current' | 'best' | 'freezes'>;
-  /** Shows what the numbers mean */
+  streak: Pick<Streak, 'current' | 'best'>;
+  /** Shows what the number means, and your freezes */
   onPress: () => void;
 };
 
-/** Days on plan in a row, and the freezes that protect them. Without a streak: your best one. */
-export function StreakBadge({ streak: { current, best, freezes }, onPress }: StreakBadgeProps) {
+/** Days on plan in a row. Without a streak: your best one. */
+export function StreakBadge({ streak: { current, best }, onPress }: StreakBadgeProps) {
   const active = current > 0;
   const flame = active ? colors.flame : colors.textTertiary;
 
   return (
     <Pressable
       role="button"
-      aria-label={`Streak: ${plural(current, 'day')}. Best: ${best}. ${plural(freezes, 'freeze')}.`}
+      aria-label={`Streak: ${plural(current, 'day')}. Best: ${best}. How it works.`}
       onPress={onPress}
       style={({ pressed }) => [styles.badge, pressed && styles.pressed]}
     >
@@ -36,14 +35,6 @@ export function StreakBadge({ streak: { current, best, freezes }, onPress }: Str
           Best {best}
         </AppText>
       )}
-      {freezes > 0 ? (
-        <View style={styles.freezes}>
-          <Snowflake size={size.iconTiny} color={colors.info} strokeWidth={2.5} />
-          <AppText variant="bodyStrong" color="info">
-            {freezes}
-          </AppText>
-        </View>
-      ) : null}
     </Pressable>
   );
 }
@@ -67,11 +58,6 @@ const styles = StyleSheet.create({
   },
   quiet: {
     backgroundColor: colors.surface,
-  },
-  freezes: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.xs,
   },
   pressed: {
     opacity: 0.7,

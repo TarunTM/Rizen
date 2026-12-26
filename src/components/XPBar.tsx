@@ -4,7 +4,6 @@ import { AppText } from '@/components/AppText';
 import { ProgressBar } from '@/components/ProgressBar';
 import { formatNumber } from '@/lib/format';
 import { toProgress } from '@/lib/progress';
-import { spacing } from '@/theme';
 
 type XPBarProps = {
   /** XP earned so far in this level */
@@ -44,11 +43,11 @@ export function XPBar({ xp, target }: XPBarProps) {
 
 const styles = StyleSheet.create({
   container: {
-    gap: spacing.sm,
+    gap: 6,
   },
   numbers: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    gap: spacing.xs,
+    gap: 5,
   },
 });

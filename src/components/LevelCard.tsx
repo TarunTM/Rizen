@@ -29,7 +29,12 @@ export function LevelCard({ lifetimeXp, rank, onPress }: LevelCardProps) {
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <ProgressRing value={xp} max={target} label={`Level ${level}`}>
-        <AppText variant="tag" color="textSecondary" maxFontSizeMultiplier={1.2}>
+        <AppText
+          variant="ringLabel"
+          color="textSecondary"
+          maxFontSizeMultiplier={1.2}
+          style={styles.level}
+        >
           LEVEL
         </AppText>
         <AppText variant="stat" maxFontSizeMultiplier={1.2}>
@@ -58,9 +63,14 @@ const styles = StyleSheet.create({
     borderRadius: radius.card,
     backgroundColor: colors.surface,
   },
+  level: {
+    // Together these take away its own height, so the number is in the middle of the ring.
+    marginTop: -4,
+    marginBottom: -3,
+  },
   main: {
     flex: 1,
-    gap: spacing.xs,
+    gap: 6,
   },
   rank: {
     // The picture has empty edges. They may reach into the space around it.
