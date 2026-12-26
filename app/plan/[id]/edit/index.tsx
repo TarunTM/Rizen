@@ -179,7 +179,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 const styles = StyleSheet.create({
   content: {
     gap: spacing.lg,
-    paddingTop: 28,
+    paddingTop: spacing.lg + spacing.xs,
     paddingBottom: spacing.lg,
     paddingHorizontal: screenPadding.page,
   },
@@ -201,6 +201,7 @@ const styles = StyleSheet.create({
   },
   weekdays: {
     flexDirection: 'row',
-    gap: 6,
+    // Seven in a row, so little space between them: each one stays wide enough for a thumb.
+    gap: spacing.xs,
   },
 });

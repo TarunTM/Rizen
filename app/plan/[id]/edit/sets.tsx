@@ -217,7 +217,7 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
   },
   content: {
-    gap: 14,
+    gap: spacing.ms,
     paddingTop: spacing.md,
     paddingBottom: spacing.md,
     paddingHorizontal: screenPadding.page,
