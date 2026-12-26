@@ -39,13 +39,11 @@ export const LoggerSetRow = memo(function LoggerSetRow({
 
   return (
     <View ref={ref} style={[styles.row, current && styles.current]}>
-      <AppText
-        variant="rowTitle"
-        color={done || current ? 'text' : 'textSecondary'}
-        style={styles.setColumn}
-      >
-        {number}
-      </AppText>
+      <View style={[styles.setColumn, styles.number]}>
+        <AppText variant="bodyStrong" color="textSecondary" maxFontSizeMultiplier={1.3}>
+          {number}
+        </AppText>
+      </View>
 
       <AppText
         variant="caption"
@@ -123,7 +121,7 @@ function NumberCell({ set, field, label, text, placeholder }: NumberCellProps) {
     >
       <View style={[styles.field, done && styles.fieldDone, editing && styles.fieldEditing]}>
         {/* The first key replaces a marked number, like selected text. */}
-        <View style={[styles.number, editing?.fresh && shown !== '' && styles.marked]}>
+        <View style={[styles.typed, editing?.fresh && shown !== '' && styles.marked]}>
           <AppText
             variant="cardTitle"
             color={shown === '' ? 'textTertiary' : done ? 'primary' : 'text'}
@@ -149,7 +147,7 @@ export function LoggerColumns() {
       <ColumnName style={styles.lastColumn}>LAST TIME</ColumnName>
       <ColumnName style={styles.weightColumn}>{units.toUpperCase()}</ColumnName>
       <ColumnName style={styles.repsColumn}>REPS</ColumnName>
-      <View style={styles.noCheck} />
+      <ColumnName style={styles.checkName}>OK</ColumnName>
     </View>
   );
 }
@@ -163,6 +161,7 @@ function ColumnName({ children, style }: { children: string; style: object }) {
 }
 
 const CHECK_SIZE = 32;
+const NUMBER_SIZE = 28;
 
 const styles = StyleSheet.create({
   columns: {
@@ -187,8 +186,15 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface2,
   },
   setColumn: {
-    width: 24,
-    textAlign: 'center',
+    width: NUMBER_SIZE,
+  },
+  /** On the row to do now, which has the same colour, only the number is left. */
+  number: {
+    height: NUMBER_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.full,
+    backgroundColor: colors.surface2,
   },
   lastColumn: {
     flex: 80,
@@ -208,8 +214,7 @@ const styles = StyleSheet.create({
     // The invisible frame around the check may reach the edge of the row.
     marginRight: -spacing.sm,
   },
-  /** Above the checks: as wide, without a name */
-  noCheck: {
+  checkName: {
     width: size.tapTarget - spacing.sm,
   },
   field: {
@@ -232,7 +237,7 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
     backgroundColor: colors.surface,
   },
-  number: {
+  typed: {
     paddingHorizontal: 3,
     borderRadius: 4,
   },
@@ -252,7 +257,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.full,
     borderWidth: size.outline,
-    borderColor: colors.border,
+    borderColor: colors.surface2,
+    backgroundColor: colors.surface2,
   },
   checkCurrent: {
     borderColor: colors.primary,

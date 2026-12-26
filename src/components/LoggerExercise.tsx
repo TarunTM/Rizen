@@ -137,10 +137,8 @@ export const LoggerExercise = memo(function LoggerExercise({
             pressed && styles.pressed,
           ]}
         >
-          <Plus size={size.iconTiny} color={colors.primary} strokeWidth={2.5} />
-          <AppText variant="chip" color="primary">
-            Add set
-          </AppText>
+          <Plus size={size.iconTiny} color={colors.text} strokeWidth={2.5} />
+          <AppText variant="bodyStrong">Add Set</AppText>
         </Pressable>
         {canRemoveSet(item) ? (
           <Pressable
@@ -150,8 +148,8 @@ export const LoggerExercise = memo(function LoggerExercise({
             style={({ pressed }) => [styles.action, pressed && styles.pressed]}
           >
             <Minus size={size.iconTiny} color={colors.textSecondary} strokeWidth={2.5} />
-            <AppText variant="chip" color="textSecondary">
-              Remove set
+            <AppText variant="bodyStrong" color="textSecondary">
+              Remove Set
             </AppText>
           </Pressable>
         ) : null}
@@ -210,15 +208,20 @@ const styles = StyleSheet.create({
   },
   actions: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: spacing.sm,
+    gap: spacing.sm,
+    padding: spacing.sm,
   },
   action: {
+    flex: 1,
     minHeight: size.tapTarget,
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: spacing.sm,
     paddingHorizontal: spacing.sm,
+    borderRadius: radius.option,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
   disabled: {
     opacity: 0.4,
