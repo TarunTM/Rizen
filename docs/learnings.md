@@ -74,6 +74,7 @@ Things learned while building. Claude Code adds a line after any surprise, bug o
 | 2026-12-26 | Saving workouts to the account goes one way for now. After a new phone or a reinstall they are on the server, but Rizen can't read them back yet. |
 | 2026-12-26 | Google sign-in crashes Expo Go as soon as its package is loaded, like Health Connect. `google.ts` first looks if its native half is there. |
 | 2026-12-26 | Demo Data has its own groups ("Iron Crew" and "Office Lifters") that only live in memory. To try Groups without a server, turn on Demo Data. |
+| 2026-12-28 | Demo Data also has a made-up account (`demo@rizen.app`), so you can't sign up while it is on. Log out there now leaves the demo and opens your own data. |
 | 2026-12-27 | A workout isn't sent to a group. It is saved once, and every group you are in counts it. So joining a second group shows your whole week right away, and nothing has to be sent again. |
 | 2026-12-27 | One accent colour on everything means nothing stands out. Lime was used for buttons, tabs, chips, progress, links and pictures, so the Start button got lost. Each colour now has one meaning (see design-system.md). Before using `primary`, ask: is this the one thing to do now? |
 | 2026-12-28 | The phone's own splash can only show one picture in the middle, and Expo Go shows its own page instead. So our splash is a normal view on top of Home (`Splash.tsx`). `imageWidth` in app.json and `RING_SIZE` there must stay the same, or the ring jumps. |

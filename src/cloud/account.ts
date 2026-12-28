@@ -3,7 +3,7 @@ import { create } from 'zustand';
 
 import { callServer, getSavedLogin, getServer, hasServer } from '@/cloud/client';
 import { askGoogle } from '@/cloud/google';
-import { isDemo } from '@/db/demoMode';
+import { isDemo, switchDemo } from '@/db/demoMode';
 import { getUser, updateUser } from '@/db/user';
 
 type Account = {
@@ -116,7 +116,8 @@ export async function confirmEmailCode(email: string, code: string, newPassword:
 
 /** Your workouts stay on this phone. */
 export async function signOut() {
-  if (isDemo) return;
+  // The demo's account isn't real. Out of it means: to your own data, where you can really log in.
+  if (isDemo) return switchDemo(false);
   // Only here: another phone stays signed in.
   const { error } = await getServer().auth.signOut({ scope: 'local' });
   if (error) throw error;
