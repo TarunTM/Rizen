@@ -7,11 +7,13 @@ Menus on these websites change now and then, so a name may be slightly different
 ## 1. The project
 1. Make a free account on [supabase.com](https://supabase.com), then **New project**. Pick a region close to
    you, for example Mumbai. Save the database password in your password manager; the app never needs it.
+   Leave the other options as they are: our SQL file sets its own access rules.
 2. Open **SQL Editor**, paste all of `supabase/1-tables-and-rules.sql`, and press **Run**.
    It should say "Success". Run it once only.
-3. Copy two values: the **Project URL**, and the **publishable key** (Project Settings → API Keys).
+3. Copy two values: the **Project URL** and the **publishable key**. Both are behind the **Connect** button at
+   the top of your project (the key is also in Settings → API Keys).
    Never use the *secret* key here: it skips all rules.
-4. In the Rizen folder, make a file called `.env.local`:
+4. In the Rizen folder, fill in the file `.env.local` (make it if it isn't there):
 
    ```
    EXPO_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
