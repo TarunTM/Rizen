@@ -58,7 +58,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [ ] Before the Play Store: declare the steps permission, and show the privacy policy when Health Connect asks for it
 
 ## Phase 6 — Auth, sync, basic Groups (~1.5–2 weeks)
-The tables and rules are in the Supabase project "Rizen" (28 Dec 2026), and tested there with SQL. Not yet tried from the phone.
+The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntvc` (28 Dec 2026), and tested there with SQL. Not yet tried from the phone.
 - [x] Sign-in with email + password: sign up, log in, new password, log out, delete account
 - [x] Sync: push local workouts → Supabase (local stays the source of truth)
 - [x] Groups: create, join with a code, invite, leave, remove a member, new code
