@@ -67,8 +67,9 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 - [x] Check-ins on workout finish; nudge on the Groups page (max 1/member/day)
 - [x] Row-Level Security rules
 - [x] Supabase project connected: `docs/supabase-setup.md` part 1
-- [ ] Email settings (Tarun, `docs/supabase-setup.md` part 2), then sign up on the phone
-- [ ] Google sign-in: the code is there, needs parts 3 and 4 and the installed app
+- [x] Sign-up page: name, email and password, or Google. Also works with the link Supabase emails
+- [ ] Turn off Confirm email for now (Tarun, `docs/supabase-setup.md` part 2)
+- [ ] Google sign-in: the app is ready, also in Expo Go. Needs the Google key (Tarun, part 3)
 - [ ] Nudge as a push notification: the code is there, needs part 5 and the installed app
 - [ ] Email service (SMTP), before the beta
 - [ ] Invite link (`rizenapp.in/join/<code>`): together with the website, in Phase 7

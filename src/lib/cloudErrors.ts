@@ -10,6 +10,12 @@ const TEXTS: Record<string, string> = {
   over_email_send_rate_limit: 'We just sent you an email. Wait a minute, then try again.',
   over_request_rate_limit: 'That was a lot of tries. Wait a few minutes, then try again.',
   email_address_not_authorized: 'Rizen can’t send emails to this address yet.',
+  email_not_confirmed: 'Your email isn’t confirmed yet. Open the link in it first.',
+  google_is_off: 'Google isn’t ready yet. Use your email for now.',
+  access_denied: 'Google didn’t sign you in. Try again, or use your email.',
+  flow_state_expired: 'That took a bit long. Try again.',
+  flow_state_not_found: 'That took a bit long. Try again.',
+  bad_code_verifier: 'Start and finish on the same phone. Try again.',
 
   wrong_code: 'We don’t know this code. Check it with the friend who sent it.',
   too_many_attempts: 'That was a lot of tries. Wait an hour, then try again.',
@@ -24,7 +30,11 @@ export function explainError(error: unknown): string {
   const { code, message } = (error ?? {}) as { code?: string; message?: string };
   const known = TEXTS[code ?? ''] ?? TEXTS[message ?? ''];
   if (known) return known;
-  if (isOffline(error)) return 'No connection. Check your internet, then try again.';
+  // The server answered, but it has a problem. Supabase gives that the same name as no answer.
+  const isServerProblem = ((error as { status?: number } | null)?.status ?? 0) >= 500;
+  if (isOffline(error) && !isServerProblem) {
+    return 'No connection. Check your internet, then try again.';
+  }
   return 'Something went wrong on our side. Try again in a moment.';
 }
 

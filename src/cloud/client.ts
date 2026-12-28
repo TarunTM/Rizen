@@ -24,9 +24,18 @@ export function getServer(): SupabaseClient {
       storageKey: LOGIN_KEY,
       autoRefreshToken: true,
       detectSessionInUrl: false,
+      // Coming back from the browser brings a code that is worth nothing outside this phone.
+      flowType: 'pkce',
     },
   });
   return client;
+}
+
+/** Is this way of signing in switched on in Supabase? Throws without a connection. */
+export async function hasProvider(name: 'google'): Promise<boolean> {
+  const answer = await fetch(`${url}/auth/v1/settings`, { headers: { apikey: key! } });
+  const { external } = (await answer.json()) as { external?: Record<string, boolean> };
+  return external?.[name] === true;
 }
 
 /** The login on this phone, also if it has to be renewed first. */

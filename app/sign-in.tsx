@@ -1,6 +1,7 @@
+import { useLocalSearchParams } from 'expo-router';
 import Eye from 'lucide-react-native/icons/eye';
 import EyeOff from 'lucide-react-native/icons/eye-off';
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Image,
@@ -20,6 +21,7 @@ import { Pressable } from '@/components/Pressable';
 import { TextField } from '@/components/TextField';
 import {
   confirmEmailCode,
+  finishInApp,
   logIn,
   logInWithGoogle,
   sendPasswordCode,
@@ -29,15 +31,16 @@ import {
   useAccount,
 } from '@/cloud/account';
 import { hasServer } from '@/cloud/client';
-import { hasGoogle } from '@/cloud/google';
 import { openOwnData, useOwnData } from '@/cloud/ownData';
 import { switchDemo } from '@/db/demoMode';
+import { getUser } from '@/db/user';
 import { useBackButton } from '@/hooks/useBackButton';
 import { explainError } from '@/lib/cloudErrors';
 import { colors, radius, screenPadding, size, spacing } from '@/theme';
 
 /**
- * - `sign up code`: we sent a code to a new address
+ * - `sign up code`: we sent an email to a new address. Supabase puts a link in it, or a code if we
+ *   change its text (that needs our own email service). So both work.
  * - `password code`: the same, and you pick a new password with it
  */
 type Step = 'log in' | 'sign up' | 'forgot' | 'sign up code' | 'password code';
@@ -56,8 +59,8 @@ const TEXTS: Record<Step, { title: string; text: string; button: string }> = {
   },
   'sign up code': {
     title: 'Check your email',
-    text: 'Type the code we sent to',
-    button: 'Confirm',
+    text: 'Open the link we sent to',
+    button: 'I opened the link',
   },
   'password code': {
     title: 'Check your email',
@@ -156,6 +159,11 @@ function Problem({ text }: { text: string | null }) {
 
 function SignInForm() {
   const [step, setStep] = useState<Step>('log in');
+  // Did you use Rizen on this phone before there were accounts? Then we know it.
+  const [name, setName] = useState(() => {
+    const user = getUser();
+    return (user.accountId === null && user.name) || '';
+  });
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
@@ -193,30 +201,48 @@ function SignInForm() {
     try {
       await task();
     } catch (reason) {
-      if ((reason as { code?: string })?.code === 'email_not_confirmed') go('sign up code');
+      const unconfirmed = (reason as { code?: string })?.code === 'email_not_confirmed';
+      if (unconfirmed && step === 'log in') go('sign up code');
       else setError(explainError(reason));
     } finally {
       setBusy(false);
     }
   };
 
+  // Back from the browser
+  const { code: loginCode, error_code: problem } = useLocalSearchParams<{
+    code?: string;
+    error_code?: string;
+  }>();
+  useEffect(() => {
+    if (!loginCode && !problem) return;
+    setBusy(true);
+    (loginCode ? finishInApp(loginCode) : Promise.reject({ code: problem }))
+      .catch((reason: unknown) => setError(explainError(reason)))
+      .finally(() => setBusy(false));
+  }, [loginCode, problem]);
+
   const submit = () => {
     const address = email.trim();
+    if (step === 'sign up' && name.trim() === '') return setError('Type your name first.');
     if (!/^\S+@\S+\.\S+$/.test(address)) return setError('Type your email address first.');
     if (withPassword && newPassword && password.length < MIN_PASSWORD) {
       return setError(`Pick a password of at least ${MIN_PASSWORD} characters.`);
     }
     if (step === 'log in' && password === '') return setError('Type your password first.');
-    if (withCode && code.trim() === '') return setError('Type the code from the email first.');
+    if (step === 'password code' && code.trim() === '') return setError('Type the code from the email first.');
 
     run(async () => {
       if (step === 'log in') await logIn(address, password);
       else if (step === 'sign up') {
-        if (!(await signUp(address, password))) return go('sign up code');
+        if (!(await signUp(name.trim(), address, password))) return go('sign up code');
       } else if (step === 'forgot') {
         await sendPasswordCode(address);
         setPassword('');
         return go('password code');
+      } else if (step === 'sign up code' && code.trim() === '') {
+        // They opened the link, maybe on a computer. Then the password lets them in here.
+        await logIn(address, password);
       } else {
         await confirmEmailCode(address, code.trim(), step === 'password code' ? password : null);
       }
@@ -231,23 +257,28 @@ function SignInForm() {
       setSentAgain(true);
     });
 
-  const google = () => {
-    if (!hasGoogle) {
-      setError('Google works in the installed app, not here. Use your email for now.');
-      return;
-    }
-    run(async () => {
-      await logInWithGoogle();
-    });
-  };
+  const google = () => run(logInWithGoogle);
 
   return (
     <>
       <Heading title={title} text={withCode ? `${text} ${email.trim()}` : text} />
 
       <View style={styles.form}>
+        {step === 'sign up' ? (
+          <Field label="Name">
+            <TextField
+              label="Name"
+              placeholder="What should we call you?"
+              value={name}
+              onChangeText={setName}
+              autoCapitalize="words"
+              autoComplete="name"
+              maxLength={30}
+            />
+          </Field>
+        ) : null}
         {withCode ? (
-          <Field label="Code">
+          <Field label={step === 'sign up code' ? 'Is there a code in it? Type it here' : 'Code'}>
             <TextField
               label="Code from the email"
               placeholder="From your email"
@@ -256,7 +287,7 @@ function SignInForm() {
               inputMode="numeric"
               autoComplete="one-time-code"
               maxLength={10}
-              autoFocus
+              autoFocus={step === 'password code'}
             />
           </Field>
         ) : (
@@ -314,7 +345,12 @@ function SignInForm() {
         ) : null}
 
         <Problem text={error} />
-        <Button label={busy ? 'One moment…' : button} disabled={busy} flat onPress={submit} />
+        <Button
+          label={busy ? 'One moment…' : step === 'sign up code' && code ? 'Confirm' : button}
+          disabled={busy}
+          flat
+          onPress={submit}
+        />
       </View>
 
       {step === 'log in' || step === 'sign up' ? (
@@ -329,33 +365,31 @@ function SignInForm() {
             />
           </View>
 
-          {hasGoogle || __DEV__ ? (
-            <>
-              <View style={styles.or}>
-                <View style={styles.line} />
-                <AppText color="textSecondary">OR</AppText>
-                <View style={styles.line} />
-              </View>
-              <Pressable
-                role="button"
-                disabled={busy}
-                onPress={google}
-                style={({ pressed }) => [styles.google, pressed && styles.pressed]}
-              >
-                <GoogleIcon size={size.iconSmall} />
-                <AppText variant="rowTitle">Continue with Google</AppText>
-              </Pressable>
-            </>
-          ) : null}
+          <View style={styles.or}>
+            <View style={styles.line} />
+            <AppText color="textSecondary">OR</AppText>
+            <View style={styles.line} />
+          </View>
+          <Pressable
+            role="button"
+            disabled={busy}
+            onPress={google}
+            style={({ pressed }) => [styles.google, pressed && styles.pressed]}
+          >
+            <GoogleIcon size={size.iconSmall} />
+            <AppText variant="rowTitle">
+              {step === 'sign up' ? 'Sign up with Google' : 'Continue with Google'}
+            </AppText>
+          </Pressable>
         </>
       ) : (
         <>
           {sentAgain ? (
             <AppText role="alert" color="textSecondary" style={styles.centre}>
-              We sent a new code.
+              We sent a new email.
             </AppText>
           ) : withCode ? (
-            <LinkButton label="Send a new code" onPress={sendAgain} />
+            <LinkButton label="Send a new email" onPress={sendAgain} />
           ) : null}
           <LinkButton label="Back to log in" onPress={() => go('log in')} />
         </>

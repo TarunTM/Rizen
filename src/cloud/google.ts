@@ -4,8 +4,11 @@ type Google = typeof import('@react-native-google-signin/google-signin');
 
 const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
 
-/** Not in Expo Go: Google only answers an app it knows. Loading the package there would crash. */
-export const hasGoogle = Boolean(webClientId) && TurboModuleRegistry.get('RNGoogleSignin') !== null;
+/**
+ * Android's own list of Google accounts. Not in Expo Go: Google only answers an app it knows, and
+ * loading the package there would crash. Without it, account.ts uses the browser.
+ */
+export const hasGoogleList = Boolean(webClientId) && TurboModuleRegistry.get('RNGoogleSignin') !== null;
 
 /** Lets you pick a Google account. Null if you closed the choice. */
 export async function askGoogle(): Promise<string | null> {

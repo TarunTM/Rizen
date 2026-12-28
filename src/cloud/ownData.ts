@@ -2,11 +2,11 @@ import { create } from 'zustand';
 
 import { useAccount } from '@/cloud/account';
 import { receiveAll } from '@/cloud/sync';
-import { forgetSynced, hasUnsent } from '@/cloud/synced';
+import { forgetSynced, hasUnsent, readSynced } from '@/cloud/synced';
 import { removeOwnData } from '@/db/accountData';
 import { isDemo } from '@/db/demoMode';
 import { markAllUnsent, sendToAccount } from '@/db/sending';
-import { getUser } from '@/db/user';
+import { getUser, updateUser } from '@/db/user';
 import { forgetSession, useSession } from '@/stores/session';
 import { restoreUnits } from '@/stores/units';
 
@@ -51,7 +51,11 @@ async function open(userId: string, replace: boolean) {
   show('loading');
   try {
     await receiveAll(userId);
-    if (useAccount.getState().userId !== userId) return;
+    const account = useAccount.getState();
+    if (account.userId !== userId) return;
+    // A new account: the name you just signed up with counts, not one from before.
+    const isNew = readSynced(userId).parts.profile === undefined;
+    if (account.name && (isNew || !getUser().name)) updateUser({ name: account.name });
     sendToAccount(userId);
     show('ready');
   } catch (error) {

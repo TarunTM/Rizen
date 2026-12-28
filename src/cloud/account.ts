@@ -1,21 +1,29 @@
 import type { Session } from '@supabase/supabase-js';
+import * as Linking from 'expo-linking';
 import { create } from 'zustand';
 
-import { callServer, getSavedLogin, getServer, hasServer } from '@/cloud/client';
-import { askGoogle } from '@/cloud/google';
+import { callServer, getSavedLogin, getServer, hasProvider, hasServer } from '@/cloud/client';
+import { askGoogle, hasGoogleList } from '@/cloud/google';
 import { isDemo, switchDemo } from '@/db/demoMode';
-import { getUser, updateUser } from '@/db/user';
 
 type Account = {
   /** `unknown` for a moment at the start */
   status: 'unknown' | 'signed out' | 'signed in';
   userId: string | null;
   email: string | null;
+  /** What you typed when you signed up, or what Google calls you */
+  name: string | null;
   /** Supabase renews a login every hour. A new time here also means: the server is there again. */
   validUntil: number | null;
 };
 
-const SIGNED_OUT: Account = { status: 'signed out', userId: null, email: null, validUntil: null };
+const SIGNED_OUT: Account = {
+  status: 'signed out',
+  userId: null,
+  email: null,
+  name: null,
+  validUntil: null,
+};
 
 /** Your account. The app opens once you are signed in: see useAppLock.ts. */
 export const useAccount = create<Account>(() => ({ ...SIGNED_OUT, status: 'unknown' }));
@@ -26,15 +34,12 @@ function show(session: Session | null) {
     return;
   }
   const { id, email, user_metadata: details } = session.user;
-  // Google knows your name. One you typed yourself stays.
   const name: unknown = details?.full_name;
-  if (typeof name === 'string' && name.trim() && !getUser().name) {
-    updateUser({ name: name.trim().slice(0, 30) });
-  }
   useAccount.setState({
     status: 'signed in',
     userId: id,
     email: email ?? null,
+    name: (typeof name === 'string' && name.trim().slice(0, 30)) || null,
     validUntil: session.expires_at ?? null,
   });
 }
@@ -44,7 +49,7 @@ export function watchAccount(): () => void {
   if (isDemo || !hasServer) {
     useAccount.setState(
       isDemo
-        ? { status: 'signed in', userId: 'you', email: 'demo@rizen.app', validUntil: null }
+        ? { ...SIGNED_OUT, status: 'signed in', userId: 'you', email: 'demo@rizen.app' }
         : SIGNED_OUT,
     );
     return () => {};
@@ -74,22 +79,53 @@ export async function logIn(email: string, password: string) {
   if (error) throw error;
 }
 
-/** True if you are in. False if there is a code in your email that you have to type first. */
-export async function signUp(email: string, password: string): Promise<boolean> {
-  const { data, error } = await getServer().auth.signUp({ email, password });
+/** Where the browser and our emails lead back to: the sign-in page of this app */
+const getReturnAddress = () => Linking.createURL('sign-in');
+
+/** True if you are in. False if you have to open the link in your email first. */
+export async function signUp(name: string, email: string, password: string): Promise<boolean> {
+  const { data, error } = await getServer().auth.signUp({
+    email,
+    password,
+    options: { data: { full_name: name }, emailRedirectTo: getReturnAddress() },
+  });
   if (error) throw error;
   // Supabase doesn't say it if there is an account already, but this list is empty then.
   if (data.user?.identities?.length === 0) throw { code: 'user_already_exists' };
   return data.session !== null;
 }
 
-/** True if you are in, false if you changed your mind. */
-export async function logInWithGoogle(): Promise<boolean> {
-  const token = await askGoogle();
-  if (!token) return false;
-  const { error } = await getServer().auth.signInWithIdToken({ provider: 'google', token });
+/** For a new account too: Google and Supabase don't make a difference. */
+export async function logInWithGoogle() {
+  if (hasGoogleList) {
+    const token = await askGoogle();
+    // You changed your mind.
+    if (!token) return;
+    const { error } = await getServer().auth.signInWithIdToken({ provider: 'google', token });
+    if (error) throw error;
+    return;
+  }
+
+  // Or the browser would show you a page full of code.
+  if (!(await hasProvider('google'))) throw { message: 'google_is_off' };
+  const { data, error } = await getServer().auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: getReturnAddress(),
+      skipBrowserRedirect: true,
+      // Else it takes the account of last time, and you can't pick another one.
+      queryParams: { prompt: 'select_account' },
+    },
+  });
   if (error) throw error;
-  return true;
+  // It comes back to the sign-in page with a code, for finishInApp().
+  await Linking.openURL(data.url);
+}
+
+/** You are back from the browser: the code in the address is your login. */
+export async function finishInApp(code: string) {
+  const { error } = await getServer().auth.exchangeCodeForSession(code);
+  if (error) throw error;
 }
 
 export async function sendPasswordCode(email: string) {
@@ -98,7 +134,11 @@ export async function sendPasswordCode(email: string) {
 }
 
 export async function sendSignUpCode(email: string) {
-  const { error } = await getServer().auth.resend({ type: 'signup', email });
+  const { error } = await getServer().auth.resend({
+    type: 'signup',
+    email,
+    options: { emailRedirectTo: getReturnAddress() },
+  });
   if (error) throw error;
 }
 
