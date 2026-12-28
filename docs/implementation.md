@@ -51,6 +51,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] Daily weight on Home: log per day, 7-day average, 30-day line
 - [x] Daily steps on Home: typed in by hand, 7-day bars, goal in Settings
 - [x] Ranks on the level card, Profile and summary; "XP and Ranks" page that explains it
+- [x] Splash screen from Figma, then straight to Home; not in the middle of a workout
 - [x] Steps counted by the phone (Health Connect, `react-native-health-connect` 5.2): code, tried with a stand-in
 - [ ] A test build of Rizen on the phone, and real steps in it (Expo Go can't read Health Connect)
   - Build it in Expo's cloud: `npx eas-cli@latest build -p android -e preview`

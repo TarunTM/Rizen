@@ -165,3 +165,7 @@ badges in Figma, the other three follow the same recipe with our own colours.
   line below it. Opens a sheet or a page.
 - **Switch:** 48 × 28, dawn with a dark dot when on. The whole row can be tapped.
 - **Bottom nav:** 5 tabs; Record in the centre; active = white icon and label
+- **Splash:** ring of 169 with its centre at 37 % of the height, RIZEN and "Rise. Focus. Become." below it
+  (`assets/splash-name.png`), a line of 150, a soft lime light in the corner, three dots at 116 and the version at
+  47 from the bottom. The ring rises from the middle in 0.5 s, all of it takes 1.5 s, tap to skip. If the phone has
+  animations switched off, nothing moves.

@@ -10,6 +10,7 @@ import * as SystemUI from 'expo-system-ui';
 import { useEffect } from 'react';
 
 import { DatabaseError } from '@/components/DatabaseError';
+import { Splash } from '@/components/Splash';
 import { useDatabaseSetup } from '@/db/useDatabaseSetup';
 import { useCloud } from '@/hooks/useCloud';
 import { useReminders } from '@/hooks/useReminders';
@@ -65,11 +66,14 @@ export default function RootLayout() {
       {database.status === 'failed' ? (
         <DatabaseError onRetry={database.retry} />
       ) : (
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-          <Stack.Protected guard={__DEV__}>
-            <Stack.Screen name="gallery" />
-          </Stack.Protected>
-        </Stack>
+        <>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+            <Stack.Protected guard={__DEV__}>
+              <Stack.Screen name="gallery" />
+            </Stack.Protected>
+          </Stack>
+          <Splash />
+        </>
       )}
     </ThemeProvider>
   );
