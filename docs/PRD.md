@@ -35,8 +35,9 @@ Strong, Hevy and JEFIT track workouts well, but none build a behavioural reinfor
 Rules: Home never shows other people. Groups never shows your detailed stats. Profile never shows "today". The current streak appears only on Home.
 
 ## 5. Onboarding (target: first workout within 90 s)
-1. No sign-in needed. An account (Google, or email + password) is only for groups and to save your
-   workouts, and you can make one at any time. No phone OTP: every SMS costs money.
+1. Log in or sign up first (Google, or email + password). Your account holds everything you have in
+   Rizen. After that the app also opens without a connection. No phone OTP: every SMS costs money.
+   (Until 28 Dec 2026 an account was optional. The onboarding around it is still to be designed.)
 2. Goal: Strength / Hypertrophy / Endurance / General
 3. Experience: Beginner / Inconsistent / Regular
 4. Days per week (2–6) and rest days

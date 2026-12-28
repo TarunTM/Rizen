@@ -7,6 +7,8 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useAccount } from '@/cloud/account';
 import { AccountSheet } from '@/components/AccountSheet';
 import { AppText } from '@/components/AppText';
+import { Button } from '@/components/Button';
+import { LogOutSheet } from '@/components/LogOutSheet';
 import { Page } from '@/components/Page';
 import { ProfileRow } from '@/components/ProfileRow';
 import { ReminderSheet } from '@/components/ReminderSheet';
@@ -44,9 +46,11 @@ export default function SettingsScreen() {
   const refresh = useCallback(() => setSettings(readSettings()), []);
   // You may come back with a new name, or another plan.
   useFocusEffect(refresh);
-  const [sheet, setSheet] = useState<'goal' | 'steps' | 'units' | 'reminders' | 'account' | null>(null);
+  const [sheet, setSheet] = useState<
+    'goal' | 'steps' | 'units' | 'reminders' | 'account' | 'log out' | null
+  >(null);
   const units = useUnits();
-  const { status, email } = useAccount();
+  const email = useAccount((account) => account.email);
   const canNotify = useNotificationAccess((state) => state.access === 'allowed');
 
   const { name, xp, weeklyGoal, reminderTime, nudges, stepGoal } = user;
@@ -115,14 +119,20 @@ export default function SettingsScreen() {
               value={reminders}
               onPress={() => setSheet('reminders')}
             />
+          </View>
+        </Section>
+
+        <Section title="Account">
+          <View>
             <SettingsRow
               icon={PersonIcon}
-              label="Account"
-              value={status === 'signed in' ? (email ?? 'Logged in') : 'Log in'}
-              onPress={() =>
-                status === 'signed in' ? setSheet('account') : router.navigate('/sign-in')
-              }
+              label="Email"
+              value={email ?? undefined}
+              onPress={() => setSheet('account')}
             />
+          </View>
+          <View style={styles.logOut}>
+            <Button label="Log out" variant="secondary" onPress={() => setSheet('log out')} />
           </View>
         </Section>
 
@@ -215,6 +225,7 @@ export default function SettingsScreen() {
 
       <ReminderSheet open={sheet === 'reminders'} onClose={closeSheet} />
       <AccountSheet open={sheet === 'account'} email={email} onClose={closeSheet} />
+      <LogOutSheet open={sheet === 'log out'} onClose={closeSheet} />
     </Page>
   );
 }
@@ -239,5 +250,8 @@ const styles = StyleSheet.create({
   },
   section: {
     gap: spacing.sm,
+  },
+  logOut: {
+    paddingTop: spacing.sm,
   },
 });

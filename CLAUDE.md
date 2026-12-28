@@ -37,8 +37,10 @@ Bottom tabs: **Home · Plans · Record (centre) · Groups · Profile**
 ## Folder structure
 ```
 app/                 # Expo Router screens
-  (tabs)/            # home, plans, record, groups, profile
-  workout/           # live logger, summary
+  sign-in.tsx        # comes first: nothing else opens without an account
+  (app)/             # everything behind the login
+    (tabs)/          # home, plans, record, groups, profile
+    workout/         # live logger, summary
 src/
   theme/             # colors.ts, typography.ts, spacing.ts
   components/        # shared UI (Button, Card, ProgressRing, XPBar, Chip…)

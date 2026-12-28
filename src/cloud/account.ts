@@ -17,7 +17,7 @@ type Account = {
 
 const SIGNED_OUT: Account = { status: 'signed out', userId: null, email: null, validUntil: null };
 
-/** Your account. Without one everything works but groups. */
+/** Your account. The app opens once you are signed in: see useAppLock.ts. */
 export const useAccount = create<Account>(() => ({ ...SIGNED_OUT, status: 'unknown' }));
 
 function show(session: Session | null) {
@@ -114,7 +114,7 @@ export async function confirmEmailCode(email: string, code: string, newPassword:
   if (notChanged && notChanged.code !== 'same_password') throw notChanged;
 }
 
-/** Your workouts stay on this phone. */
+/** Your data stays on this phone, locked until you log in again. */
 export async function signOut() {
   // The demo's account isn't real. Out of it means: to your own data, where you can really log in.
   if (isDemo) return switchDemo(false);
@@ -123,10 +123,9 @@ export async function signOut() {
   if (error) throw error;
 }
 
-/** Removes everything the server has about you. Your workouts stay on this phone. */
+/** Removes everything the server has about you. AccountSheet also empties the phone. */
 export async function deleteAccount() {
-  if (isDemo) return;
+  if (isDemo) return switchDemo(false);
   await callServer('delete_account');
-  updateUser({ accountId: null });
   await getServer().auth.signOut({ scope: 'local' });
 }

@@ -150,7 +150,11 @@ function moveWorkouts(tx: Transaction, fromPlanId: string, toPlanId: string) {
   for (const { id, dayIndex } of daysOf(toPlanId)) {
     const old = from.find((day) => day.dayIndex === dayIndex);
     if (!old) continue;
-    tx.update(workouts).set({ planDayId: id }).where(eq(workouts.planDayId, old.id)).run();
+    tx.update(workouts)
+      // Your account has to know the new day too.
+      .set({ planDayId: id, changedAt: Date.now() })
+      .where(eq(workouts.planDayId, old.id))
+      .run();
   }
 }
 

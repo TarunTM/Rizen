@@ -1,5 +1,6 @@
 import * as Notifications from 'expo-notifications';
 
+import { useAccount } from '@/cloud/account';
 import { readStreak } from '@/db/schedule';
 import { getUser } from '@/db/user';
 import { getNextWorkout } from '@/db/workouts';
@@ -46,7 +47,9 @@ export function updateReminders() {
     const { access } = useNotificationAccess.getState();
     // The app just opened. This runs again once we know, so leave what the phone holds alone.
     if (access === 'unknown') return;
-    const reminders = access === 'allowed' ? readReminders() : [];
+    // Signed out: this phone may be somebody else's now.
+    const signedOut = useAccount.getState().status === 'signed out';
+    const reminders = access === 'allowed' && !signedOut ? readReminders() : [];
 
     for (const { day, at, title, body } of reminders) {
       await Notifications.scheduleNotificationAsync({

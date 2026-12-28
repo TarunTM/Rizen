@@ -1,14 +1,21 @@
-import { useRouter } from 'expo-router';
 import Eye from 'lucide-react-native/icons/eye';
 import EyeOff from 'lucide-react-native/icons/eye-off';
-import { useState, type ReactNode } from 'react';
-import { Image, Keyboard, ScrollView, StyleSheet, View } from 'react-native';
+import { useCallback, useState, type ReactNode } from 'react';
+import {
+  ActivityIndicator,
+  Image,
+  Keyboard,
+  KeyboardAvoidingView,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { GoogleIcon } from '@/components/GoogleIcon';
 import { LinkButton } from '@/components/LinkButton';
-import { Page } from '@/components/Page';
 import { Pressable } from '@/components/Pressable';
 import { TextField } from '@/components/TextField';
 import {
@@ -17,10 +24,15 @@ import {
   logInWithGoogle,
   sendPasswordCode,
   sendSignUpCode,
+  signOut,
   signUp,
+  useAccount,
 } from '@/cloud/account';
 import { hasServer } from '@/cloud/client';
 import { hasGoogle } from '@/cloud/google';
+import { openOwnData, useOwnData } from '@/cloud/ownData';
+import { switchDemo } from '@/db/demoMode';
+import { useBackButton } from '@/hooks/useBackButton';
 import { explainError } from '@/lib/cloudErrors';
 import { colors, radius, screenPadding, size, spacing } from '@/theme';
 
@@ -34,7 +46,7 @@ const TEXTS: Record<Step, { title: string; text: string; button: string }> = {
   'log in': { title: 'Welcome', text: 'Log in to continue your journey', button: 'Log in' },
   'sign up': {
     title: 'Join Rizen',
-    text: 'Train with your friends and keep your workouts safe',
+    text: 'Your workouts and plans, safe in your account',
     button: 'Sign up',
   },
   forgot: {
@@ -56,9 +68,93 @@ const TEXTS: Record<Step, { title: string; text: string; button: string }> = {
 
 const MIN_PASSWORD = 8;
 
-/** Opens when you want something that needs an account. Closes once you are in. */
+/** The first thing you see. The lock in _layout.tsx opens the app once you are in. */
 export default function SignInScreen() {
-  const router = useRouter();
+  const signedIn = useAccount(({ status }) => status === 'signed in');
+  return <Frame>{signedIn ? <GettingReady /> : <SignInForm />}</Frame>;
+}
+
+function Frame({ children }: { children: ReactNode }) {
+  const insets = useSafeAreaInsets();
+  return (
+    // The keyboard covers the page on Android. This keeps the field you type in above it.
+    <KeyboardAvoidingView behavior="padding" style={styles.page}>
+      <ScrollView
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={[
+          styles.content,
+          { paddingTop: insets.top + spacing.xl, paddingBottom: insets.bottom + spacing.xl },
+        ]}
+      >
+        {children}
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+
+function Heading({ title, text }: { title: string; text: string }) {
+  return (
+    <View style={styles.heading}>
+      <Image source={require('../assets/splash-icon.png')} style={styles.logo} aria-hidden />
+      <AppText variant="display" role="heading" style={styles.centre}>
+        {title}
+      </AppText>
+      <AppText color="textSecondary" style={styles.centre}>
+        {text}
+      </AppText>
+    </View>
+  );
+}
+
+/** You are in, and your data is on its way to this phone. */
+function GettingReady() {
+  const { state, error } = useOwnData();
+  const userId = useAccount((account) => account.userId);
+  const [problem, setProblem] = useState<string | null>(null);
+
+  const retry = (replace: boolean) => userId && openOwnData(userId, replace);
+  const leave = () => signOut().catch((reason) => setProblem(explainError(reason)));
+
+  if (state === 'failed') {
+    return (
+      <>
+        <Heading title="Almost there" text={`We can’t get your data yet. ${explainError(error)}`} />
+        <Button label="Try again" flat onPress={() => retry(false)} />
+        <LinkButton label="Log out" onPress={leave} />
+        <Problem text={problem} />
+      </>
+    );
+  }
+  if (state === 'taken') {
+    return (
+      <>
+        <Heading
+          title="One thing first"
+          text="Somebody else used Rizen on this phone, and their newest changes aren’t in their account yet. They can log in here once to save them."
+        />
+        <Button label="Use another account" flat onPress={leave} />
+        <Button label="Delete their changes" variant="danger" onPress={() => retry(true)} />
+        <Problem text={problem} />
+      </>
+    );
+  }
+  return (
+    <>
+      <Heading title="Welcome" text="Getting your workouts and plans" />
+      <ActivityIndicator color={colors.text} size="large" style={styles.waiting} />
+    </>
+  );
+}
+
+function Problem({ text }: { text: string | null }) {
+  return text ? (
+    <AppText role="alert" color="flame">
+      {text}
+    </AppText>
+  ) : null;
+}
+
+function SignInForm() {
   const [step, setStep] = useState<Step>('log in');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -73,20 +169,22 @@ export default function SignInScreen() {
   const withPassword = step === 'log in' || step === 'sign up' || step === 'password code';
   const newPassword = step !== 'log in';
 
-  const go = (next: Step) => {
+  const go = useCallback((next: Step) => {
     setStep(next);
     setError(null);
     setCode('');
     setSentAgain(false);
-  };
-
-  const close = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  }, []);
+  useBackButton(
+    step !== 'log in',
+    useCallback(() => go('log in'), [go]),
+  );
 
   /** Runs a step with the server, and says it if that doesn't work. */
   const run = async (task: () => Promise<void>) => {
     if (busy) return;
     if (!hasServer) {
-      setError('Rizen isn’t connected to its server yet. Everything but groups works.');
+      setError('Rizen isn’t connected to its server yet. See docs/supabase-setup.md.');
       return;
     }
     Keyboard.dismiss();
@@ -122,7 +220,6 @@ export default function SignInScreen() {
       } else {
         await confirmEmailCode(address, code.trim(), step === 'password code' ? password : null);
       }
-      close();
     });
   };
 
@@ -140,144 +237,131 @@ export default function SignInScreen() {
       return;
     }
     run(async () => {
-      if (await logInWithGoogle()) close();
+      await logInWithGoogle();
     });
   };
 
   return (
-    <Page title="">
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
-        <View style={styles.heading}>
-          <Image source={require('../assets/splash-icon.png')} style={styles.logo} aria-hidden />
-          <AppText variant="display" role="heading" style={styles.centre}>
-            {title}
-          </AppText>
-          <AppText color="textSecondary" style={styles.centre}>
-            {withCode ? `${text} ${email.trim()}` : text}
-          </AppText>
-        </View>
+    <>
+      <Heading title={title} text={withCode ? `${text} ${email.trim()}` : text} />
 
-        <View style={styles.form}>
-          {withCode ? (
-            <Field label="Code">
-              <TextField
-                label="Code from the email"
-                placeholder="From your email"
-                value={code}
-                onChangeText={setCode}
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={10}
-                autoFocus
-              />
-            </Field>
-          ) : (
-            <Field label="Email">
-              <TextField
-                label="Email"
-                placeholder="you@email.com"
-                value={email}
-                onChangeText={setEmail}
-                inputMode="email"
-                autoCapitalize="none"
-                autoCorrect={false}
-                autoComplete="email"
-              />
-            </Field>
-          )}
+      <View style={styles.form}>
+        {withCode ? (
+          <Field label="Code">
+            <TextField
+              label="Code from the email"
+              placeholder="From your email"
+              value={code}
+              onChangeText={setCode}
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={10}
+              autoFocus
+            />
+          </Field>
+        ) : (
+          <Field label="Email">
+            <TextField
+              label="Email"
+              placeholder="you@email.com"
+              value={email}
+              onChangeText={setEmail}
+              inputMode="email"
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete="email"
+            />
+          </Field>
+        )}
 
-          {withPassword ? (
-            <Field label={step === 'password code' ? 'New password' : 'Password'}>
-              <TextField
-                label="Password"
-                placeholder={
-                  newPassword ? `At least ${MIN_PASSWORD} characters` : 'Enter your password'
-                }
-                value={password}
-                onChangeText={setPassword}
-                secureTextEntry={!visible}
-                autoCapitalize="none"
-                autoCorrect={false}
-                autoComplete={newPassword ? 'new-password' : 'current-password'}
-                returnKeyType="done"
-                onSubmitEditing={submit}
-                trailing={
-                  <Pressable
-                    role="button"
-                    aria-label={visible ? 'Hide password' : 'Show password'}
-                    onPress={() => setVisible(!visible)}
-                    style={styles.eye}
-                  >
-                    {visible ? (
-                      <EyeOff size={size.iconMedium} color={colors.textSecondary} />
-                    ) : (
-                      <Eye size={size.iconMedium} color={colors.textSecondary} />
-                    )}
-                  </Pressable>
-                }
-              />
-            </Field>
-          ) : null}
-
-          {step === 'log in' ? (
-            <Pressable role="button" onPress={() => go('forgot')} style={styles.forgot}>
-              <AppText variant="bodyStrong">Forgot password?</AppText>
-            </Pressable>
-          ) : null}
-
-          {error ? (
-            <AppText role="alert" color="flame">
-              {error}
-            </AppText>
-          ) : null}
-          <Button label={busy ? 'One moment…' : button} disabled={busy} flat onPress={submit} />
-        </View>
-
-        {step === 'log in' || step === 'sign up' ? (
-          <>
-            <View style={styles.other}>
-              <AppText variant="bodyStrong" color="textSecondary">
-                {step === 'log in' ? 'Don’t have an account?' : 'Already have an account?'}
-              </AppText>
-              <LinkButton
-                label={step === 'log in' ? 'Sign up' : 'Log in'}
-                onPress={() => go(step === 'log in' ? 'sign up' : 'log in')}
-              />
-            </View>
-
-            {hasGoogle || __DEV__ ? (
-              <>
-                <View style={styles.or}>
-                  <View style={styles.line} />
-                  <AppText color="textSecondary">OR</AppText>
-                  <View style={styles.line} />
-                </View>
+        {withPassword ? (
+          <Field label={step === 'password code' ? 'New password' : 'Password'}>
+            <TextField
+              label="Password"
+              placeholder={
+                newPassword ? `At least ${MIN_PASSWORD} characters` : 'Enter your password'
+              }
+              value={password}
+              onChangeText={setPassword}
+              secureTextEntry={!visible}
+              autoCapitalize="none"
+              autoCorrect={false}
+              autoComplete={newPassword ? 'new-password' : 'current-password'}
+              returnKeyType="done"
+              onSubmitEditing={submit}
+              trailing={
                 <Pressable
                   role="button"
-                  disabled={busy}
-                  onPress={google}
-                  style={({ pressed }) => [styles.google, pressed && styles.pressed]}
+                  aria-label={visible ? 'Hide password' : 'Show password'}
+                  onPress={() => setVisible(!visible)}
+                  style={styles.eye}
                 >
-                  <GoogleIcon size={size.iconSmall} />
-                  <AppText variant="rowTitle">Continue with Google</AppText>
+                  {visible ? (
+                    <EyeOff size={size.iconMedium} color={colors.textSecondary} />
+                  ) : (
+                    <Eye size={size.iconMedium} color={colors.textSecondary} />
+                  )}
                 </Pressable>
-              </>
-            ) : null}
-          </>
-        ) : (
-          <>
-            {sentAgain ? (
-              <AppText role="alert" color="textSecondary" style={styles.centre}>
-                We sent a new code.
-              </AppText>
-            ) : withCode ? (
-              <LinkButton label="Send a new code" onPress={sendAgain} />
-            ) : null}
-            <LinkButton label="Back to log in" onPress={() => go('log in')} />
-          </>
-        )}
-      </ScrollView>
-    </Page>
+              }
+            />
+          </Field>
+        ) : null}
+
+        {step === 'log in' ? (
+          <Pressable role="button" onPress={() => go('forgot')} style={styles.forgot}>
+            <AppText variant="bodyStrong">Forgot password?</AppText>
+          </Pressable>
+        ) : null}
+
+        <Problem text={error} />
+        <Button label={busy ? 'One moment…' : button} disabled={busy} flat onPress={submit} />
+      </View>
+
+      {step === 'log in' || step === 'sign up' ? (
+        <>
+          <View style={styles.other}>
+            <AppText variant="bodyStrong" color="textSecondary">
+              {step === 'log in' ? 'Don’t have an account?' : 'Already have an account?'}
+            </AppText>
+            <LinkButton
+              label={step === 'log in' ? 'Sign up' : 'Log in'}
+              onPress={() => go(step === 'log in' ? 'sign up' : 'log in')}
+            />
+          </View>
+
+          {hasGoogle || __DEV__ ? (
+            <>
+              <View style={styles.or}>
+                <View style={styles.line} />
+                <AppText color="textSecondary">OR</AppText>
+                <View style={styles.line} />
+              </View>
+              <Pressable
+                role="button"
+                disabled={busy}
+                onPress={google}
+                style={({ pressed }) => [styles.google, pressed && styles.pressed]}
+              >
+                <GoogleIcon size={size.iconSmall} />
+                <AppText variant="rowTitle">Continue with Google</AppText>
+              </Pressable>
+            </>
+          ) : null}
+        </>
+      ) : (
+        <>
+          {sentAgain ? (
+            <AppText role="alert" color="textSecondary" style={styles.centre}>
+              We sent a new code.
+            </AppText>
+          ) : withCode ? (
+            <LinkButton label="Send a new code" onPress={sendAgain} />
+          ) : null}
+          <LinkButton label="Back to log in" onPress={() => go('log in')} />
+        </>
+      )}
+      {__DEV__ ? <LinkButton label="See the demo" onPress={() => switchDemo(true)} /> : null}
+    </>
   );
 }
 
@@ -293,10 +377,17 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 const LOGO_SIZE = 120;
 
 const styles = StyleSheet.create({
+  page: {
+    flex: 1,
+    backgroundColor: colors.bg,
+  },
   content: {
+    flexGrow: 1,
     gap: spacing.md,
-    paddingBottom: spacing.xl,
     paddingHorizontal: screenPadding.page,
+  },
+  waiting: {
+    paddingVertical: spacing.xl,
   },
   heading: {
     alignItems: 'center',

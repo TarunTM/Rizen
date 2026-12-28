@@ -7,11 +7,12 @@ import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { DatabaseError } from '@/components/DatabaseError';
 import { Splash } from '@/components/Splash';
 import { useDatabaseSetup } from '@/db/useDatabaseSetup';
+import { useAppLock } from '@/hooks/useAppLock';
 import { useCloud } from '@/hooks/useCloud';
 import { useReminders } from '@/hooks/useReminders';
 import { useRestAlarm } from '@/hooks/useRestAlarm';
@@ -52,7 +53,11 @@ export default function RootLayout() {
 
   // If a font can't load, open anyway with the phone's font. A plain-looking app beats a stuck one.
   const fontsReady = fontsLoaded || fontError !== null;
-  const ready = fontsReady && database.status !== 'loading';
+  const lock = useAppLock();
+  // Only the start waits for the lock. Later on, the screens stay in place.
+  const [lockKnown, setLockKnown] = useState(false);
+  if (!lockKnown && database.status === 'ready' && lock !== 'unknown') setLockKnown(true);
+  const ready = fontsReady && (lockKnown || database.status === 'failed');
 
   useEffect(() => {
     if (ready) SplashScreen.hide();
@@ -68,8 +73,11 @@ export default function RootLayout() {
       ) : (
         <>
           <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-            <Stack.Protected guard={__DEV__}>
-              <Stack.Screen name="gallery" />
+            <Stack.Protected guard={lock === 'open'}>
+              <Stack.Screen name="(app)" />
+            </Stack.Protected>
+            <Stack.Protected guard={lock !== 'open'}>
+              <Stack.Screen name="sign-in" />
             </Stack.Protected>
           </Stack>
           <Splash />

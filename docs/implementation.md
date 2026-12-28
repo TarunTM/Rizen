@@ -58,7 +58,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [ ] Before the Play Store: declare the steps permission, and show the privacy policy when Health Connect asks for it
 
 ## Phase 6 — Auth, sync, basic Groups (~1.5–2 weeks)
-The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntvc` (28 Dec 2026), and tested there. Logging in, sending workouts, logging out and deleting the account work with it in the simulator. Not yet tried: signing up, and groups in the app.
+The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntvc` (28 Dec 2026), and tested there. Logging in and out, saving and loading everything, a group of one and deleting the account work with it in the simulator. Not yet tried: signing up, and a group with two phones.
 - [x] Sign-in with email + password: sign up, log in, new password, log out, delete account
 - [x] Sync: push local workouts → Supabase (local stays the source of truth)
 - [x] Groups: create, join with a code, invite, leave, remove a member, new code
@@ -72,7 +72,10 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 - [ ] Nudge as a push notification: the code is there, needs part 5 and the installed app
 - [ ] Email service (SMTP), before the beta
 - [ ] Invite link (`rizenapp.in/join/<code>`): together with the website, in Phase 7
-- [ ] Get your workouts back on a new phone (not in this plan yet; they are saved, but not read back)
+- [x] Log in before you see the app (asked for by Tarun; it still opens without a connection once you are in)
+- [x] Everything in your account: profile, settings, plans, weight, steps, badges and workouts, and back again on a new phone
+- [x] Log out button in Settings
+- [ ] Move the demo data into Tarun's account (later)
 
 ## Phase 7 — Polish + beta (~1–2 weeks)
 - [ ] Onboarding flow (≤ 90 s to first workout)
@@ -97,7 +100,7 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 | streak_state | current, best, freezes, last_evaluated_date (empty until Phase 6, see learnings) |
 | user_badges | badge_id, unlocked_at |
 
-Only on the server (`supabase/1-tables-and-rules.sql`):
+Only on the server (`supabase/`):
 
 | Table | Key fields |
 |---|---|
@@ -107,4 +110,5 @@ Only on the server (`supabase/1-tables-and-rules.sql`):
 | group_members | user_id + group_id, joined_at |
 | checkins | made by the server from each workout: day, name of the workout, minutes |
 | nudges | to_user + day (so one a day), from_user |
+| account_data | user_id + part (`profile`, `plans`, `days`, `badges`), data, updated_at: `supabase/3-account-data.sql` |
 | join_attempts, push_tokens | against guessing codes; where a nudge notification goes |

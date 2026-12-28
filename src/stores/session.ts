@@ -74,6 +74,11 @@ export function changeSession(change: (session: Session) => Session) {
   if (next !== session) saveAndShow(next);
 }
 
+/** The phone goes to somebody else, and the workout with it. */
+export function forgetSession() {
+  open(null);
+}
+
 /** Finds the workout again after the phone closed the app. */
 export function restoreSession() {
   // Android can draw the app anew without closing it. What is in memory is then the newest.

@@ -4,10 +4,14 @@ import { db } from '@/db/client';
 import { workouts } from '@/db/schema';
 import { getUser, updateUser } from '@/db/user';
 
-/** Your workouts belong to this phone. For an account that has none of them yet, all are new. */
+/** For an account that may have none of them yet */
+export function markAllUnsent() {
+  db.update(workouts).set({ sentAt: null }).run();
+}
+
+/** From now on this phone belongs to this account. What it has not received yet will be sent. */
 export function sendToAccount(accountId: string) {
   if (getUser().accountId === accountId) return;
-  db.update(workouts).set({ sentAt: null }).run();
   updateUser({ accountId });
 }
 
@@ -38,6 +42,7 @@ export function getWorkoutsToSend(ids: string[]) {
       changedAt,
       row: {
         id: workout.id,
+        plan_day_id: workout.planDayId,
         name: workout.name,
         date: workout.date,
         started_at: workout.startedAt.toISOString(),
@@ -51,7 +56,7 @@ export function getWorkoutsToSend(ids: string[]) {
         notes: workout.notes,
         sets: sets
           .sort((a, b) => a.position - b.position || a.setNo - b.setNo)
-          .map(({ exerciseId, position, setNo, weight, reps, isPr, restSec }) => ({
+          .map(({ exerciseId, position, setNo, weight, reps, isPr, restSec, doneAt }) => ({
             exerciseId,
             position,
             setNo,
@@ -59,6 +64,7 @@ export function getWorkoutsToSend(ids: string[]) {
             reps,
             isPr,
             restSec,
+            doneAt: doneAt?.getTime() ?? null,
           })),
       },
     }));

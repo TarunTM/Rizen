@@ -28,18 +28,8 @@ export default function GroupsScreen() {
   const join = () => router.navigate('/group/join');
 
   const content = () => {
-    if (status === 'unknown') return null;
-    if (status === 'signed out') {
-      return (
-        <MessageCard
-          title="Better with friends"
-          text="Make small groups with the people you train with. See who trained this week, and give each other a nudge."
-          note="Private: only people with your code can join."
-        >
-          <Button label="Log in or sign up" onPress={() => router.navigate('/sign-in')} />
-        </MessageCard>
-      );
-    }
+    // Only for a moment, or if your login ended during a workout.
+    if (status !== 'signed in') return null;
     if (loadedAt === null) {
       return error && !loading ? (
         <MessageCard title="We can’t load your groups" text={explainError(error)}>
@@ -53,7 +43,8 @@ export default function GroupsScreen() {
       return (
         <MessageCard
           title="Find your crew"
-          text="Start a group and share its code, or join a friend’s group."
+          text="Start a group with the people you train with and share its code, or join a friend’s group."
+          note="Private: only people with your code can join."
         >
           <Button label="Create a group" onPress={create} />
           <Button label="Join with a code" variant="secondary" onPress={join} />

@@ -1,6 +1,9 @@
 # supabase-setup.md — Rizen
 
-How to connect Rizen to its server. Until you do this, everything works but accounts and groups.
+How to connect Rizen to its server. You log in before you see the app, so without this only Demo Data works.
+
+**Done on 28 Dec 2026** for the project "Rizen" in Mumbai: part 1, with SQL files 1 and 3.
+
 Parts 1 and 2 are enough to try groups in Expo Go. Parts 3 to 5 need the installed app.
 Menus on these websites change now and then, so a name may be slightly different.
 
@@ -9,7 +12,7 @@ Menus on these websites change now and then, so a name may be slightly different
    you, for example Mumbai. Save the database password in your password manager; the app never needs it.
    Leave the other options as they are: our SQL file sets its own access rules.
 2. Open **SQL Editor**, paste all of `supabase/1-tables-and-rules.sql`, and press **Run**.
-   It should say "Success". Run it once only.
+   It should say "Success". Run it once only. Then do the same with `supabase/3-account-data.sql`.
 3. Copy two values: the **Project URL** and the **publishable key**. Both are behind the **Connect** button at
    the top of your project (the key is also in Settings → API Keys).
    Never use the *secret* key here: it skips all rules.
@@ -60,7 +63,8 @@ Google checks which app is asking, so this only works in the installed app, not 
 The Play Store signs the app with its own key. Once it is there, add an Android client with that SHA-1 too.
 
 ## 4. The installed app
-Expo's cloud doesn't see `.env.local`. Send the values once, and again when they change:
+Expo's cloud doesn't see `.env.local`. Send the values once, and again when they change. Without them
+nobody can log in:
 
 ```
 npx eas-cli@latest env:push --environment preview --path .env.local
@@ -83,4 +87,4 @@ Without this part, a nudge still shows on the Groups page.
   and the app keeps working without it.
 - To see what is saved: **Table Editor**. You see everything there, because you own the project. The app of a
   user only gets what the rules allow.
-- A change to the tables later: add a new file `supabase/3-….sql`. Don't run the first file again.
+- A change to the tables later: add a new file `supabase/4-….sql`. Don't run the other files again.

@@ -1,15 +1,15 @@
 import { useState } from 'react';
 
-import { deleteAccount, signOut } from '@/cloud/account';
+import { deleteAccount } from '@/cloud/account';
+import { emptyPhone } from '@/cloud/ownData';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Sheet, SheetButtons } from '@/components/Sheet';
 import { explainError } from '@/lib/cloudErrors';
-import { stopNudges } from '@/notifications/push';
 
 type AccountSheetProps = { open: boolean; email: string | null; onClose: () => void };
 
-/** Signing out, and removing the account for good */
+/** What your account holds, and removing it for good */
 export function AccountSheet({ open, email, onClose }: AccountSheetProps) {
   const [deleting, setDeleting] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -21,11 +21,13 @@ export function AccountSheet({ open, email, onClose }: AccountSheetProps) {
     onClose();
   };
 
-  const run = async (step: () => Promise<void>) => {
+  const remove = async () => {
     setBusy(true);
     setError(null);
     try {
-      await step();
+      await deleteAccount();
+      // Or the next person to log in here would get it.
+      emptyPhone();
       close();
     } catch (reason) {
       setError(explainError(reason));
@@ -34,28 +36,26 @@ export function AccountSheet({ open, email, onClose }: AccountSheetProps) {
     }
   };
 
-  const problem = error ? (
-    <AppText role="alert" color="flame">
-      {error}
-    </AppText>
-  ) : null;
-
   if (deleting) {
     return (
       <Sheet
         open={open}
         onClose={close}
         title="Delete your account?"
-        text="This removes your account, the workouts saved in it, and you from your group. It can’t be undone. Everything on this phone stays."
+        text="This removes your account and everything in it, also from this phone: your profile, plans, workouts, weight and steps. You also leave your groups. It can’t be undone."
       >
         <SheetButtons>
-          {problem}
+          {error ? (
+            <AppText role="alert" color="flame">
+              {error}
+            </AppText>
+          ) : null}
           <Button label="Keep my account" variant="secondary" onPress={close} />
           <Button
-            label="Delete account"
+            label={busy ? 'One moment…' : 'Delete everything'}
             variant="danger"
             disabled={busy}
-            onPress={() => run(deleteAccount)}
+            onPress={remove}
           />
         </SheetButtons>
       </Sheet>
@@ -67,21 +67,10 @@ export function AccountSheet({ open, email, onClose }: AccountSheetProps) {
       open={open}
       onClose={close}
       title={email ?? 'Your account'}
-      text="Your finished workouts are saved to this account. Your body weight and steps stay on this phone."
+      text="Your profile, plans, workouts, weight and steps are saved in this account. Your groups only see your name, your weekly goal, and which workouts you finished and when."
     >
       <SheetButtons>
-        {problem}
-        <Button
-          label="Log out"
-          variant="secondary"
-          disabled={busy}
-          onPress={() =>
-            run(async () => {
-              await stopNudges();
-              await signOut();
-            })
-          }
-        />
+        <Button label="Done" variant="secondary" onPress={close} />
         <Button label="Delete account" variant="danger" onPress={() => setDeleting(true)} />
       </SheetButtons>
     </Sheet>
