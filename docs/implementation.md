@@ -58,7 +58,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [ ] Before the Play Store: declare the steps permission, and show the privacy policy when Health Connect asks for it
 
 ## Phase 6 — Auth, sync, basic Groups (~1.5–2 weeks)
-Tried with a stand-in for Supabase on the Mac: our SQL on a real Postgres. Not yet with Supabase itself.
+The tables and rules are in the Supabase project "Rizen" (28 Dec 2026), and tested there with SQL. Not yet tried from the phone.
 - [x] Sign-in with email + password: sign up, log in, new password, log out, delete account
 - [x] Sync: push local workouts → Supabase (local stays the source of truth)
 - [x] Groups: create, join with a code, invite, leave, remove a member, new code
@@ -66,7 +66,8 @@ Tried with a stand-in for Supabase on the Mac: our SQL on a real Postgres. Not y
 - [x] Weekly leaderboard for each group (goal %, top 10 + me pinned)
 - [x] Check-ins on workout finish; nudge on the Groups page (max 1/member/day)
 - [x] Row-Level Security rules
-- [ ] Supabase project connected (Tarun, see `docs/supabase-setup.md` parts 1 and 2)
+- [x] Supabase project connected: `docs/supabase-setup.md` part 1
+- [ ] Email settings (Tarun, `docs/supabase-setup.md` part 2), then sign up on the phone
 - [ ] Google sign-in: the code is there, needs parts 3 and 4 and the installed app
 - [ ] Nudge as a push notification: the code is there, needs part 5 and the installed app
 - [ ] Email service (SMTP), before the beta
