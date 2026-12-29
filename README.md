@@ -62,6 +62,7 @@ Reading steps from Android's Health Connect needs a build of its own. In Expo Go
 | `npm test` | Tests for the streak, XP, record and other logic |
 | `npm run typecheck` | TypeScript check |
 | `npm run db:generate -- --name what_changed` | New database migration after a schema change |
+| `npm run website` | Puts the folder `website/` online |
 
 ## How it's built
 
@@ -77,6 +78,7 @@ Reading steps from Android's Health Connect needs a build of its own. In Expo Go
 | `src/theme/` | Colours, type and spacing |
 | `src/lib/` | Pure logic with tests: streak, XP, records |
 | `src/db/` | Schema, migrations and queries |
+| `website/` | [taruntm.github.io/Rizen](https://taruntm.github.io/Rizen/): start page, privacy policy, invite links |
 | `docs/` | [Product spec](docs/PRD.md), [design system](docs/design-system.md), [build plan](docs/implementation.md), [learnings](docs/learnings.md) |
 
 ## Credits

@@ -74,7 +74,7 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 - [ ] Google sign-in: the app is ready, also in Expo Go. Needs the Google key (Tarun, part 3)
 - [ ] Nudge as a push notification: the code is there, needs part 5 and the installed app
 - [ ] Email service (SMTP), before the beta
-- [ ] Invite link (`rizenapp.in/join/<code>`): together with the website, in Phase 7
+- [x] Invite link: opens the app with the code filled in, also after signing up first
 - [x] Log in before you see the app (asked for by Tarun; it still opens without a connection once you are in)
 - [x] Everything in your account: profile, settings, plans, weight, steps, badges and workouts, and back again on a new phone
 - [x] Log out button in Settings
@@ -84,7 +84,8 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 - [ ] Onboarding flow (≤ 90 s to first workout)
 - [ ] Empty states, loading states, error states
 - [ ] PostHog analytics: activation, week-4 retention, Comeback conversion
-- [ ] Privacy policy page on rizenapp.in
+- [x] Website: start page, privacy policy, invite page and a page to delete your account (`website/`, on GitHub Pages)
+- [ ] Buy rizenapp.in and move the website there (Tarun)
 - [ ] Closed beta with friends / gym (Play Store internal testing)
 
 ## Data model (SQLite now, mirrored in Supabase in Phase 6)

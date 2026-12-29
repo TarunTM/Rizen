@@ -7,7 +7,8 @@
     "start": "expo start",
     "test": "jest",
     "typecheck": "expo customize tsconfig.json && tsc --noEmit",
-    "db:generate": "node scripts/generate-migrations.mjs"
+    "db:generate": "node scripts/generate-migrations.mjs",
+    "website": "git subtree push --prefix website origin gh-pages"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.3",

@@ -95,8 +95,8 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 
 ## 12. Groups (basic v1)
 1. Create and join several groups, up to 10 each. The Groups tab is a list like the one in WhatsApp, with only
-   the name, how many trained today and your place; each group has its own page. Invite with a code of 6. The link `rizenapp.in/join/<code>` comes with
-   the website (Phase 7). No member limit
+   the name, how many trained today and your place; each group has its own page. Invite with a link, or with
+   the code of 6 in it. No member limit
 2. Leaderboard by goal %: week (resets Monday), month and year. Everybody stands on a column, you in the
    middle, top 10 + you. Who hasn't trained yet has no place: nobody reads that they are last.
 3. Everybody has a character, one of 12 gym animals. Today: awake = trained, asleep = not yet. Tap somebody for
