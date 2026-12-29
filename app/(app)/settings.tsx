@@ -2,7 +2,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import FlaskConical from 'lucide-react-native/icons/flask-conical';
 import Palette from 'lucide-react-native/icons/palette';
 import { useCallback, useState, type ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useAccount } from '@/cloud/account';
 import { AccountSheet } from '@/components/AccountSheet';
@@ -19,6 +19,7 @@ import {
   DumbbellIcon,
   PersonIcon,
   PlanListIcon,
+  ShieldIcon,
   StepsIcon,
   TargetIcon,
   WeightIcon,
@@ -28,6 +29,7 @@ import { DEFAULT_WEEKLY_GOAL, getPlanGoal } from '@/db/schedule';
 import { getUser, updateUser } from '@/db/user';
 import { formatTime, toDay } from '@/lib/date';
 import { formatNumber, plural } from '@/lib/format';
+import { PRIVACY_POLICY } from '@/lib/links';
 import { toMoment } from '@/lib/reminders';
 import { DAYS_PER_WEEK } from '@/lib/week';
 import { levelOf } from '@/lib/xp';
@@ -129,6 +131,11 @@ export default function SettingsScreen() {
               label="Email"
               value={email ?? undefined}
               onPress={() => setSheet('account')}
+            />
+            <SettingsRow
+              icon={ShieldIcon}
+              label="Privacy Policy"
+              onPress={() => Linking.openURL(PRIVACY_POLICY)}
             />
           </View>
           <View style={styles.logOut}>

@@ -55,7 +55,8 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] Steps counted by the phone (Health Connect, `react-native-health-connect` 5.2): code, tried with a stand-in
 - [ ] A test build of Rizen on the phone, and real steps in it (Expo Go can't read Health Connect)
   - Build it in Expo's cloud: `npx eas-cli@latest build -p android -e preview`
-- [ ] Before the Play Store: declare the steps permission, and show the privacy policy when Health Connect asks for it
+- [x] Privacy policy in the app: in Settings, on the sign-in page, and when you tap it in Health Connect
+- [ ] Before the Play Store: declare the steps permission in the Play Console (Tarun, see `docs/play-store.md`)
 
 ## Phase 6 — Auth, sync, basic Groups (~1.5–2 weeks)
 The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntvc` (28 Dec 2026), and tested there. Logging in and out, saving and loading everything, a group of one and deleting the account work with it in the simulator. Not yet tried: signing up, and a group with two phones.

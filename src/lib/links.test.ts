@@ -1,3 +1,5 @@
+import appConfig from '../../app.json';
+
 import { codeOfInvite, inviteLink, inviteText, PRIVACY_POLICY, WEBSITE } from '@/lib/links';
 
 test('the invite is a link to the website, which can’t see the code', () => {
@@ -44,4 +46,12 @@ describe('codeOfInvite', () => {
   ])('leaves %s alone', (link) => {
     expect(codeOfInvite(link)).toBeNull();
   });
+});
+
+test('Health Connect shows the same privacy policy as the app', () => {
+  // app.json can't read our code, so the address is in there a second time.
+  const plugin = appConfig.expo.plugins.find(
+    (entry) => Array.isArray(entry) && entry[0] === './plugins/withPrivacyPolicy',
+  );
+  expect(plugin?.[1]).toBe(PRIVACY_POLICY);
 });

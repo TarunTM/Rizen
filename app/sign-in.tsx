@@ -7,6 +7,7 @@ import {
   Image,
   Keyboard,
   KeyboardAvoidingView,
+  Linking,
   ScrollView,
   StyleSheet,
   View,
@@ -37,6 +38,7 @@ import { switchDemo } from '@/db/demoMode';
 import { getUser } from '@/db/user';
 import { useBackButton } from '@/hooks/useBackButton';
 import { explainError } from '@/lib/cloudErrors';
+import { PRIVACY_POLICY } from '@/lib/links';
 import { colors, radius, screenPadding, size, spacing } from '@/theme';
 
 /**
@@ -390,6 +392,15 @@ function SignInForm() {
               {step === 'sign up' ? 'Sign up with Google' : 'Continue with Google'}
             </AppText>
           </Pressable>
+          <Pressable
+            role="link"
+            onPress={() => Linking.openURL(PRIVACY_POLICY)}
+            style={({ pressed }) => [styles.privacy, pressed && styles.pressed]}
+          >
+            <AppText variant="caption" color="textSecondary">
+              Privacy policy
+            </AppText>
+          </Pressable>
         </>
       ) : (
         <>
@@ -491,6 +502,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface2,
+  },
+  privacy: {
+    minHeight: size.tapTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   pressed: {
     opacity: 0.7,

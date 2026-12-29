@@ -16,6 +16,7 @@
         "backgroundColor": "#0B0F1A"
       },
       "predictiveBackGestureEnabled": false,
+      "allowBackup": false,
       "permissions": [
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.health.READ_STEPS"
@@ -38,6 +39,7 @@
           "color": "#C8FF3D"
         }
       ],
+      ["./plugins/withPrivacyPolicy", "https://taruntm.github.io/Rizen/privacy/"],
       "react-native-health-connect",
       ["./plugins/withMinAndroid", 26]
     ],
