@@ -179,6 +179,8 @@ badges in Figma, the other three follow the same recipe with our own colours.
   its name, with the muscles below it as long as there are no more than 4.
 - **A page that breaks:** "This page didn’t open", that everything you logged is saved, "Try again" and "Go back". Only
   that page: the tab bar and the other pages stay (`PageError.tsx`).
+- **Asking for statistics (end of the summary):** a normal card with "No thanks" and "Yes, that’s fine" next to each
+  other, both secondary. Nobody gets pushed to say yes, and the lime button stays "Done".
 - **Sign-in:** the ring (120) in the centre, title, one grey line, then the form. Google is a pill on
   surface2 below "OR".
 - **Page header:** round back button and a centred title. Settings has a plain arrow and a big title.

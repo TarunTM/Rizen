@@ -6,6 +6,7 @@ import {
   countDistinct,
   desc,
   eq,
+  gt,
   isNotNull,
   isNull,
   lt,
@@ -63,6 +64,29 @@ export function getFirstDay(): Day | null {
       .where(isFinished)
       .get()?.day ?? null
   );
+}
+
+/** Finished after this moment, the oldest first. `number` is 1 for your very first workout. */
+export function getFinishedAfter(moment: Date) {
+  const rows = db
+    .select({
+      planDayId: workouts.planDayId,
+      endedAt: workouts.endedAt,
+      isComeback: workouts.isComeback,
+      xpParts: workouts.xpParts,
+    })
+    .from(workouts)
+    .where(gt(workouts.endedAt, moment))
+    .orderBy(asc(workouts.endedAt))
+    .all();
+  const all = db.select({ count: count() }).from(workouts).where(isFinished).get()!.count;
+  return rows.map(({ planDayId, endedAt, isComeback, xpParts }, i) => ({
+    endedAt: endedAt!.getTime(),
+    number: all - rows.length + i + 1,
+    planned: planDayId !== null,
+    comeback: isComeback,
+    goalReached: xpParts?.some((part) => part.for === 'weekly goal') ?? false,
+  }));
 }
 
 export function getLastWorkout(): WorkoutSummary | undefined {

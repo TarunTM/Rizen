@@ -99,4 +99,5 @@ Without this part, a nudge still shows on the Groups page.
   and the app keeps working without it.
 - To see what is saved: **Table Editor**. You see everything there, because you own the project. The app of a
   user only gets what the rules allow.
+- `supabase/numbers.sql` is no part of the setup. It shows how many people keep training: `docs/analytics.md`.
 - A change to the tables later: add a new file `supabase/5-….sql`. Don't run the other files again.

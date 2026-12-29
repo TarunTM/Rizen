@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { useAccount } from '@/cloud/account';
+import { forgetStatistics } from '@/cloud/statistics';
 import { receiveAll } from '@/cloud/sync';
 import { forgetSynced, hasUnsent, readSynced } from '@/cloud/synced';
 import { removeOwnData } from '@/db/accountData';
@@ -41,6 +42,7 @@ export function emptyPhone() {
   // First, so an empty phone never looks like you deleted it all.
   forgetSynced();
   forgetSession();
+  forgetStatistics();
   removeOwnData();
   restoreUnits();
 }

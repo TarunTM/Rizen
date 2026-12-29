@@ -6,6 +6,7 @@ import { useCallback, useState, type ReactNode } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useAccount } from '@/cloud/account';
+import { canCount, useStatistics } from '@/cloud/statistics';
 import { AccountSheet } from '@/components/AccountSheet';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
@@ -17,6 +18,7 @@ import { SettingsRow } from '@/components/SettingsRow';
 import { Sheet, SheetRow } from '@/components/Sheet';
 import {
   BellIcon,
+  ChartIcon,
   DumbbellIcon,
   PersonIcon,
   PlanListIcon,
@@ -25,6 +27,7 @@ import {
   TargetIcon,
   WeightIcon,
 } from '@/components/SolidIcons';
+import { StatisticsSheet } from '@/components/StatisticsSheet';
 import { isDemo, switchDemo } from '@/db/demoMode';
 import { DEFAULT_WEEKLY_GOAL, getPlanGoal } from '@/db/schedule';
 import { getUser, updateUser } from '@/db/user';
@@ -51,10 +54,11 @@ export default function SettingsScreen() {
   // You may come back with a new name, or another plan.
   useFocusEffect(refresh);
   const [sheet, setSheet] = useState<
-    'goal' | 'steps' | 'units' | 'reminders' | 'account' | 'log out' | null
+    'goal' | 'steps' | 'units' | 'reminders' | 'account' | 'statistics' | 'log out' | null
   >(null);
   const units = useUnits();
   const email = useAccount((account) => account.email);
+  const counting = useStatistics((statistics) => statistics.allowed === true);
   const canNotify = useNotificationAccess((state) => state.access === 'allowed');
 
   const { name, xp, weeklyGoal, reminderTime, nudges, stepGoal } = user;
@@ -139,6 +143,14 @@ export default function SettingsScreen() {
               label="Privacy Policy"
               onPress={() => Linking.openURL(PRIVACY_POLICY)}
             />
+            {canCount ? (
+              <SettingsRow
+                icon={ChartIcon}
+                label="Usage Statistics"
+                value={counting ? 'On' : 'Off'}
+                onPress={() => setSheet('statistics')}
+              />
+            ) : null}
           </View>
           <View style={styles.logOut}>
             <Button label="Log out" variant="secondary" onPress={() => setSheet('log out')} />
@@ -242,6 +254,7 @@ export default function SettingsScreen() {
 
       <ReminderSheet open={sheet === 'reminders'} onClose={closeSheet} />
       <AccountSheet open={sheet === 'account'} email={email} onClose={closeSheet} />
+      <StatisticsSheet open={sheet === 'statistics'} onClose={closeSheet} />
       <LogOutSheet open={sheet === 'log out'} onClose={closeSheet} />
     </Page>
   );

@@ -67,3 +67,5 @@ export const ShieldIcon = solid(
   24,
   'M12 1.5L3.5 5v6.2c0 5.2 3.6 9.9 8.5 11.3 4.9-1.4 8.5-6.1 8.5-11.3V5z',
 );
+
+export const ChartIcon = solid(24, 'M4 10h4v10H4zM10 4h4v16h-4zM16 14h4v6h-4z');

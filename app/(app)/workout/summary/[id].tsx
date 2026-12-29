@@ -9,6 +9,7 @@ import { Card } from '@/components/Card';
 import { LoggedExercises } from '@/components/LoggedExercises';
 import { NewBadges } from '@/components/NewBadges';
 import { NewRank } from '@/components/NewRank';
+import { StatisticsCard } from '@/components/StatisticsCard';
 import { SummaryProgress } from '@/components/SummaryProgress';
 import { WorkoutNumbers } from '@/components/WorkoutNumbers';
 import { WorkoutReview } from '@/components/WorkoutReview';
@@ -74,6 +75,7 @@ function Summary({ workout }: { workout: FullWorkout }) {
         </View>
 
         <WorkoutReview workout={workout} />
+        <StatisticsCard />
       </ScrollView>
 
       <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, spacing.ml) }]}>

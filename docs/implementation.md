@@ -84,7 +84,8 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 ## Phase 7 — Polish + beta (~1–2 weeks)
 - [x] Onboarding flow (≤ 90 s to first workout): five questions, a first week that fits your answers, then Start
 - [x] Empty states, loading states, error states. Checked with an empty account, on a small phone and with large text
-- [ ] PostHog analytics: activation, week-4 retention, Comeback conversion
+- [x] Statistics: activation, week-4 retention, Comeback conversion. From the server with `supabase/numbers.sql`, and in PostHog from people who say yes: `docs/analytics.md`
+- [ ] PostHog account and key (Tarun, `docs/analytics.md` part 2). Until then the app doesn't ask and sends nothing
 - [x] Website: start page, privacy policy, invite page and a page to delete your account (`website/`, on GitHub Pages)
 - [ ] Buy rizenapp.in and move the website there (Tarun)
 - [ ] Closed beta with friends / gym (Play Store internal testing)
