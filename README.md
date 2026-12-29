@@ -5,9 +5,9 @@
 Most workout apps are built for people who never skip. Rizen (Rise + Zen) is for everyone else: it makes logging quick, counts rest days as progress, and has a plan ready for the day you return.
 
 <p>
-  <img src="docs/screenshots/home.png" width="32%" alt="Home screen with a 34-day streak, level 6, today's leg workout, the weekly goal, and weight and steps" />
+  <img src="docs/screenshots/home.png" width="32%" alt="Home screen with a 34-day streak, level 6, today's leg workout, and body weight over the last weeks" />
   <img src="docs/screenshots/logger.png" width="32%" alt="A leg workout in progress with two of 17 sets ticked and the rest timer running" />
-  <img src="docs/screenshots/comeback.png" width="32%" alt="Home screen after a week off, saying Welcome back and offering a 25-minute version of Push Day" />
+  <img src="docs/screenshots/comeback.png" width="32%" alt="Home screen after three missed days, saying Welcome back and offering a 25-minute version of Leg Day" />
 </p>
 
 ## What it does
@@ -20,25 +20,29 @@ Most workout apps are built for people who never skip. Rizen (Rise + Zen) is for
 
 **XP for showing up.** You earn XP for training, not for lifting heavier than someone else. Your level brings ranks from Iron to Elite Rizen, and neither ever goes down.
 
+**Friends, without comparing weights.** Make a private group and invite people with a link. The leaderboard measures everyone against their own weekly goal. Friends see that you trained, never what you lift.
+
 **And the rest:**
 
+- 5 questions at the start, then a first week that fits your answers
 - 4 starter plans and a plan builder
 - 221 exercises with tips, most with a drawing
 - Personal records and a history calendar
 - Daily weight with a 7-day average, and daily steps
 - 8 badges, workout reminders, and kg or lb
+- An account that keeps everything when you change phones
 
 <p>
+  <img src="docs/screenshots/group.png" width="32%" alt="Leaderboard of a group of six friends, each with the workouts they did out of their own weekly goal" />
   <img src="docs/screenshots/ranks.png" width="32%" alt="XP and Ranks page showing Silver rank, level 6 and how XP is earned" />
-  <img src="docs/screenshots/profile.png" width="32%" alt="Profile with lifetime numbers, badges and all-time records" />
-  <img src="docs/screenshots/history.png" width="32%" alt="History calendar for December with 21 workouts" />
+  <img src="docs/screenshots/history.png" width="32%" alt="History calendar for December with 24 workouts" />
 </p>
 
 <sub>The screenshots show made-up demo data.</sub>
 
 ## Status
 
-In development, Android first. Plans, logging, streaks, Comeback, XP and ranks work today. Accounts, sync and private groups are connected to their server and being tested. Onboarding and a closed beta come next. See the [build plan](docs/implementation.md).
+In development, Android first. Everything above is built. A closed beta with friends comes next, then the Play Store. See the [build plan](docs/implementation.md) and [the way to the Play Store](docs/play-store.md).
 
 ## Run it
 
@@ -78,7 +82,10 @@ Reading steps from Android's Health Connect needs a build of its own. In Expo Go
 | `src/theme/` | Colours, type and spacing |
 | `src/lib/` | Pure logic with tests: streak, XP, records |
 | `src/db/` | Schema, migrations and queries |
+| `src/cloud/` | Accounts, sync and groups |
+| `supabase/` | Tables, access rules and [numbers](docs/analytics.md) of the server |
 | `website/` | [taruntm.github.io/Rizen](https://taruntm.github.io/Rizen/): start page, privacy policy, invite links |
+| `store/` | Pictures for the Play Store |
 | `docs/` | [Product spec](docs/PRD.md), [design system](docs/design-system.md), [build plan](docs/implementation.md), [learnings](docs/learnings.md) |
 
 ## Credits

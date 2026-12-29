@@ -45,9 +45,13 @@ src/
   theme/             # colors.ts, typography.ts, spacing.ts
   components/        # shared UI (Button, Card, ProgressRing, XPBar, Chip…)
   db/                # schema.ts, migrations, queries
+  cloud/             # accounts, sync, groups, statistics (Supabase, PostHog)
   stores/            # zustand stores
   lib/               # xp.ts, streak.ts, pr.ts (pure logic + tests)
-docs/                # PRD.md, implementation.md, design-system.md, learnings.md
+docs/                # PRD.md, implementation.md, design-system.md, learnings.md, and guides
+supabase/            # SQL files for the server; numbers.sql only reads
+website/             # GitHub Pages: privacy policy, invites. `npm run website` publishes it
+store/               # pictures for the Play Store
 ```
 
 ## Commands
