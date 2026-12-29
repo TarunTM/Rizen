@@ -76,8 +76,8 @@ export default function GroupsScreen() {
           </View>
           <MessageCard
             title="Find your crew"
-            text="Start a group with the people you train with and share its code, or join a friend’s group."
-            note="Private: only people with your code can join."
+            text="Start a group with the people you train with and send them the link, or join a friend’s group."
+            note="Private: only people with your link or code can join."
           >
             <Button label="Create a group" onPress={create} />
             <Button label="Join with a code" variant="secondary" onPress={join} />

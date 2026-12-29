@@ -99,7 +99,7 @@ export function GroupMenu({
           open
           onClose={close}
           title="Make a new code?"
-          text="The old one stops working. Everybody in the group stays in it."
+          text="The old code and the old link stop working. Everybody in the group stays in it."
         >
           <SheetButtons>
             {cancel}

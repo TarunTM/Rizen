@@ -36,6 +36,7 @@ export function MemberSheet({
   const isYou = id === group.youId;
   const firstName = shortNames(group.members).get(id)!;
   const workouts = group.checkins.filter(({ userId }) => userId === id);
+  const nudgeable = canNudge(member, group.youId);
 
   return (
     <Sheet
@@ -49,7 +50,9 @@ export function MemberSheet({
         <View style={styles.workouts}>
           {workouts.length === 0 ? (
             <AppText color="textSecondary">
-              {isYou ? 'Your week starts with the first one.' : 'No workout yet. A nudge may help.'}
+              {isYou
+                ? 'Your week starts with the first one.'
+                : `No workout yet.${nudgeable ? ' A nudge may help.' : ''}`}
             </AppText>
           ) : (
             workouts.map((workout) => (
@@ -66,7 +69,7 @@ export function MemberSheet({
         </View>
       </View>
       <SheetButtons>
-        {canNudge(member, group.youId) ? (
+        {nudgeable ? (
           <Button label={`Nudge ${firstName}`} flat onPress={onNudge} />
         ) : nudgedToday && !isYou && !trainedToday ? (
           <AppText color="textSecondary" style={styles.nudged}>
