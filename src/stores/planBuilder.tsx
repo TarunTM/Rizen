@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/Button';
 import { Sheet, SheetButtons } from '@/components/Sheet';
 import { getPlan, savePlan } from '@/db/plans';
+import { getUser } from '@/db/user';
 import {
   changeDay,
   newDraft,
@@ -50,16 +51,23 @@ export function usePlanBuilder(): PlanBuilder {
   return builder;
 }
 
+type PlanBuilderProviderProps = {
+  planId: string;
+  /** For a new plan, if you chose them already */
+  restDays?: number[];
+  children: ReactNode;
+};
+
 /**
  * Holds the plan while you go through the three steps. Nothing is saved until the last step, so
  * leaving earlier asks first.
  */
-export function PlanBuilderProvider({ planId, children }: { planId: string; children: ReactNode }) {
+export function PlanBuilderProvider({ planId, restDays, children }: PlanBuilderProviderProps) {
   const router = useRouter();
 
   const [original] = useState(() => (planId === 'new' ? undefined : getPlan(planId)));
   const [start] = useState(() => {
-    if (!original) return newDraft();
+    if (!original) return newDraft({ goal: getUser().goal ?? undefined, restDays });
     return original.source === 'user' ? toDraft(original) : toCopy(original, `My ${original.name}`);
   });
   const [draft, setDraft] = useState(start);

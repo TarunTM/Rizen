@@ -37,12 +37,17 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 ## 5. Onboarding (target: first workout within 90 s)
 1. Log in or sign up first (Google, or email + password). Your account holds everything you have in
    Rizen. After that the app also opens without a connection. No phone OTP: every SMS costs money.
-   (Until 28 Dec 2026 an account was optional. The onboarding around it is still to be designed.)
-2. Goal: Strength / Hypertrophy / Endurance / General
-3. Experience: Beginner / Inconsistent / Regular
-4. Days per week (2–6) and rest days
-5. Pick a starter plan or build your own
-6. Reminder time (optional)
+2. Then five questions, one on each page. A tap on an answer goes on by itself, Back and Skip are always there.
+   With every answer the ring of the logo climbs: at the end the sun is up.
+   1. Goal: Strength / Hypertrophy / Endurance / General. It sets the reps and the rest in your plan
+   2. How often you train: just starting / on and off / most weeks. It decides how many days we suggest: 2, 3 or 4
+   3. Days per week (2–6) and rest days
+   4. Your first week: a starter plan that fits your answers, with the days it falls on. Or another plan, or
+      build your own
+   5. Reminder time (optional)
+3. "You're ready": your first workout with Start. Somebody who came with an invite goes to the group first.
+4. The questions come once for each account, not on every phone. Whoever has a plan or a workout already never
+   sees them.
 
 ## 6. Plans (final, as in Figma)
 - Starter plans: Beginner Full Body 2-day, Full Body 3-day, Upper/Lower 4-day, Push Pull Legs

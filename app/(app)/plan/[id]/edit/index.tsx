@@ -18,16 +18,10 @@ import { ChoiceTile } from '@/components/ChoiceTile';
 import { Page } from '@/components/Page';
 import { StepProgress } from '@/components/StepProgress';
 import { TextField } from '@/components/TextField';
+import { DaysPerWeek, RestDays } from '@/components/WeekTiles';
 import { GOALS, type Goal } from '@/db/schema';
 import { capitalize } from '@/lib/format';
-import {
-  countWorkoutDays,
-  dayName,
-  setWorkoutDays,
-  toggleRestDay,
-  whyNotToggle,
-} from '@/lib/planDraft';
-import { DAYS_PER_WEEK, formatWeekdays, toWorkoutDays, WEEKDAYS } from '@/lib/week';
+import { countWorkoutDays, dayName, setWorkoutDays, toggleRestDay } from '@/lib/planDraft';
 import { usePlanBuilder } from '@/stores/planBuilder';
 import { screenPadding, spacing } from '@/theme';
 
@@ -39,8 +33,6 @@ export default function BasicsStep() {
   const nameField = useRef<TextInputInstance>(null);
   const scroll = useRef<ScrollViewInstance>(null);
   const [nameMissing, setNameMissing] = useState(false);
-  /** Why the weekday you tapped didn't change */
-  const [restHint, setRestHint] = useState<string | null>(null);
 
   const workoutDays = countWorkoutDays(draft);
   // Days you filled in before choosing fewer days a week.
@@ -50,15 +42,8 @@ export default function BasicsStep() {
 
   const chooseGoal = (goal: Goal) => setDraft((current) => ({ ...current, goal }));
 
-  const chooseDays = (count: number) => {
-    setDraft((current) => setWorkoutDays(current, count));
-    setRestHint(null);
-  };
-
-  const toggleDay = (weekday: number) => {
-    setRestHint(whyNotToggle(draft, weekday));
-    setDraft((current) => toggleRestDay(current, weekday));
-  };
+  const chooseDays = (count: number) => setDraft((current) => setWorkoutDays(current, count));
+  const toggleDay = (weekday: number) => setDraft((current) => toggleRestDay(current, weekday));
 
   const next = () => {
     if (draft.name.trim() === '') {
@@ -122,18 +107,7 @@ export default function BasicsStep() {
         </Field>
 
         <Field label="Days per week">
-          <View style={styles.numbers}>
-            {DAYS_PER_WEEK.map((count) => (
-              <ChoiceTile
-                key={count}
-                label={String(count)}
-                aria-label={`${count} days per week`}
-                square
-                selected={count === workoutDays}
-                onPress={() => chooseDays(count)}
-              />
-            ))}
-          </View>
+          <DaysPerWeek restDays={draft.restDays} onChoose={chooseDays} />
           {leftOut.length > 0 ? (
             <AppText color="amber">
               {leftOut.map(({ name }) => name).join(' and ')} won’t be saved with {workoutDays}{' '}
@@ -143,24 +117,7 @@ export default function BasicsStep() {
         </Field>
 
         <Field label="Rest days">
-          <View style={styles.weekdays}>
-            {WEEKDAYS.map((name, weekday) => {
-              const isRest = draft.restDays.includes(weekday);
-              return (
-                <ChoiceTile
-                  key={name}
-                  label={name.charAt(0)}
-                  aria-label={`${name}, ${isRest ? 'rest day' : 'workout day'}`}
-                  square
-                  selected={isRest}
-                  onPress={() => toggleDay(weekday)}
-                />
-              );
-            })}
-          </View>
-          <AppText color={restHint ? 'amber' : 'textSecondary'}>
-            {restHint ?? `You train on ${formatWeekdays(toWorkoutDays(draft.restDays))}`}
-          </AppText>
+          <RestDays restDays={draft.restDays} onToggle={toggleDay} />
         </Field>
       </ScrollView>
     </Page>
@@ -194,14 +151,5 @@ const styles = StyleSheet.create({
   goal: {
     // Two in a row: together with the gap, a third one doesn't fit.
     flexBasis: '40%',
-  },
-  numbers: {
-    flexDirection: 'row',
-    gap: spacing.sm,
-  },
-  weekdays: {
-    flexDirection: 'row',
-    // Seven in a row, so little space between them: each one stays wide enough for a thumb.
-    gap: spacing.xs,
   },
 });

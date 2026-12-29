@@ -76,7 +76,10 @@ export default function RootLayout() {
             <Stack.Protected guard={lock === 'open'}>
               <Stack.Screen name="(app)" />
             </Stack.Protected>
-            <Stack.Protected guard={lock !== 'open'}>
+            <Stack.Protected guard={lock === 'welcome'}>
+              <Stack.Screen name="welcome" />
+            </Stack.Protected>
+            <Stack.Protected guard={lock === 'locked' || lock === 'unknown'}>
               <Stack.Screen name="sign-in" />
             </Stack.Protected>
           </Stack>

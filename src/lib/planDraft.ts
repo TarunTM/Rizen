@@ -47,12 +47,15 @@ export const MAX_SETS = 20;
 
 const emptyDay = (): DraftDay => ({ id: null, name: '', exercises: [] });
 
-export function newDraft(): PlanDraft {
+export function newDraft({
+  goal = 'general',
+  restDays = suggestRestDays(DEFAULT_WORKOUT_DAYS),
+}: Partial<Pick<PlanDraft, 'goal' | 'restDays'>> = {}): PlanDraft {
   return {
     name: '',
-    goal: 'general',
-    restDays: suggestRestDays(DEFAULT_WORKOUT_DAYS),
-    days: Array.from({ length: DEFAULT_WORKOUT_DAYS }, emptyDay),
+    goal,
+    restDays,
+    days: Array.from({ length: countWorkoutDays({ restDays }) }, emptyDay),
   };
 }
 
@@ -130,15 +133,16 @@ export function whyNotToggle({ restDays }: Pick<PlanDraft, 'restDays'>, weekday:
 }
 
 /** Turns a rest day into a workout day, or the other way round. */
-export function toggleRestDay(draft: PlanDraft, weekday: number): PlanDraft {
-  if (whyNotToggle(draft, weekday) !== null) return draft;
-
-  const isRest = (day: number) =>
-    day === weekday ? !draft.restDays.includes(day) : draft.restDays.includes(day);
-  return withRestDays(
-    draft,
-    WEEKDAYS.map((_, day) => day).filter(isRest),
+export function toggleWeekday(restDays: number[], weekday: number): number[] {
+  if (whyNotToggle({ restDays }, weekday) !== null) return restDays;
+  return WEEKDAYS.map((_, day) => day).filter(
+    (day) => restDays.includes(day) !== (day === weekday),
   );
+}
+
+export function toggleRestDay(draft: PlanDraft, weekday: number): PlanDraft {
+  const restDays = toggleWeekday(draft.restDays, weekday);
+  return restDays === draft.restDays ? draft : withRestDays(draft, restDays);
 }
 
 export function changeDay(

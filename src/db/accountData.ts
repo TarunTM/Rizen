@@ -47,6 +47,7 @@ const READ: { [P in Part]: () => AccountData[P] } = {
       nudges: you.nudges,
       character: you.character,
       hadGroup: you.hadGroup,
+      onboarded: you.onboarded,
     };
   },
 

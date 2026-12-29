@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, isNotNull, notInArray, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, isNotNull, notInArray, or, sql } from 'drizzle-orm';
 
 import { db, type Transaction } from '@/db/client';
 import { updateSchedule } from '@/db/schedule';
@@ -48,6 +48,17 @@ export function getPlan(id: string) {
 }
 
 export type FullPlan = NonNullable<ReturnType<typeof getPlan>>;
+
+/** False for somebody new. A starter plan only counts if you follow it. */
+export function hasPlanOrWorkouts(): boolean {
+  const plan = db
+    .select({ id: plans.id })
+    .from(plans)
+    .where(or(eq(plans.isCurrent, true), eq(plans.source, 'user')))
+    .limit(1)
+    .get();
+  return plan !== undefined || db.select({ id: workouts.id }).from(workouts).limit(1).get() !== undefined;
+}
 
 /** The day of this plan you finished last. Null if you haven't started it. */
 export function getLastDoneDay(planId: string): number | null {

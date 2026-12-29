@@ -9,6 +9,7 @@ import { markAllUnsent, sendToAccount } from '@/db/sending';
 import { getUser, updateUser } from '@/db/user';
 import { forgetSession, useSession } from '@/stores/session';
 import { restoreUnits } from '@/stores/units';
+import { checkWelcome } from '@/stores/welcome';
 
 type OwnData = {
   /**
@@ -28,8 +29,11 @@ export const useOwnData = create<OwnData>(() => ({
   error: null,
 }));
 
-const show = (state: OwnData['state'], error: unknown = null) =>
+function show(state: OwnData['state'], error: unknown = null) {
+  // First, so the app doesn't flash up behind the questions for a new account.
+  if (state === 'ready') checkWelcome();
   useOwnData.setState({ state, error });
+}
 
 /** Removes everything of the last person from this phone. */
 export function emptyPhone() {

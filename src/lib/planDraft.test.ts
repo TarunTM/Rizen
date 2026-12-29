@@ -59,6 +59,12 @@ describe('number of days', () => {
     expect(draft.restDays).toEqual([1, 3, 5, 6]);
   });
 
+  test('or the days and the goal you chose in the first questions', () => {
+    const draft = newDraft({ goal: 'strength', restDays: [0] });
+    expect(draft.goal).toBe('strength');
+    expect(usedDays(draft)).toHaveLength(6);
+  });
+
   test('every number from 2 to 6 gets as many days', () => {
     for (const count of [2, 3, 4, 5, 6]) {
       const draft = setWorkoutDays(newDraft(), count);

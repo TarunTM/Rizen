@@ -12,6 +12,7 @@ import { TabBar } from '@/components/TabBar';
 import { HomeIcon, PlansIcon } from '@/components/TabIcons';
 import { WorkoutBar } from '@/components/WorkoutBar';
 import { useSession } from '@/stores/session';
+import { forgetBuilding, useWelcome } from '@/stores/welcome';
 import { colors } from '@/theme';
 
 /** The order here is the order in the bar. Record comes after the second one. */
@@ -30,6 +31,17 @@ export default function TabLayout() {
   useEffect(() => {
     if (useSession.getState().session) router.navigate('/workout');
   }, [router]);
+
+  // The last thing you chose in the first questions
+  const building = useWelcome((welcome) => welcome.building);
+  useEffect(() => {
+    if (!building) return;
+    forgetBuilding();
+    router.navigate({
+      pathname: '/plan/[id]/edit',
+      params: { id: 'new', restDays: building.join('') },
+    });
+  }, [building, router]);
 
   // You opened a friend's invite link. It waited until you were signed in.
   const invite = useInvite(({ code }) => code);

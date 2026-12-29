@@ -28,6 +28,8 @@ export type ProfileData = {
   nudges: boolean;
   character: string | null;
   hadGroup: boolean;
+  /** You answered the first questions, so another phone doesn't ask again. */
+  onboarded: boolean;
 };
 
 export type PlanData = {
@@ -102,9 +104,10 @@ const MERGE: {
       name: winner.name ?? other.name,
       goal: winner.goal ?? other.goal,
       experience: winner.experience ?? other.experience,
-      // Not in what an older version of the app sent
+      // These can be missing in what an older version of the app sent.
       character: winner.character ?? other.character ?? null,
       hadGroup: phone.hadGroup || account.hadGroup,
+      onboarded: phone.onboarded || (account.onboarded ?? false),
     };
   },
 

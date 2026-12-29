@@ -82,7 +82,7 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 - [ ] Move the demo data into Tarun's account (later)
 
 ## Phase 7 — Polish + beta (~1–2 weeks)
-- [ ] Onboarding flow (≤ 90 s to first workout)
+- [x] Onboarding flow (≤ 90 s to first workout): five questions, a first week that fits your answers, then Start
 - [ ] Empty states, loading states, error states
 - [ ] PostHog analytics: activation, week-4 retention, Comeback conversion
 - [x] Website: start page, privacy policy, invite page and a page to delete your account (`website/`, on GitHub Pages)
@@ -92,7 +92,7 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 ## Data model (SQLite now, mirrored in Supabase in Phase 6)
 | Table | Key fields |
 |---|---|
-| users | id, name, goal, experience, weekly_goal (empty: as the plan), units, level, xp, step_goal, reminder_time, nudges, character, had_group, account_id (whose account has the workouts) |
+| users | id, name, goal, experience, weekly_goal (empty: as the plan), units, level, xp, step_goal, reminder_time, nudges, character, had_group, onboarded (you had the first questions), account_id (whose account has the workouts) |
 | exercises | id, name, muscle, equipment, image, cues, position (common ones first) |
 | plans | id, name, goal, days_per_week, rest_days, is_current, source |
 | daily_log | day, weight (kg), steps (typed), steps_counted (by the phone) |

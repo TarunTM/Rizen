@@ -1,6 +1,7 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import FlaskConical from 'lucide-react-native/icons/flask-conical';
 import Palette from 'lucide-react-native/icons/palette';
+import Sunrise from 'lucide-react-native/icons/sunrise';
 import { useCallback, useState, type ReactNode } from 'react';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 
@@ -35,6 +36,7 @@ import { DAYS_PER_WEEK } from '@/lib/week';
 import { levelOf } from '@/lib/xp';
 import { useNotificationAccess } from '@/notifications/setup';
 import { changeUnits, useUnits } from '@/stores/units';
+import { showWelcome } from '@/stores/welcome';
 import { screenPadding, spacing } from '@/theme';
 
 const STEP_GOALS = [4000, 6000, 8000, 10_000, 12_000];
@@ -152,6 +154,14 @@ export default function SettingsScreen() {
                 value={isDemo ? 'On' : 'Off'}
                 onPress={() => switchDemo(!isDemo)}
               />
+              {isDemo ? (
+                // Not with your own data: at the end it picks a plan for you.
+                <SettingsRow
+                  icon={Sunrise}
+                  label="See the first questions"
+                  onPress={showWelcome}
+                />
+              ) : null}
               <SettingsRow
                 icon={Palette}
                 label="See the components"

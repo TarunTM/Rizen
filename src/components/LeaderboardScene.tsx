@@ -1,10 +1,10 @@
 import Plus from 'lucide-react-native/icons/plus';
 import { useState } from 'react';
-import { Image, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
-import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Character } from '@/components/Character';
+import { Landscape } from '@/components/Landscape';
 import { Pressable } from '@/components/Pressable';
 import { Rise } from '@/components/Rise';
 import { charactersOf, type CharacterId } from '@/lib/characters';
@@ -56,7 +56,12 @@ export function LeaderboardScene({
       style={styles.scene}
       onLayout={({ nativeEvent }) => setHeight(nativeEvent.layout.height)}
     >
-      <Landscape width={width} height={height} />
+      <Landscape
+        width={width}
+        height={height}
+        horizon={HORIZON}
+        sun={{ x: width * 0.76, y: height * HORIZON - 40 }}
+      />
       {height > 0 ? (
         <ScrollView
           // Another period starts from the ground again, with you in the middle.
@@ -174,61 +179,6 @@ function EmptyColumn({ index, onPress }: { index: number; onPress: () => void })
   );
 }
 
-/** Before sunrise: two hills, and our ring coming up behind them. */
-function Landscape({ width, height }: { width: number; height: number }) {
-  const horizon = height * HORIZON;
-  const sun = { x: width * 0.76, y: horizon - 40 };
-  const hill = (points: [number, number][]) =>
-    // Every hill is one soft line through these points, as parts of the width and the height.
-    points.reduce((path, [x, y], index) => {
-      const [px, py] = points[index - 1] ?? [x, y];
-      const middle = ((px + x) / 2) * width;
-      return index === 0
-        ? `M0 ${height} L${x * width} ${y * height}`
-        : `${path} C${middle} ${py * height} ${middle} ${y * height} ${x * width} ${y * height}`;
-    }, '') + ` L${width} ${height}Z`;
-
-  return (
-    <View aria-hidden style={styles.landscape}>
-      <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
-        <Defs>
-          <RadialGradient id="light">
-            <Stop offset={0} stopColor={colors.sun} stopOpacity={0.26} />
-            <Stop offset={0.45} stopColor={colors.sun} stopOpacity={0.09} />
-            <Stop offset={1} stopColor={colors.sun} stopOpacity={0} />
-          </RadialGradient>
-        </Defs>
-        <Circle cx={sun.x} cy={sun.y} r={190} fill="url(#light)" />
-      </Svg>
-      <Image
-        source={require('../../assets/splash-icon.png')}
-        fadeDuration={0}
-        style={[styles.sun, { left: sun.x - SUN / 2, top: sun.y - SUN / 2 }]}
-      />
-      <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
-        <Path
-          d={hill([
-            [0, HORIZON + 0.03],
-            [0.32, HORIZON - 0.06],
-            [0.66, HORIZON + 0.05],
-            [1, HORIZON - 0.03],
-          ])}
-          fill={colors.hillFar}
-        />
-        <Path
-          d={hill([
-            [0, HORIZON + 0.2],
-            [0.4, HORIZON + 0.13],
-            [0.72, HORIZON + 0.2],
-            [1, HORIZON + 0.1],
-          ])}
-          fill={colors.hillNear}
-        />
-      </Svg>
-    </View>
-  );
-}
-
 const OTHER = { width: 104, head: 92 };
 const YOURS = { width: 134, head: 118 };
 const GAP = 14;
@@ -240,7 +190,6 @@ const FADES = 120;
 
 /** From the top of the scene, as a part of its height */
 const HORIZON = 0.5;
-const SUN = 128;
 
 const TONES = {
   you: { fill: 'columnYou', place: 'placeYou', text: 'onPrimary' },
@@ -254,15 +203,6 @@ const styles = StyleSheet.create({
     minHeight: 400,
     overflow: 'hidden',
     backgroundImage: gradients.sky,
-  },
-  landscape: {
-    ...StyleSheet.absoluteFill,
-  },
-  sun: {
-    position: 'absolute',
-    width: SUN,
-    height: SUN,
-    opacity: 0.34,
   },
   columns: {
     flexGrow: 1,

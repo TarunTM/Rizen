@@ -27,7 +27,7 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | recordSheet | #12171F | The Record sheet |
 | badgeDisc | #050C14 | The disc behind the icon of a badge |
 | placeYou, placeFirst, placeOther | #3D4C96, #6B4708, #8593BC | The big number on a column of the leaderboard |
-| hillFar, hillNear, sun | #141B30, #10162A, #A9B8F5 | The landscape behind the leaderboard |
+| hillFar, hillNear, sun | #141B30, #10162A, #A9B8F5 | The landscape behind the leaderboard and the first questions |
 
 Text on lime: #0B0F1A.
 
@@ -168,6 +168,15 @@ badges in Figma, the other three follow the same recipe with our own colours.
   one: open the SVG in Figma, export it as a PNG of 360 × 360 with the same name. Asleep = grey (72%) and darker (74%).
 - **Group pictures:** round, 8 white icons on the gradients of the muscle groups, 4 in a row
 - **While something loads:** grey shapes in the place of what comes (`Skeleton.tsx`), not a spinner on an empty page
+- **First questions:** one question on a page. On top the landscape of the leaderboard, at most 36% of the height,
+  with our ring of up to 148 in the middle: with each answer it climbs from behind the hills (0.7 s) and gets
+  brighter, until it is all there on the last page. Over it Back, five dawn bars and "Skip". Then the question as
+  display, one grey line and the answers. The next page comes in from the right by 32 (0.24 s), Back from the left.
+  Without movement if the phone has animations switched off.
+- **Big choice:** an answer with a page for itself. At least 72 high, surface, border, radius 16: cardTitle and what it
+  means for you in grey. Chosen = surface2, white border and a check, as on the small choices.
+- **First week:** the picture (56) and name of the plan, then one line for each workout: "Today", "Fri", "Mon" and
+  its name, with the muscles below it as long as there are no more than 4.
 - **Sign-in:** the ring (120) in the centre, title, one grey line, then the form. Google is a pill on
   surface2 below "OR".
 - **Page header:** round back button and a centred title. Settings has a plain arrow and a big title.

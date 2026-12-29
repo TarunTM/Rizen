@@ -21,6 +21,9 @@ const id = () =>
 export const GOALS = ['strength', 'hypertrophy', 'endurance', 'general'] as const;
 export type Goal = (typeof GOALS)[number];
 
+export const EXPERIENCES = ['beginner', 'inconsistent', 'regular'] as const;
+export type Experience = (typeof EXPERIENCES)[number];
+
 export const EQUIPMENT = [
   'barbell',
   'dumbbell',
@@ -37,10 +40,10 @@ export type Equipment = (typeof EQUIPMENT)[number];
 /** Holds a single row: you. */
 export const users = sqliteTable('users', {
   id: id(),
-  // Empty until onboarding asks for them.
   name: text('name'),
+  /** What you train for, and how often you did so far. From the first questions, empty if skipped. */
   goal: text('goal', { enum: GOALS }),
-  experience: text('experience', { enum: ['beginner', 'inconsistent', 'regular'] }),
+  experience: text('experience', { enum: EXPERIENCES }),
   /** Workouts per week, if you chose a goal of your own. Empty: the workout days of your plan. */
   weeklyGoal: integer('weekly_goal'),
   units: text('units', { enum: ['kg', 'lb'] })
@@ -59,6 +62,8 @@ export const users = sqliteTable('users', {
   character: text('character'),
   /** Once you created or joined a group, also after you left it. For the badge. */
   hadGroup: integer('had_group', { mode: 'boolean' }).notNull().default(false),
+  /** You answered the questions for new people, or skipped them. */
+  onboarded: integer('onboarded', { mode: 'boolean' }).notNull().default(false),
   /** The account your workouts were sent to. With another one, everything is sent again. */
   accountId: text('account_id'),
 });

@@ -17,6 +17,7 @@ const profile = (changes: Partial<ProfileData> = {}): ProfileData => ({
   nudges: true,
   character: null,
   hadGroup: false,
+  onboarded: false,
   ...changes,
 });
 
@@ -59,6 +60,15 @@ describe('profile', () => {
 
   test('a name you typed before you had an account isn’t lost', () => {
     expect(mergePart('profile', phone, profile(), true).name).toBe('Ace');
+  });
+
+  test('the first questions are only asked once, on whichever phone', () => {
+    const answered = profile({ onboarded: true });
+    expect(mergePart('profile', profile(), answered, false).onboarded).toBe(true);
+    expect(mergePart('profile', answered, profile(), true).onboarded).toBe(true);
+    // An older version of the app didn't know them.
+    const { onboarded: _, ...old } = profile();
+    expect(mergePart('profile', profile(), old as ProfileData, true).onboarded).toBe(false);
   });
 
   test('later, the phone wins, but fills its gaps', () => {
