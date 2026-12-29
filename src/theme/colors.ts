@@ -55,6 +55,15 @@ export const colors = {
   /** Bars of a chart that aren't the one you look at. Just light enough to see on a card (3:1). */
   chartMuted: '#647089',
 
+  /** The big number on a column of the leaderboard: yours, first place, everybody else */
+  placeYou: '#3D4C96',
+  placeFirst: '#6B4708',
+  placeOther: '#8593BC',
+  /** The hills behind the leaderboard, far and near, and the sun that comes up behind them */
+  hillFar: '#141B30',
+  hillNear: '#10162A',
+  sun: '#A9B8F5',
+
   /** The disc behind the icon of a badge */
   badgeDisc: '#050C14',
 

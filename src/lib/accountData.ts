@@ -26,6 +26,7 @@ export type ProfileData = {
   stepGoal: number;
   reminderTime: string | null;
   nudges: boolean;
+  character: string | null;
   hadGroup: boolean;
 };
 
@@ -101,6 +102,8 @@ const MERGE: {
       name: winner.name ?? other.name,
       goal: winner.goal ?? other.goal,
       experience: winner.experience ?? other.experience,
+      // Not in what an older version of the app sent
+      character: winner.character ?? other.character ?? null,
       hadGroup: phone.hadGroup || account.hadGroup,
     };
   },

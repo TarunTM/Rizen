@@ -5,6 +5,7 @@ import { Keyboard, ScrollView, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
+import { CharacterField } from '@/components/CharacterField';
 import { Page } from '@/components/Page';
 import { TextField } from '@/components/TextField';
 import { getUser, updateUser } from '@/db/user';
@@ -69,6 +70,7 @@ export function GroupForm(props: GroupFormProps) {
           </FormField>
         ) : null}
         {children}
+        <CharacterField />
         {error?.typed === typed ? (
           <AppText role="alert" color="flame">
             {error.text}
@@ -77,7 +79,8 @@ export function GroupForm(props: GroupFormProps) {
         <Card outlined>
           <AppText variant="bodyStrong">What your group sees</AppText>
           <AppText color="textSecondary">
-            Your name, your weekly goal, and which workouts you finished this week with their time.
+            Your name, character and weekly goal, how many workouts you did this week, month and
+            year, and which ones this week with their time.
           </AppText>
           <AppText color="textSecondary">
             Never what you lift, your records, your body weight, your steps or your notes.

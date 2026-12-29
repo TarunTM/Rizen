@@ -55,6 +55,8 @@ export const users = sqliteTable('users', {
   reminderTime: text('reminder_time'),
   /** One message on the day after a missed workout */
   nudges: integer('nudges', { mode: 'boolean' }).notNull().default(true),
+  /** Your animal on the leaderboard, see lib/characters.ts. Empty: we picked one for you. */
+  character: text('character'),
   /** Once you created or joined a group, also after you left it. For the badge. */
   hadGroup: integer('had_group', { mode: 'boolean' }).notNull().default(false),
   /** The account your workouts were sent to. With another one, everything is sent again. */

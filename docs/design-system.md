@@ -26,6 +26,8 @@ If the older "The RIZEN Design System" page (Milestone 3) says something else, t
 | navBar | #10141F | Bottom navigation, keypad |
 | recordSheet | #12171F | The Record sheet |
 | badgeDisc | #050C14 | The disc behind the icon of a badge |
+| placeYou, placeFirst, placeOther | #3D4C96, #6B4708, #8593BC | The big number on a column of the leaderboard |
+| hillFar, hillNear, sun | #141B30, #10162A, #A9B8F5 | The landscape behind the leaderboard |
 
 Text on lime: #0B0F1A.
 
@@ -66,6 +68,7 @@ badges in Figma, the other three follow the same recipe with our own colours.
 | title | 22 / 800, −0.5% tracking | "Push Pull Legs" |
 | stat | 22 / 900, −0.5% tracking | "52:18" |
 | statSmall | 18 / 900 | Numbers next to each other: "5,240" on Last Workout |
+| placeLarge, place | 54 and 44 / 900 | Your place on the leaderboard, and the others |
 | pageTitle | 28 / 700 | "Settings" |
 | name | 20 / 700 | Your name on Profile and in Settings |
 | heading | 18 / 700 | "New Plan" |
@@ -147,15 +150,24 @@ badges in Figma, the other three follow the same recipe with our own colours.
 - **Badge:** 64. On Profile in one row that runs off the edge, on Achievements four in a row with the
   name below it. Not earned yet = grey, and its ring fills up in colour.
 - **Best set:** exercise tile, name and estimated 1-rep max, the weight as statSmall on the right
-- **Group in the list:** picture of 48, name, members and how many trained today, arrow. Below it "You’re 2nd
-  this week", "68% together" and a bar. Before your first workout of the week it says only "This week".
-- **Group card (page of a group):** picture of 48, name as title, members, outlined "Invite" pill. "Together this
-  week" with the % and a bar.
-- **Leaderboard:** place, avatar of 36, name with "4 of 5" below it, % on the right. Your row is on dawn at
-  14%. First place in amber. "Nudge" is a small outlined button, only for who
-  hasn't trained today; afterwards it says "Nudged". No red, and nothing about missed days.
-- **Check-ins:** avatar, "**Name** finished Push Day", minutes below it
-- **Group pictures:** 8 white icons on the gradients of the muscle groups, 4 in a row
+- **Group in the list:** like a chat in WhatsApp. No card, from edge to edge, 78 high: round picture of 54, name,
+  grey "2/5 trained today", your place on the right ("2nd", amber when first, "–" before your first
+  workout of the week). Nothing else. "New group" floats at the bottom, as on Plans.
+- **Page of a group:** header like a chat: back, round picture of 40, name with "6 members" below it, invite, menu.
+  Then "Leaderboard" with one grey line about you, and Week / Month / Year.
+- **Leaderboard:** a landscape before sunrise, with the ring of our logo coming up behind the hills. Everybody
+  stands on a column that climbs to the right: the closer to your own goal, the higher. Others are 104 wide in
+  slate, you are 134 wide in dawn with a white "You", first place is amber. On the column: name, place, "4 of 5".
+  You start in the middle. The columns fade into the page and rise once, one after the other (0.4 s).
+  Alone in a group: two dashed columns that say "Invite".
+- **Today (in a group):** card with radius 28. Awake in colour with a dawn check = trained today. Grey and asleep =
+  not yet, with a small "Nudge" below it, afterwards "Nudged". No red, and nothing about missed days.
+- **A nudge you got:** looks like a message: the character of your friend and a bubble on surface2.
+- **Characters:** 12 gym animals of our own, drawn like stickers with a light outline, each awake and asleep.
+  `assets/characters/` has the PNGs the app uses (360 × 360) and `assets/characters/svg/` the drawings. To change
+  one: open the SVG in Figma, export it as a PNG of 360 × 360 with the same name. Asleep = grey (72%) and darker (74%).
+- **Group pictures:** round, 8 white icons on the gradients of the muscle groups, 4 in a row
+- **While something loads:** grey shapes in the place of what comes (`Skeleton.tsx`), not a spinner on an empty page
 - **Sign-in:** the ring (120) in the centre, title, one grey line, then the form. Google is a pill on
   surface2 below "OR".
 - **Page header:** round back button and a centred title. Settings has a plain arrow and a big title.

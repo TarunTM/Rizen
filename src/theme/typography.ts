@@ -27,6 +27,9 @@ export const typography = {
     letterSpacing: -0.11,
     fontVariant: ['tabular-nums'],
   },
+  /** Your place on the leaderboard, on your column. The others are a bit smaller. */
+  placeLarge: { fontFamily: fonts.black, fontSize: 54, lineHeight: 60, letterSpacing: -1 },
+  place: { fontFamily: fonts.black, fontSize: 44, lineHeight: 50, letterSpacing: -0.8 },
   /** Numbers next to each other on a card */
   statSmall: {
     fontFamily: fonts.black,

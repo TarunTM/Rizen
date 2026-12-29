@@ -9,7 +9,7 @@ import Trophy from 'lucide-react-native/icons/trophy';
 import Zap from 'lucide-react-native/icons/zap';
 import { StyleSheet, View } from 'react-native';
 
-import { colors, gradients, radius, size, type GradientToken } from '@/theme';
+import { colors, gradients, radius, type GradientToken } from '@/theme';
 
 /** The ids are saved on the server, so never change them. */
 export const GROUP_ICONS = {
@@ -25,23 +25,36 @@ export const GROUP_ICONS = {
 
 export type GroupIconId = keyof typeof GROUP_ICONS;
 
+/** In a list, and above the leaderboard of the group */
+const SIZES = {
+  medium: { circle: 54, icon: 26 },
+  small: { circle: 40, icon: 20 },
+} as const;
+
+type GroupIconProps = { id: string; size?: keyof typeof SIZES };
+
 /** The picture of a group. A dumbbell if a newer version of the app has one we don't know. */
-export function GroupIcon({ id }: { id: string }) {
+export function GroupIcon({ id, size = 'medium' }: GroupIconProps) {
   const { icon: Icon, gradient } = GROUP_ICONS[id as GroupIconId] ?? GROUP_ICONS.dumbbell;
+  const { circle, icon } = SIZES[size];
   return (
     // Hidden from screen readers: the name is always written next to it.
-    <View aria-hidden style={[styles.tile, { backgroundImage: gradients[gradient] }]}>
-      <Icon size={size.icon} color={colors.text} />
+    <View
+      aria-hidden
+      style={[
+        styles.circle,
+        { width: circle, height: circle, backgroundImage: gradients[gradient] },
+      ]}
+    >
+      <Icon size={icon} color={colors.text} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  tile: {
-    width: size.tile,
-    height: size.tile,
+  circle: {
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.option,
+    borderRadius: radius.full,
   },
 });

@@ -32,14 +32,21 @@ let sentProfile = '';
 
 /** What your group may see */
 async function sendProfile(userId: string) {
-  const { name } = getUser();
+  const { name, character } = getUser();
   const values = {
     p_name: name ?? NO_NAME,
     p_weekly_goal: Math.min(Math.max(getWeeklyGoal(toDay(new Date())), 1), 7),
   };
-  const profile = JSON.stringify([userId, values]);
+  const profile = JSON.stringify([userId, values, character]);
   if (profile === sentProfile) return;
   await callServer('save_profile', values);
+  if (character) {
+    // Only a picture: if it doesn't work, your workouts still have to go through.
+    await callServer('save_character', { p_character: character }).catch((error) => {
+      if (isOffline(error)) throw error;
+      console.warn('Could not save your character:', error);
+    });
+  }
   sentProfile = profile;
 }
 

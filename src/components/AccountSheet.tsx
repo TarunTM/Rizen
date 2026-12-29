@@ -67,7 +67,7 @@ export function AccountSheet({ open, email, onClose }: AccountSheetProps) {
       open={open}
       onClose={close}
       title={email ?? 'Your account'}
-      text="Your profile, plans, workouts, weight and steps are saved in this account. Your groups only see your name, your weekly goal, and which workouts you finished and when."
+      text="Your profile, plans, workouts, weight and steps are saved in this account. Your groups only see your name, character and weekly goal, and which workouts you finished and when."
     >
       <SheetButtons>
         <Button label="Done" variant="secondary" onPress={close} />

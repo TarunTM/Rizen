@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   },
   icon: {
     padding: RING,
-    borderRadius: radius.option + RING,
+    borderRadius: radius.full,
     borderWidth: size.outline,
     borderColor: 'transparent',
   },

@@ -35,18 +35,18 @@ const getKnownExercises = (tx: Transaction) =>
 
 const READ: { [P in Part]: () => AccountData[P] } = {
   profile: () => {
-    const { name, goal, experience, weeklyGoal, units, stepGoal, reminderTime, nudges, hadGroup } =
-      getUser();
+    const you = getUser();
     return {
-      name,
-      goal,
-      experience,
-      weeklyGoal,
-      units,
-      stepGoal,
-      reminderTime,
-      nudges,
-      hadGroup,
+      name: you.name,
+      goal: you.goal,
+      experience: you.experience,
+      weeklyGoal: you.weeklyGoal,
+      units: you.units,
+      stepGoal: you.stepGoal,
+      reminderTime: you.reminderTime,
+      nudges: you.nudges,
+      character: you.character,
+      hadGroup: you.hadGroup,
     };
   },
 

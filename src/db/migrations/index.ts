@@ -49,6 +49,12 @@ export default {
         "when": 1798301915260,
         "tag": "0007_account",
         "breakpoints": true
+      },
+      {
+        "idx": 8,
+        "when": 1798580503686,
+        "tag": "0008_character",
+        "breakpoints": true
       }
     ]
   },
@@ -60,6 +66,7 @@ export default {
     "m0004": "ALTER TABLE `workouts` ADD `xp_parts` text;",
     "m0005": "CREATE TABLE `daily_log` (\n\t`day` text PRIMARY KEY NOT NULL,\n\t`weight` real,\n\t`steps` integer\n);\n--> statement-breakpoint\nALTER TABLE `users` ADD `step_goal` integer DEFAULT 8000 NOT NULL;",
     "m0006": "ALTER TABLE `daily_log` ADD `steps_counted` integer;",
-    "m0007": "ALTER TABLE `users` ADD `had_group` integer DEFAULT false NOT NULL;--> statement-breakpoint\nALTER TABLE `users` ADD `account_id` text;--> statement-breakpoint\nALTER TABLE `workouts` ADD `changed_at` integer DEFAULT 0 NOT NULL;--> statement-breakpoint\nALTER TABLE `workouts` ADD `sent_at` integer;"
+    "m0007": "ALTER TABLE `users` ADD `had_group` integer DEFAULT false NOT NULL;--> statement-breakpoint\nALTER TABLE `users` ADD `account_id` text;--> statement-breakpoint\nALTER TABLE `workouts` ADD `changed_at` integer DEFAULT 0 NOT NULL;--> statement-breakpoint\nALTER TABLE `workouts` ADD `sent_at` integer;",
+    "m0008": "ALTER TABLE `users` ADD `character` text;"
   }
 };

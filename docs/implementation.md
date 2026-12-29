@@ -68,7 +68,9 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 - [x] Row-Level Security rules
 - [x] Supabase project connected: `docs/supabase-setup.md` part 1
 - [x] Sign-up page: name, email and password, or Google. Also works with the link Supabase emails
-- [ ] Turn off Confirm email for now (Tarun, `docs/supabase-setup.md` part 2)
+- [x] Turn off Confirm email for now (Tarun, `docs/supabase-setup.md` part 2)
+- [x] New look for Groups (asked for by Tarun): a list like WhatsApp, and a leaderboard with characters on columns
+- [x] Leaderboard of the month and the year; 12 characters to pick from (`supabase/4-characters-and-leaderboard.sql`)
 - [ ] Google sign-in: the app is ready, also in Expo Go. Needs the Google key (Tarun, part 3)
 - [ ] Nudge as a push notification: the code is there, needs part 5 and the installed app
 - [ ] Email service (SMTP), before the beta
@@ -88,7 +90,7 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 ## Data model (SQLite now, mirrored in Supabase in Phase 6)
 | Table | Key fields |
 |---|---|
-| users | id, name, goal, experience, weekly_goal (empty: as the plan), units, level, xp, step_goal, reminder_time, nudges, had_group, account_id (whose account has the workouts) |
+| users | id, name, goal, experience, weekly_goal (empty: as the plan), units, level, xp, step_goal, reminder_time, nudges, character, had_group, account_id (whose account has the workouts) |
 | exercises | id, name, muscle, equipment, image, cues, position (common ones first) |
 | plans | id, name, goal, days_per_week, rest_days, is_current, source |
 | daily_log | day, weight (kg), steps (typed), steps_counted (by the phone) |
@@ -105,7 +107,7 @@ Only on the server (`supabase/`):
 
 | Table | Key fields |
 |---|---|
-| profiles | id, name, weekly_goal: all a group sees of you, next to your check-ins |
+| profiles | id, name, weekly_goal, character: all a group sees of you, next to your check-ins |
 | workouts | user_id + id, and the fields of the phone; the sets are in one field (`sets`) |
 | groups | id, name, icon, code, owner_id |
 | group_members | user_id + group_id, joined_at |

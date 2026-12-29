@@ -13,6 +13,8 @@ export type GroupQuestion =
   | { kind: 'invite' }
   | { kind: 'leave' }
   | { kind: 'new code' }
+  | { kind: 'member'; memberId: string }
+  | { kind: 'character' }
   | { kind: 'remove'; member: Member };
 
 type GroupMenuProps = {
@@ -40,6 +42,9 @@ export function GroupMenu({
 
   switch (question?.kind) {
     case undefined:
+    // These two have a sheet of their own.
+    case 'member':
+    case 'character':
       return null;
 
     case 'menu':

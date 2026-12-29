@@ -7,6 +7,7 @@ import { sync } from '@/cloud/sync';
 import { isDemo } from '@/db/demoMode';
 import { updateUser } from '@/db/user';
 import { toDay } from '@/lib/date';
+import type { CharacterId } from '@/lib/characters';
 import type { Group } from '@/lib/group';
 
 const server: GroupServer =
@@ -30,12 +31,14 @@ export const useGroups = create<GroupStore>(() => EMPTY);
 
 /** The last answer, so the page isn't empty without a connection */
 const KEY = 'groups';
-type Saved = { userId: string; groups: Group[]; loadedAt: number };
+/** Goes up when a group gets new fields, so an old answer isn't read with holes in it. */
+const VERSION = 2;
+type Saved = { version: number; userId: string; groups: Group[]; loadedAt: number };
 
 function readSaved(userId: string): Pick<GroupStore, 'groups' | 'loadedAt'> | null {
   try {
     const saved = JSON.parse(Storage.getItemSync(KEY) ?? 'null') as Saved | null;
-    return saved?.userId === userId ? saved : null;
+    return saved?.version === VERSION && saved.userId === userId ? saved : null;
   } catch {
     return null;
   }
@@ -64,7 +67,10 @@ export async function loadGroups() {
     const loadedAt = Date.now();
     useGroups.setState({ groups, loadedAt, loading: false, error: null });
     if (groups.length > 0) updateUser({ hadGroup: true });
-    if (!isDemo) Storage.setItemSync(KEY, JSON.stringify({ userId, groups, loadedAt } as Saved));
+    if (!isDemo) {
+      const saved: Saved = { version: VERSION, userId, groups, loadedAt };
+      Storage.setItemSync(KEY, JSON.stringify(saved));
+    }
   } catch (error) {
     if (useAccount.getState().userId === userId) useGroups.setState({ loading: false, error });
   }
@@ -99,3 +105,9 @@ export const removeMember = (groupId: string, userId: string) =>
   change(() => server.remove(groupId, userId));
 export const resetCode = (groupId: string) => change(() => server.resetCode(groupId));
 export const nudge = (userId: string) => change(() => server.nudge(userId, toDay(new Date())));
+
+/** Your animal. Saved on the phone at once, your groups see it as soon as there is a connection. */
+export function pickCharacter(character: CharacterId) {
+  updateUser({ character });
+  return loadGroups();
+}

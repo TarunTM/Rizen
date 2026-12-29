@@ -29,7 +29,7 @@ Strong, Hevy and JEFIT track workouts well, but none build a behavioural reinfor
 | Page | Answers | Shows |
 |---|---|---|
 | Home | What do I do today? | Streak (tap it for your freezes), rank + level + XP, today card (workout / rest day / Comeback), Mon–Sun week strip, daily weight and steps, last workout vs last time, recent PRs |
-| Groups | How is my crew doing this week? | Weekly leaderboard (goal %, top 10 + you pinned), today's check-ins, who needs a nudge, group pulse, invite |
+| Groups | How is my crew doing this week? | A list like your chats: name, "2/5 trained today", your place. Inside a group: the leaderboard (goal %, week / month / year), who trained today, who needs a nudge, invite |
 | Profile | Who am I over time? | Name, level, rank, current plan, lifetime stats, best streak, badges with progress, all-time PRs, settings |
 
 Rules: Home never shows other people. Groups never shows your detailed stats. Profile never shows "today". The current streak appears only on Home.
@@ -94,16 +94,18 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - **Later:** seasonal ranks (Summer / Monsoon / Winter Arc), soft reset of 2 tiers.
 
 ## 12. Groups (basic v1)
-1. Create and join several groups, up to 10 each. The Groups tab lists them with your place and how the
-   group is doing; each has its own page. Invite with a code of 6. The link `rizenapp.in/join/<code>` comes with
+1. Create and join several groups, up to 10 each. The Groups tab is a list like the one in WhatsApp, with only
+   the name, how many trained today and your place; each group has its own page. Invite with a code of 6. The link `rizenapp.in/join/<code>` comes with
    the website (Phase 7). No member limit
-2. Weekly leaderboard by goal %, resets Monday, top 10 + you pinned
-3. Today's check-ins (auto-generated, no posts)
+2. Leaderboard by goal %: week (resets Monday), month and year. Everybody stands on a column, you in the
+   middle, top 10 + you. Who hasn't trained yet has no place: nobody reads that they are last.
+3. Everybody has a character, one of 12 gym animals. Today: awake = trained, asleep = not yet. Tap somebody for
+   their workouts of this week (auto-generated, no posts)
 4. Nudge: a member gets at most 1 a day, whoever sends it and however many groups they are in. Not if they trained that day.
 5. Leave group; the creator can remove members and make a new code. If the creator leaves, whoever is in
    it the longest takes over.
-6. A group sees your name, your weekly goal and your finished workouts (name, day, minutes). Never sets,
-   weights, PRs, body weight, steps or notes.
+6. A group sees your name, character and weekly goal, your finished workouts of this week (name, day,
+   minutes) and how many you did this month and year. Never sets, weights, PRs, body weight, steps or notes.
 
 - **v1.1:** member card + Save plan, emoji reactions, group streaks
 - **Never:** follow, discover, public profiles, public feed, in-app chat (v1)
@@ -120,6 +122,5 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 
 ## 15. Open questions
 - Chat substitute in v1.1: reactions, a WhatsApp link, or both
-- Leaderboard metric: goal % (recommended) or XP
 - Comeback trigger, session size, freeze rate
 - XP and level curve: tune in beta

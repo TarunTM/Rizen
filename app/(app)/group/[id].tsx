@@ -1,42 +1,65 @@
 import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
-import Ellipsis from 'lucide-react-native/icons/ellipsis';
+import EllipsisVertical from 'lucide-react-native/icons/ellipsis-vertical';
 import UserPlus from 'lucide-react-native/icons/user-plus';
-import { useState, type ReactNode } from 'react';
-import { ActivityIndicator, ScrollView, Share, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { ScrollView, Share, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAccount } from '@/cloud/account';
-import { leaveGroup, loadGroups, nudge, removeMember, resetCode, useGroups } from '@/cloud/group';
+import {
+  leaveGroup,
+  loadGroups,
+  nudge,
+  pickCharacter,
+  removeMember,
+  resetCode,
+  useGroups,
+} from '@/cloud/group';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
-import { Card } from '@/components/Card';
-import { Checkins } from '@/components/Checkins';
-import { GroupHeaderCard } from '@/components/GroupHeaderCard';
+import { CharacterSheet } from '@/components/CharacterSheet';
+import { GroupIcon } from '@/components/GroupIcon';
 import { GroupMenu, type GroupQuestion } from '@/components/GroupMenu';
 import { GroupsNotice } from '@/components/GroupsNotice';
+import { GroupToday } from '@/components/GroupToday';
 import { IconButton } from '@/components/IconButton';
-import { Leaderboard } from '@/components/Leaderboard';
+import { LeaderboardScene } from '@/components/LeaderboardScene';
+import { MemberSheet } from '@/components/MemberSheet';
 import { MessageCard } from '@/components/MessageCard';
-import { NudgeCard } from '@/components/NudgeCard';
+import { NudgeBubble } from '@/components/NudgeBubble';
 import { Page } from '@/components/Page';
 import { pullToRefresh } from '@/components/Screen';
+import { Segments } from '@/components/Segments';
+import { Skeleton, SkeletonShape } from '@/components/Skeleton';
 import { useFreshGroups } from '@/hooks/useFreshGroups';
+import { charactersOf } from '@/lib/characters';
 import { explainError } from '@/lib/cloudErrors';
 import { toDay } from '@/lib/date';
-import { inviteText, nudgeFrom, type Group } from '@/lib/group';
-import { colors, screenPadding, spacing } from '@/theme';
+import { plural } from '@/lib/format';
+import { describeYou, inviteText, type Group, type Period } from '@/lib/group';
+import { screenPadding, spacing } from '@/theme';
 
-/** One group: this week's leaderboard, and who trained today. */
+const PERIODS = [
+  { id: 'week', label: 'Week' },
+  { id: 'month', label: 'Month' },
+  { id: 'year', label: 'Year' },
+] as const satisfies { id: Period; label: string }[];
+
+/** One group: the leaderboard, and who trained today. */
 export default function GroupScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { status } = useAccount();
   const { groups, loadedAt, loading, error } = useGroups();
   const { refreshing, refresh } = useFreshGroups();
+  const [period, setPeriod] = useState<Period>('week');
   const [question, setQuestion] = useState<GroupQuestion | null>(null);
   /** What went wrong with the last thing you did */
   const [problem, setProblem] = useState<string | null>(null);
   const [leaving, setLeaving] = useState(false);
   const group = groups.find((one) => one.id === id);
+  const today = toDay(new Date());
 
   /** True if it worked. */
   const run = async (step: () => Promise<void>): Promise<boolean> => {
@@ -70,77 +93,97 @@ export default function GroupScreen() {
 
   const content = () => {
     if (leaving || (!group && loadedAt === null && (loading || !error))) {
-      return <ActivityIndicator color={colors.text} size="large" style={styles.waiting} />;
+      return (
+        <Skeleton style={styles.loading}>
+          <SkeletonShape width={184} height={28} />
+          <SkeletonShape width={240} height={14} />
+          <SkeletonShape width={270} height={48} round />
+        </Skeleton>
+      );
     }
     if (!group) {
-      return loadedAt === null ? (
-        <MessageCard title="We can’t load this group" text={explainError(error)}>
-          <Button label="Try again" onPress={loadGroups} />
-        </MessageCard>
-      ) : (
-        <MessageCard
-          title="This group isn’t on your list"
-          text="It may have ended, or you are no longer in it. You can come back with a code."
-        >
-          <Button label="See your groups" onPress={() => router.dismissTo('/groups')} />
-        </MessageCard>
+      return (
+        <View style={styles.card}>
+          {loadedAt === null ? (
+            <MessageCard title="We can’t load this group" text={explainError(error)}>
+              <Button label="Try again" onPress={loadGroups} />
+            </MessageCard>
+          ) : (
+            <MessageCard
+              title="This group isn’t on your list"
+              text="It may have ended, or you are no longer in it. You can come back with a code."
+            >
+              <Button label="See your groups" onPress={() => router.dismissTo('/groups')} />
+            </MessageCard>
+          )}
+        </View>
       );
     }
 
-    const from = nudgeFrom([group]);
     return (
       <>
-        {from ? <NudgeCard from={from} /> : null}
-        <GroupHeaderCard group={group} onInvite={invite} />
-
-        {group.members.length === 1 ? (
-          <Card>
-            <AppText variant="cardTitle">It’s quiet in here</AppText>
-            <AppText color="textSecondary">
-              Send your friends the code. The first one makes the difference.
+        <View style={styles.top}>
+          <NudgeBubble group={group} />
+          <View style={styles.title}>
+            <AppText variant="display" role="heading">
+              Leaderboard
             </AppText>
-            <View style={styles.quietButton}>
-              <Button label="Invite friends" icon={UserPlus} compact flat onPress={invite} />
-            </View>
-          </Card>
-        ) : null}
-
-        <Section title="This week" hint="Starts again on Monday">
-          <Leaderboard
+            <AppText color="textSecondary">{describeYou(group, period, today)}</AppText>
+          </View>
+          <View style={styles.periods}>
+            <Segments options={PERIODS} value={period} onChange={setPeriod} />
+          </View>
+        </View>
+        <LeaderboardScene
+          group={group}
+          period={period}
+          today={today}
+          onMember={({ id: memberId }) => setQuestion({ kind: 'member', memberId })}
+          onInvite={invite}
+        />
+        <View style={styles.card}>
+          <GroupToday
             group={group}
+            onMember={({ id: memberId }) => setQuestion({ kind: 'member', memberId })}
             onNudge={(member) => run(() => nudge(member.id))}
-            onMember={
-              group.ownerId === group.youId
-                ? (member) => setQuestion({ kind: 'remove', member })
-                : undefined
-            }
           />
-        </Section>
-        <Section title="Today">
-          <Checkins group={group} today={toDay(new Date())} />
-        </Section>
+        </View>
       </>
     );
   };
 
   if (status === 'signed out') return <Redirect href="/groups" />;
 
+  const shown = leaving ? undefined : group;
+  const opened =
+    question?.kind === 'member'
+      ? shown?.members.find((member) => member.id === question.memberId)
+      : undefined;
+
   return (
     <Page
-      title="Group"
+      title={shown?.name ?? 'Group'}
+      picture={shown ? <GroupIcon id={shown.icon} size="small" /> : undefined}
+      subtitle={shown ? plural(shown.members.length, 'member') : undefined}
       action={
-        group && !leaving ? (
-          <IconButton
-            icon={Ellipsis}
-            label="More about this group"
-            onPress={() => setQuestion({ kind: 'menu' })}
-          />
+        shown ? (
+          <>
+            <IconButton icon={UserPlus} label="Invite friends" onPress={invite} />
+            <IconButton
+              icon={EllipsisVertical}
+              label="More about this group"
+              onPress={() => setQuestion({ kind: 'menu' })}
+            />
+          </>
         ) : undefined
       }
     >
       <ScrollView
         refreshControl={pullToRefresh(refresh, refreshing)}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[
+          styles.content,
+          { paddingBottom: Math.max(insets.bottom, spacing.md) },
+        ]}
       >
         <View style={styles.notice}>
           <GroupsNotice problem={problem} />
@@ -148,66 +191,65 @@ export default function GroupScreen() {
         {content()}
       </ScrollView>
 
-      {group && !leaving ? (
-        <GroupMenu
-          group={group}
-          question={question}
-          onQuestion={setQuestion}
-          onShare={() => share(group)}
-          onNewCode={() => run(() => resetCode(group.id))}
-          onLeave={leave}
-          onRemove={(member) => run(() => removeMember(group.id, member.id))}
-        />
+      {shown ? (
+        <>
+          <GroupMenu
+            group={shown}
+            question={question}
+            onQuestion={setQuestion}
+            onShare={() => share(shown)}
+            onNewCode={() => run(() => resetCode(shown.id))}
+            onLeave={leave}
+            onRemove={(member) => run(() => removeMember(shown.id, member.id))}
+          />
+          {opened ? (
+            <MemberSheet
+              group={shown}
+              member={opened}
+              today={today}
+              onClose={() => setQuestion(null)}
+              onNudge={() => run(() => nudge(opened.id))}
+              onRemove={() => setQuestion({ kind: 'remove', member: opened })}
+              onChangeCharacter={() => setQuestion({ kind: 'character' })}
+            />
+          ) : null}
+          <CharacterSheet
+            open={question?.kind === 'character'}
+            selected={charactersOf(shown.members).get(shown.youId)!}
+            onSelect={pickCharacter}
+            onClose={() => setQuestion(null)}
+          />
+        </>
       ) : null}
     </Page>
   );
 }
 
-type SectionProps = { title: string; hint?: string; children: ReactNode };
-
-function Section({ title, hint, children }: SectionProps) {
-  return (
-    <View style={styles.section}>
-      <View style={styles.sectionTitle}>
-        <AppText variant="label" color="textSecondary" role="heading" style={styles.title}>
-          {title}
-        </AppText>
-        {hint ? (
-          <AppText variant="caption" color="textSecondary">
-            {hint}
-          </AppText>
-        ) : null}
-      </View>
-      {children}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   content: {
-    gap: spacing.md,
-    paddingBottom: spacing.xl,
-    // As on a tab: the names on the leaderboard need the room.
-    paddingHorizontal: screenPadding.tabCard,
+    flexGrow: 1,
   },
   notice: {
-    paddingHorizontal: screenPadding.page - screenPadding.tabCard,
+    paddingHorizontal: screenPadding.page,
   },
-  waiting: {
-    paddingVertical: spacing.xl,
-  },
-  quietButton: {
+  top: {
+    gap: spacing.md,
     paddingTop: spacing.sm,
-  },
-  section: {
-    gap: spacing.ms,
-  },
-  sectionTitle: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: screenPadding.tab - screenPadding.tabCard,
+    paddingHorizontal: screenPadding.page,
   },
   title: {
-    flex: 1,
+    gap: spacing.xs,
+  },
+  periods: {
+    // As wide as three words need, so it doesn't look like the main thing here.
+    maxWidth: 270,
+  },
+  card: {
+    paddingHorizontal: screenPadding.tabCard,
+  },
+  loading: {
+    gap: spacing.md,
+    paddingTop: spacing.md,
+    paddingHorizontal: screenPadding.page,
   },
 });

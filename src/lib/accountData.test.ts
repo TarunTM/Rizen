@@ -15,6 +15,7 @@ const profile = (changes: Partial<ProfileData> = {}): ProfileData => ({
   stepGoal: 8000,
   reminderTime: null,
   nudges: true,
+  character: null,
   hadGroup: false,
   ...changes,
 });

@@ -19,6 +19,14 @@ export const gradients = {
   /** The workout you do next, on Record and Home */
   workout: 'linear-gradient(180deg, #28324A, #10141F)',
 
+  // The leaderboard. Every column fades into the page at the bottom.
+  sky: 'linear-gradient(180deg, #0B0F1A 0%, #131A31 58%, #0B0F1A 100%)',
+  ground:
+    'linear-gradient(180deg, rgba(11, 15, 26, 0) 0%, rgba(11, 15, 26, 0.24) 32%, rgba(11, 15, 26, 0.78) 68%, #0B0F1A 96%)',
+  columnYou: 'linear-gradient(180deg, #A9B8F5, #7C8DDB)',
+  columnFirst: 'linear-gradient(180deg, #E0A22A, #A87212)',
+  columnOther: 'linear-gradient(180deg, #2C3654, #1D2540)',
+
   /** Behind your initials, where Figma has a photo */
   avatar: 'linear-gradient(135deg, #E3E8FA, #8494D8)',
   // The tiles on "Add Exercises" in Figma, without their lime. Each colour stands for a muscle group.

@@ -12,12 +12,22 @@ type PageHeaderProps = {
   title: string;
   /** A big title next to a plain back arrow, as on Settings */
   large?: boolean;
-  /** A round button on the right, for example the filter */
+  /** In front of the title, which then stands on the left, as at the top of a chat */
+  picture?: ReactNode;
+  /** A line below the title. Only next to a picture. */
+  subtitle?: string;
+  /** A round button on the right, for example the filter. Next to a picture there is room for two. */
   action?: ReactNode;
 };
 
 /** Back button, title and room for one more button. */
-export function PageHeader({ title, large = false, action }: PageHeaderProps) {
+export function PageHeader({
+  title,
+  large = false,
+  picture,
+  subtitle,
+  action,
+}: PageHeaderProps) {
   const router = useRouter();
 
   // Without a page before this one (opened from a link), going back leads to Home.
@@ -37,6 +47,26 @@ export function PageHeader({ title, large = false, action }: PageHeaderProps) {
         <AppText variant="pageTitle" role="heading" numberOfLines={1} style={styles.largeTitle}>
           {title}
         </AppText>
+        {action}
+      </View>
+    );
+  }
+
+  if (picture) {
+    return (
+      <View style={[styles.header, styles.chatHeader]}>
+        <IconButton icon={ChevronLeft} label="Back" onPress={goBack} />
+        {picture}
+        <View style={styles.names}>
+          <AppText variant="heading" role="heading" numberOfLines={1}>
+            {title}
+          </AppText>
+          {subtitle ? (
+            <AppText variant="caption" color="textSecondary" numberOfLines={1}>
+              {subtitle}
+            </AppText>
+          ) : null}
+        </View>
         {action}
       </View>
     );
@@ -84,6 +114,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.sm,
     paddingVertical: spacing.sm,
+  },
+  chatHeader: {
+    gap: spacing.ms,
+  },
+  names: {
+    flex: 1,
+    gap: 2,
   },
   // Both sides are equally wide, so the title stays in the centre.
   side: {
