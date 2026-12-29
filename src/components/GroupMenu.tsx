@@ -77,7 +77,7 @@ export function GroupMenu({
           open
           onClose={close}
           title="Invite friends"
-          text="Send them this code. They type it in Rizen, under Groups."
+          text="Your link opens this group in Rizen. Or they type the code, under Groups."
         >
           <SheetButtons>
             <AppText
@@ -88,7 +88,7 @@ export function GroupMenu({
             >
               {group.code}
             </AppText>
-            <Button label="Share the code" icon={Share2} flat onPress={onShare} />
+            <Button label="Share the link" icon={Share2} flat onPress={onShare} />
           </SheetButtons>
         </Sheet>
       );

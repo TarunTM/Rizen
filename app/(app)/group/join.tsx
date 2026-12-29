@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import KeyRound from 'lucide-react-native/icons/key-round';
 import { useState } from 'react';
 
@@ -7,10 +7,16 @@ import { FormField, GroupForm } from '@/components/GroupForm';
 import { TextField } from '@/components/TextField';
 import { CODE_LENGTH, toCode } from '@/lib/group';
 
-/** With the code a friend sent you */
+/** With the code a friend sent you. Their link fills it in, and you decide. */
 export default function JoinGroupScreen() {
+  const { code = '' } = useLocalSearchParams<{ code?: string }>();
+  // Another link while this page is open starts it again.
+  return <JoinForm key={code} invite={toCode(code)} />;
+}
+
+function JoinForm({ invite }: { invite: string }) {
   const router = useRouter();
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(invite);
 
   return (
     <GroupForm

@@ -50,6 +50,14 @@ export function forgetGroups() {
   if (!isDemo) Storage.removeItemSync(KEY);
 }
 
+/** The group with this code, if you are in it. Right after the start from the last answer. */
+export function getGroupByCode(code: string): Group | undefined {
+  const { userId } = useAccount.getState();
+  const { groups, loadedAt } = useGroups.getState();
+  const known = loadedAt === null && userId && !isDemo ? readSaved(userId)?.groups : groups;
+  return known?.find((group) => group.code === code);
+}
+
 /** Sends your own workouts first, so you see yourself as your groups do. */
 export async function loadGroups() {
   const { userId } = useAccount.getState();

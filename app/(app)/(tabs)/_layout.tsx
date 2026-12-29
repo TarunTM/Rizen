@@ -5,6 +5,8 @@ import Users from 'lucide-react-native/icons/users';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { getGroupByCode } from '@/cloud/group';
+import { forgetInvite, useInvite } from '@/cloud/invite';
 import { RecordSheet } from '@/components/RecordSheet';
 import { TabBar } from '@/components/TabBar';
 import { HomeIcon, PlansIcon } from '@/components/TabIcons';
@@ -28,6 +30,16 @@ export default function TabLayout() {
   useEffect(() => {
     if (useSession.getState().session) router.navigate('/workout');
   }, [router]);
+
+  // You opened a friend's invite link. It waited until you were signed in.
+  const invite = useInvite(({ code }) => code);
+  useEffect(() => {
+    if (invite === null) return;
+    forgetInvite();
+    const group = getGroupByCode(invite);
+    if (group) router.navigate({ pathname: '/group/[id]', params: { id: group.id } });
+    else router.navigate({ pathname: '/group/join', params: { code: invite } });
+  }, [invite, router]);
 
   const pressRecord = () => {
     if (record === 'open') closeRecord();

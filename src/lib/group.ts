@@ -185,6 +185,3 @@ export const toCode = (text: string): string =>
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, '')
     .slice(0, CODE_LENGTH);
-
-export const inviteText = ({ name, code }: Pick<Group, 'name' | 'code'>): string =>
-  `Train with me in "${name}" on Rizen. Open Groups, tap "Join with a code" and type ${code}.`;

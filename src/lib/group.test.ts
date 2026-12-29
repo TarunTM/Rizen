@@ -3,7 +3,6 @@ import {
   countTrained,
   describeYou,
   goalFor,
-  inviteText,
   leaderboard,
   nudgeFrom,
   peopleToday,
@@ -240,14 +239,8 @@ describe('a nudge', () => {
   });
 });
 
-describe('the invite', () => {
-  test('a code survives spaces, small letters and too much text', () => {
-    expect(toCode(' k7m 2xq ')).toBe('K7M2XQ');
-    expect(toCode('K7M-2XQ!')).toBe('K7M2XQ');
-    expect(toCode('K7M2XQ99')).toBe('K7M2XQ');
-  });
-
-  test('says what to do with it', () => {
-    expect(inviteText({ name: 'Iron Crew', code: 'K7M2XQ' })).toContain('type K7M2XQ');
-  });
+test('a code survives spaces, small letters and too much text', () => {
+  expect(toCode(' k7m 2xq ')).toBe('K7M2XQ');
+  expect(toCode('K7M-2XQ!')).toBe('K7M2XQ');
+  expect(toCode('K7M2XQ99')).toBe('K7M2XQ');
 });

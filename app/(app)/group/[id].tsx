@@ -36,7 +36,8 @@ import { charactersOf } from '@/lib/characters';
 import { explainError } from '@/lib/cloudErrors';
 import { toDay } from '@/lib/date';
 import { plural } from '@/lib/format';
-import { describeYou, inviteText, type Group, type Period } from '@/lib/group';
+import { describeYou, type Group, type Period } from '@/lib/group';
+import { inviteText } from '@/lib/links';
 import { screenPadding, spacing } from '@/theme';
 
 const PERIODS = [
@@ -85,7 +86,7 @@ export default function GroupScreen() {
     try {
       await Share.share({ message: inviteText(shown) });
     } catch (reason) {
-      console.warn('Could not share the code:', reason);
+      console.warn('Could not share the link:', reason);
     }
   };
 

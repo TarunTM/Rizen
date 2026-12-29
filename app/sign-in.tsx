@@ -31,6 +31,7 @@ import {
   useAccount,
 } from '@/cloud/account';
 import { hasServer } from '@/cloud/client';
+import { useInvite } from '@/cloud/invite';
 import { openOwnData, useOwnData } from '@/cloud/ownData';
 import { switchDemo } from '@/db/demoMode';
 import { getUser } from '@/db/user';
@@ -67,6 +68,12 @@ const TEXTS: Record<Step, { title: string; text: string; button: string }> = {
     text: 'Pick a new password, and type the code we sent to',
     button: 'Save password',
   },
+};
+
+/** Instead, if a friend's link brought you here. Their group opens as soon as you are in. */
+const INVITED: Partial<Record<Step, string>> = {
+  'log in': 'Log in or sign up, then you can join your friend’s group',
+  'sign up': 'Then you can join your friend’s group',
 };
 
 const MIN_PASSWORD = 8;
@@ -172,7 +179,9 @@ function SignInForm() {
   const [error, setError] = useState<string | null>(null);
   const [sentAgain, setSentAgain] = useState(false);
 
-  const { title, text, button } = TEXTS[step];
+  const { title, button } = TEXTS[step];
+  const invited = useInvite((invite) => invite.code !== null);
+  const text = (invited && INVITED[step]) || TEXTS[step].text;
   const withCode = step === 'sign up code' || step === 'password code';
   const withPassword = step === 'log in' || step === 'sign up' || step === 'password code';
   const newPassword = step !== 'log in';
