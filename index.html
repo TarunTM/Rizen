@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Rizen, the gym tracker that gets you back after you miss</title>
+    <meta
+      name="description"
+      content="Most workout apps are built for people who never skip. Rizen is for everyone else."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://taruntm.github.io/Rizen/" />
+    <meta property="og:title" content="Rizen" />
+    <meta property="og:description" content="The gym tracker that gets you back after you miss." />
+    <meta property="og:image" content="https://taruntm.github.io/Rizen/images/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0B0F1A" />
+    <link rel="icon" href="images/icon-48.png" />
+    <link rel="apple-touch-icon" href="images/icon-180.png" />
+    <link rel="preload" href="fonts/inter-900.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="hero">
+        <svg class="hills" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="far" d="M0 100V63C16 63 16 54 32 54S50 65 66 65 84 57 100 57V100Z" />
+          <path class="near" d="M0 100V78C20 78 20 72 40 72S56 78 72 78 86 69 100 69V100Z" />
+        </svg>
+        <img class="ring" src="images/ring.webp" alt="" width="640" height="640" />
+
+        <div class="hero-words">
+          <img class="logo" src="images/logo.webp" alt="Rizen" width="492" height="150" />
+          <h1>The gym tracker that gets you back after you miss</h1>
+          <p class="lead">
+            Most workout apps are built for people who never skip. Rizen is for everyone else. It
+            counts rest as progress, and has a workout ready for the day you return.
+          </p>
+          <p class="status">In development for Android. A closed beta comes next.</p>
+        </div>
+
+        <div
+          class="week-frame"
+          role="img"
+          aria-label="A week as seven steps that climb. Trained on Monday and Tuesday, missed Wednesday, back on Thursday, rested on Friday, trained on Saturday and Sunday. The missed day is only one low step."
+        >
+          <ol class="week" aria-hidden="true">
+            <li class="mon trained"><span class="mark"></span><span class="day">M</span></li>
+            <li class="tue trained"><span class="mark"></span><span class="day">T</span></li>
+            <li class="wed missed">
+              <img class="fox asleep" src="images/fox-asleep.svg" alt="" width="360" height="360" />
+              <span class="pill">Missed</span><span class="day">W</span>
+            </li>
+            <li class="thu trained">
+              <img class="fox awake" src="images/fox.svg" alt="" width="360" height="360" />
+              <span class="pill">Back in</span><span class="mark"></span><span class="day">T</span>
+            </li>
+            <li class="fri rested"><span class="mark"></span><span class="day">F</span></li>
+            <li class="sat trained"><span class="mark"></span><span class="day">S</span></li>
+            <li class="sun trained"><span class="mark"></span><span class="day">S</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="ways-frame">
+        <h2>What Rizen does when a week goes wrong</h2>
+        <ul class="ways">
+          <li>
+            <h3>A shorter workout to come back to</h3>
+            <p>
+              After a few days away, your next workout is ready in 25 minutes: the main lifts, with
+              fewer sets.
+            </p>
+            <img
+              src="images/comeback.webp"
+              alt="Rizen after a week off. It says Welcome back and offers a 25-minute version of Leg Day."
+              width="640"
+              height="1428"
+              loading="lazy"
+            />
+          </li>
+          <li>
+            <h3>A streak that knows about rest</h3>
+            <p>
+              Planned rest days count. Do a missed workout on your next rest day, or let a freeze
+              cover it.
+            </p>
+            <img
+              src="images/home.webp"
+              alt="The Home page with a 34-day streak, two days trained this week and a rest day on Sunday."
+              width="640"
+              height="1428"
+              loading="lazy"
+            />
+          </li>
+          <li>
+            <h3>One tap for each set</h3>
+            <p>
+              Weight and reps are filled in from last time. Tick a set and the rest timer starts.
+              It all works without a connection.
+            </p>
+            <img
+              src="images/logger.webp"
+              alt="A leg workout in progress, with two of four leg press sets ticked and the rest timer running."
+              width="640"
+              height="1428"
+              loading="lazy"
+            />
+          </li>
+          <li>
+            <h3>Friends who notice</h3>
+            <p>
+              Climb together in a private group. Everybody is measured against their own weekly
+              goal, so a beginner can be first.
+            </p>
+            <img
+              src="images/group.webp"
+              alt="The leaderboard of a group. Every friend is an animal on a column, and you are fourth."
+              width="640"
+              height="1428"
+              loading="lazy"
+            />
+          </li>
+        </ul>
+      </section>
+
+      <section class="now">
+        <h2>Where it stands</h2>
+        <div>
+          <p>
+            Plans, logging, streaks, comebacks, ranks and groups work today. Friends test it first,
+            then it goes to the Play Store.
+          </p>
+          <p>Did a friend send you an invite link? Open it on the phone that has Rizen on it.</p>
+          <a class="button" href="https://github.com/TarunTM/Rizen">See how it’s built</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <nav aria-label="More about Rizen">
+        <a href="privacy/">Privacy policy</a>
+        <a href="delete-account/">Delete your account</a>
+        <a href="https://github.com/TarunTM/Rizen/issues">Report a problem</a>
+      </nav>
+      <p>
+        The pictures show made-up data. Exercise drawings by
+        <a href="https://github.com/everkinetic/data">Everkinetic</a>, recoloured, under
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+      </p>
+    </footer>
+  </body>
+</html>

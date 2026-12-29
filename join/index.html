@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Join a group on Rizen</title>
+    <meta name="robots" content="noindex" />
+    <meta property="og:title" content="Train with me on Rizen" />
+    <meta property="og:description" content="A friend invites you to their group. Tap to join." />
+    <meta property="og:image" content="https://taruntm.github.io/Rizen/images/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="theme-color" content="#0B0F1A" />
+    <link rel="icon" href="../images/icon-48.png" />
+    <link rel="stylesheet" href="../style.css" />
+    <script src="join.js" defer></script>
+  </head>
+  <body class="small">
+    <header class="top">
+      <a href="../"><img class="logo" src="../images/logo.webp" alt="Rizen, start page" width="492" height="150" /></a>
+    </header>
+    <main class="card-page">
+      <div class="crew" aria-hidden="true">
+        <img src="../images/fox.svg" alt="" width="360" height="360" />
+        <img src="../images/tiger.svg" alt="" width="360" height="360" />
+        <img src="../images/panda.svg" alt="" width="360" height="360" />
+        <img src="../images/frog.svg" alt="" width="360" height="360" />
+      </div>
+
+      <div id="invite" class="card">
+        <h1>A friend saved you a place</h1>
+        <p>Join their group on Rizen, and climb the week together.</p>
+        <p class="code" id="code"></p>
+        <a class="button main" id="open" href="rizen://join/">Open in Rizen</a>
+        <button class="button" id="copy" type="button">Copy the code</button>
+      </div>
+
+      <div id="no-code" class="card" hidden>
+        <h1>This link has no code in it</h1>
+        <p>Part of it got lost on the way. Ask your friend to send you the link again.</p>
+      </div>
+
+      <h2>No Rizen on this phone yet?</h2>
+      <p>
+        It is not in the Play Store yet. Ask the friend who sent you this link how to get it. Then
+        open the link again, or type the code in the app, under Groups.
+      </p>
+    </main>
+    <footer>
+      <nav aria-label="More about Rizen">
+        <a href="../">What is Rizen?</a>
+        <a href="../privacy/">Privacy policy</a>
+      </nav>
+    </footer>
+  </body>
+</html>

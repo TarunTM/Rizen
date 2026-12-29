@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://vbtlzatrcancddfsntvc.supabase.co; base-uri 'none'; form-action 'none'"
+    />
+    <title>Delete your Rizen account</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0B0F1A" />
+    <link rel="icon" href="../images/icon-48.png" />
+    <link rel="stylesheet" href="../style.css" />
+    <script src="delete.js" defer></script>
+  </head>
+  <body class="small">
+    <header class="top">
+      <a href="../"><img class="logo" src="../images/logo.webp" alt="Rizen, start page" width="492" height="150" /></a>
+    </header>
+    <main class="card-page">
+      <h1>Delete your Rizen account</h1>
+      <p>
+        This removes your account and everything in it from our server at once: your profile, plans,
+        workouts, body weight and steps. You also leave your groups. It can’t be undone.
+      </p>
+      <p>
+        Do you still have the app? There it also empties your phone: open Profile, then the settings,
+        tap your email address and choose Delete account.
+      </p>
+
+      <form id="log-in" class="card">
+        <h2>Log in to delete it here</h2>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" autocapitalize="none" required />
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+        <p class="problem" id="log-in-problem" role="alert"></p>
+        <button class="button" type="submit">Log in</button>
+      </form>
+
+      <div id="sure" class="card" hidden>
+        <h2 id="sure-title" tabindex="-1">Delete everything?</h2>
+        <p>This is the account of <strong id="who"></strong>.</p>
+        <p class="problem" id="sure-problem" role="alert"></p>
+        <button class="button danger" id="delete" type="button">Delete everything</button>
+        <button class="button" id="keep" type="button">Keep my account</button>
+      </div>
+
+      <div id="done" class="card" hidden>
+        <h2 id="done-title" tabindex="-1">Your account is deleted</h2>
+        <p>If Rizen is still on your phone, remove the app too. The last copy is in there.</p>
+      </div>
+
+      <noscript><p>This page needs JavaScript to talk to our server.</p></noscript>
+
+      <h2>You always signed in with Google?</h2>
+      <p>
+        Then your account has no password, and you delete it in the app. If you no longer have it,
+        <a href="https://github.com/TarunTM/Rizen/issues">ask us on GitHub</a>. Everybody can read
+        what is written there, so leave out your email address: we ask for it in another way.
+      </p>
+    </main>
+    <footer>
+      <nav aria-label="More about Rizen">
+        <a href="../">What is Rizen?</a>
+        <a href="../privacy/">Privacy policy</a>
+      </nav>
+    </footer>
+  </body>
+</html>

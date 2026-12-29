@@ -1,0 +1,716 @@
+/* The look of the app: colours and sizes come from docs/design-system.md. */
+
+@font-face {
+  font-family: Inter;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/inter-500.woff2) format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/inter-700.woff2) format('woff2');
+}
+@font-face {
+  font-family: Inter;
+  font-weight: 900;
+  font-display: swap;
+  src: url(fonts/inter-900.woff2) format('woff2');
+}
+
+:root {
+  color-scheme: dark;
+  --night: #0b0f1a;
+  --surface: #161b2a;
+  --surface-2: #1f2638;
+  --line: #2a3142;
+  --hill-far: #141b30;
+  --hill-near: #10162a;
+  /* What you did */
+  --dawn: #a9b8f5;
+  /* What to do now, and the ticks of the week */
+  --lime: #c8ff3d;
+  --flame: #ff6b35;
+  --danger: #ff4d6d;
+  --text: #fff;
+  --soft: #e5e7eb;
+  --grey: #9ca3af;
+  --side: clamp(20px, 4vw, 56px);
+  /* The start page is at most 1320 wide, and everything on it begins here. */
+  --edge: max(var(--side), (100% - 1320px) / 2 + var(--side));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--night);
+  color: var(--soft);
+  font: 500 1.0625rem/1.6 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text);
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+
+h1 {
+  font-size: clamp(2.375rem, 4.5vw, 4.125rem);
+}
+
+h2 {
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+}
+
+h3 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--text);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--dawn);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--surface-2);
+}
+.button:active {
+  transform: scale(0.98);
+}
+.button.main {
+  border-color: transparent;
+  background: var(--lime);
+  color: var(--night);
+}
+.button.main:hover {
+  background: #d4ff69;
+}
+
+/* ───────── The week ───────── */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: min(100svh, 860px);
+  background: linear-gradient(180deg, var(--night) 0%, #131a31 58%, var(--night) 100%);
+}
+
+.hero-words {
+  position: relative;
+  z-index: 1;
+  padding: 28px var(--side) 0 var(--edge);
+}
+.hero-words h1 {
+  max-width: 42rem;
+}
+
+.logo {
+  width: 148px;
+  margin-bottom: clamp(28px, 7vh, 64px);
+}
+
+.lead {
+  max-width: 34rem;
+  margin-top: 20px;
+}
+
+.status {
+  margin-top: 14px;
+  color: var(--grey);
+  font-size: 0.9375rem;
+}
+
+/* The sun comes up behind the last days of the week. */
+.ring {
+  position: absolute;
+  right: var(--edge);
+  top: 9%;
+  width: clamp(200px, 25vw, 340px);
+  opacity: 0.42;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  right: calc(var(--edge) + clamp(200px, 25vw, 340px) / 2);
+  top: calc(9% + clamp(200px, 25vw, 340px) / 2);
+  width: 1100px;
+  height: 1100px;
+  transform: translate(50%, -50%);
+  background: radial-gradient(closest-side, rgb(169 184 245 / 0.26), rgb(169 184 245 / 0.08) 45%, transparent);
+}
+
+.hills {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The hills end in the page, not at a line. */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 200px;
+  background: linear-gradient(180deg, transparent, var(--night));
+}
+.far {
+  fill: var(--hill-far);
+}
+.near {
+  fill: var(--hill-near);
+}
+
+.week-frame {
+  position: absolute;
+  z-index: 1;
+  inset: 0 var(--edge);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(5px, 1vw, 16px);
+  height: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.week li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(10px, 1.4vw, 20px);
+  border-radius: clamp(20px, 4vw, 56px) clamp(20px, 4vw, 56px) 0 0;
+  background: linear-gradient(180deg, var(--dawn), #7c8ddb);
+}
+/* Every column fades into the ground. */
+.week li::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 120px;
+  max-height: 100%;
+  background: linear-gradient(180deg, transparent, rgb(11 15 26 / 0.8) 65%, var(--night));
+}
+
+.mon {
+  height: 19%;
+}
+.tue {
+  height: 26%;
+}
+.wed {
+  height: 11%;
+}
+.thu {
+  height: 35%;
+}
+.fri {
+  height: 44%;
+}
+.sat {
+  height: 54%;
+}
+.sun {
+  height: 65%;
+}
+
+.week .rested {
+  background: linear-gradient(180deg, #2c3654, #1d2540);
+}
+.week .missed {
+  border: 2px solid rgb(169 184 245 / 0.4);
+  border-bottom: 0;
+  background: none;
+}
+
+.mark {
+  width: clamp(24px, 2.6vw, 36px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lime) url(images/tick.svg) center / 58% no-repeat;
+}
+.rested .mark {
+  background: var(--surface-2) url(images/moon.svg) center / 50% no-repeat;
+}
+
+.day {
+  position: absolute;
+  z-index: 1;
+  bottom: 18px;
+  color: var(--grey);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.pill {
+  z-index: 1;
+  margin: calc(clamp(10px, 1.4vw, 20px) * -1 - 8px) 0 10px;
+  padding: 3px 11px;
+  border-radius: 99px;
+  background: var(--text);
+  color: var(--night);
+  font-size: clamp(0.6875rem, 1vw, 0.8125rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.missed .pill {
+  background: var(--surface-2);
+  color: var(--soft);
+}
+
+.fox {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  width: clamp(66px, 9.5vw, 132px);
+  max-width: none;
+}
+/* As in the app: whoever hasn't trained is asleep. */
+.asleep {
+  filter: saturate(0.3) brightness(0.78);
+}
+
+/* It plays once: the week climbs, and the fox jumps from the missed day to the next one. */
+@media (prefers-reduced-motion: no-preference) {
+  .week li {
+    animation: climb 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .tue {
+    animation-delay: 0.08s !important;
+  }
+  .wed {
+    animation-delay: 0.16s !important;
+  }
+  .thu {
+    animation-delay: 0.7s !important;
+  }
+  .fri {
+    animation-delay: 0.78s !important;
+  }
+  .sat {
+    animation-delay: 0.86s !important;
+  }
+  .sun {
+    animation-delay: 0.94s !important;
+  }
+  .awake {
+    animation: jump 0.65s cubic-bezier(0.3, 0, 0.3, 1) 0.95s backwards;
+  }
+  @keyframes climb {
+    from {
+      transform: translateY(110%);
+    }
+  }
+  @keyframes jump {
+    0% {
+      opacity: 0;
+      transform: translate(-108%, 100%);
+    }
+    20% {
+      opacity: 1;
+    }
+    60% {
+      transform: translate(-30%, -34%) rotate(6deg);
+    }
+  }
+}
+
+/* ───────── After a missed day ───────── */
+
+.ways-frame {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(72px, 11vw, 136px) var(--side) 0;
+}
+
+.ways {
+  display: grid;
+  gap: 56px 24px;
+  margin-top: 40px;
+  padding: 0;
+  list-style: none;
+}
+
+.ways p {
+  margin-top: 8px;
+  color: var(--grey);
+  font-size: 1rem;
+}
+
+.ways img {
+  width: 100%;
+  max-width: 340px;
+  height: 560px;
+  margin-top: 22px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 40px 40px 0 0;
+  object-fit: cover;
+  object-position: top;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 90px), transparent);
+}
+
+/* ───────── Last part, and the end of every page ───────── */
+
+.now {
+  display: grid;
+  gap: 20px 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 112px) var(--side);
+}
+.now p {
+  max-width: 36rem;
+}
+.now p + p {
+  margin-top: 16px;
+}
+.now .button {
+  margin-top: 28px;
+}
+
+footer {
+  margin: 0 var(--edge);
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--grey);
+  font-size: 0.875rem;
+}
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin-bottom: 10px;
+}
+footer nav a {
+  padding: 12px 0;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+footer nav a:hover {
+  text-decoration: underline;
+}
+footer p {
+  max-width: 44rem;
+}
+footer p a {
+  color: inherit;
+}
+
+/* ───────── Pages with text ───────── */
+
+.top {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 18px var(--side) 0;
+}
+.top .logo {
+  margin: 0;
+}
+.top a {
+  display: inline-block;
+  padding: 6px 0;
+}
+
+.text,
+.card-page {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 48px var(--side) 72px;
+}
+
+.text h2 {
+  margin-top: 48px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.text p,
+.text ul,
+.text dl {
+  margin-top: 14px;
+}
+.text ul {
+  padding-left: 1.2em;
+}
+.text li + li {
+  margin-top: 6px;
+}
+.text li::marker {
+  color: var(--dawn);
+}
+.text dt {
+  margin-top: 18px;
+  color: var(--text);
+  font-weight: 700;
+}
+.text dd {
+  margin: 2px 0 0;
+}
+.date {
+  color: var(--grey);
+  font-size: 0.9375rem;
+}
+/* What matters most, for who doesn't read on */
+.text .short {
+  margin-top: 28px;
+  padding: 22px 24px 22px calc(24px + 1.1em);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ───────── Pages where you do one thing ───────── */
+
+.small .top,
+.small .card-page {
+  max-width: calc(29rem + 2 * var(--side));
+}
+/* On these pages the last lines begin where the text does. */
+.top ~ footer {
+  width: calc(min(50rem, 100%) - 2 * var(--side));
+  margin: 0 auto;
+}
+.small .top ~ footer {
+  width: min(29rem, 100% - 2 * var(--side));
+}
+.card-page h1 {
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+}
+.card-page h2 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.card-page > h2 {
+  margin-top: 40px;
+}
+.card-page > p {
+  margin-top: 14px;
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+}
+.card[hidden] {
+  display: none;
+}
+.card h1 {
+  font-size: 1.75rem;
+}
+.card .button:not(.main, .danger) {
+  background: transparent;
+}
+.card .button:not(.main, .danger):hover {
+  background: var(--surface-2);
+}
+.card :focus-visible[tabindex='-1'] {
+  outline: none;
+}
+
+.crew {
+  display: flex;
+  justify-content: center;
+}
+.crew img {
+  width: 25%;
+  max-width: 108px;
+  margin: 0 -4px;
+}
+/* They look over the edge of the card. */
+.crew + .card,
+.crew + .card + .card {
+  margin-top: -14px;
+}
+
+.code {
+  padding: 6px 0;
+  color: var(--text);
+  font-size: 2.25rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  /* Without the space behind the last letter */
+  text-indent: 0.18em;
+  text-align: center;
+}
+
+label {
+  margin-bottom: -6px;
+  color: var(--grey);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+input {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--night);
+  color: var(--text);
+  font: inherit;
+}
+.problem {
+  color: var(--flame);
+}
+.problem:empty {
+  display: none;
+}
+.button.danger {
+  border-color: transparent;
+  background: rgb(255 77 109 / 0.2);
+  color: #ff7a92;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ───────── Sizes ───────── */
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 0;
+    padding-bottom: 400px;
+  }
+  .logo {
+    width: 124px;
+  }
+  .week-frame {
+    top: auto;
+    height: 400px;
+  }
+  .ring {
+    top: auto;
+    bottom: 200px;
+    width: 180px;
+  }
+  .hero::before {
+    top: auto;
+    bottom: 290px;
+    right: calc(var(--side) + 90px);
+    width: 640px;
+    height: 640px;
+    transform: translate(50%, 50%);
+  }
+  .sun {
+    height: 74%;
+  }
+  .sat {
+    height: 62%;
+  }
+  .fri {
+    height: 50%;
+  }
+  .thu {
+    height: 39%;
+  }
+  /* Too narrow for a line around it */
+  .week .missed {
+    height: 17%;
+    border-color: transparent;
+    background: rgb(169 184 245 / 0.13);
+  }
+  .mon {
+    height: 21%;
+  }
+  .tue {
+    height: 28%;
+  }
+}
+
+@media (min-width: 640px) {
+  .ways {
+    grid-template-columns: repeat(2, 1fr);
+    align-items: end;
+  }
+}
+
+/* Four in a row, and again each one is higher than the last. */
+@media (min-width: 1040px) {
+  .ways {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 0;
+  }
+  .ways-frame h2 {
+    position: absolute;
+    max-width: 44%;
+  }
+  .ways li:nth-child(1) img {
+    height: 440px;
+  }
+  .ways li:nth-child(2) img {
+    height: 505px;
+  }
+  .ways li:nth-child(3) img {
+    height: 570px;
+  }
+  .ways li:nth-child(4) img {
+    height: 635px;
+  }
+  .now {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
