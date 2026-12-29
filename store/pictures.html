@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    The pictures for Google Play, each at its real size. To change one: edit it here, open this file in
+    Chrome, right-click the picture in Inspect and choose "Capture node screenshot". The rules and the
+    texts are in docs/play-store.md.
+  -->
+  <head>
+    <meta charset="utf-8" />
+    <title>Rizen in the Play Store</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 900;
+        src: url(../website/fonts/inter-900.woff2);
+      }
+      @font-face {
+        font-family: Inter;
+        font-weight: 700;
+        src: url(../website/fonts/inter-700.woff2);
+      }
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        padding: 40px;
+        background: #444;
+        color: #fff;
+        font: 900 82px/1.06 Inter, sans-serif;
+        letter-spacing: -0.03em;
+      }
+      .phone,
+      .feature {
+        position: relative;
+        flex: none;
+        overflow: hidden;
+      }
+
+      /* The top of the screen is the horizon. With every picture our ring climbs a bit higher. */
+      .phone {
+        width: 1080px;
+        height: 1920px;
+        background: linear-gradient(#0b0f1a, #1a2342 384px);
+      }
+      .sun {
+        position: absolute;
+        left: 838px;
+        top: calc(384px + 130px - 325px * var(--up));
+        width: 330px;
+        opacity: calc(0.55 + 0.45 * var(--up));
+        translate: -50% -50%;
+      }
+      .sun img {
+        display: block;
+        width: 100%;
+      }
+      .sun::before {
+        content: '';
+        position: absolute;
+        inset: -520px;
+        background: radial-gradient(
+          closest-side,
+          rgb(169 184 245 / 0.5),
+          rgb(169 184 245 / 0.14) 45%,
+          transparent
+        );
+      }
+      .screen {
+        position: absolute;
+        top: 384px;
+        left: 70px;
+        width: 940px;
+        border-radius: 52px 52px 0 0;
+        box-shadow: 0 0 0 2px rgb(169 184 245 / 0.35);
+      }
+      h2 {
+        position: absolute;
+        top: 0;
+        left: 70px;
+        width: 620px;
+        height: 384px;
+        display: flex;
+        align-items: center;
+        font: inherit;
+        text-wrap: balance;
+      }
+
+      /* A week with a gap in it. The sun comes up on the day you are back. */
+      .feature {
+        width: 1024px;
+        height: 500px;
+        background: linear-gradient(#0f1530, #2b3a78 74%);
+        font-size: 60px;
+        letter-spacing: -0.02em;
+        text-align: center;
+      }
+      .feature p {
+        position: absolute;
+        top: 62px;
+        width: 100%;
+      }
+      .feature .sun {
+        left: 624px;
+        top: 322px;
+        width: 200px;
+        opacity: 1;
+      }
+      .feature .sun::before {
+        inset: -500px;
+        background: radial-gradient(
+          closest-side,
+          rgb(200 211 255 / 0.7),
+          rgb(169 184 245 / 0.26) 40%,
+          transparent
+        );
+      }
+      .feature svg {
+        position: absolute;
+        inset: 0;
+      }
+      .feature text {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-anchor: middle;
+        fill: #b9c4f0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="feature" id="feature">
+      <svg viewBox="0 0 1024 500">
+        <path d="M0 500V352C120 322 210 372 340 358S560 300 690 330S920 378 1024 336V500Z" fill="#1b2550" />
+      </svg>
+      <div class="sun"><img src="../assets/splash-icon.png" alt="" /></div>
+      <svg viewBox="0 0 1024 500">
+        <path d="M0 500V436C150 404 260 430 400 418S640 396 780 416S940 440 1024 418V500Z" fill="#0f1530" />
+        <text x="176" y="456">M</text>
+        <circle cx="176" cy="322" r="42" fill="#c8ff3d" />
+        <path d="M159 323l12 12 23-25" fill="none" stroke="#0b0f1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="288" y="456">T</text>
+        <circle cx="288" cy="322" r="9" fill="#8f9ccc" />
+        <text x="400" y="456">W</text>
+        <circle cx="400" cy="322" r="9" fill="#8f9ccc" />
+        <text x="512" y="456">T</text>
+        <circle cx="512" cy="322" r="9" fill="#8f9ccc" />
+        <text x="624" y="456" fill="#fff" style="fill: #fff">F</text>
+        <circle cx="624" cy="322" r="42" fill="#c8ff3d" />
+        <path d="M607 323l12 12 23-25" fill="none" stroke="#0b0f1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="736" y="456">S</text>
+        <circle cx="736" cy="322" r="42" fill="#c8ff3d" />
+        <path d="M719 323l12 12 23-25" fill="none" stroke="#0b0f1a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="848" y="456">S</text>
+        <circle cx="848" cy="322" r="42" fill="#1f2638" />
+        <path d="M864 328a17 17 0 1 1-20-23 13.5 13.5 0 0 0 20 23z" fill="none" stroke="#cdd6fb" stroke-width="5" stroke-linejoin="round" />
+      </svg>
+      <p>Every comeback counts</p>
+    </div>
+    <div class="phone" id="phone-1" style="--up: 0">
+      <div class="sun"><img src="../assets/splash-icon.png" alt="" /></div>
+      <h2>Missed a few days? Welcome back.</h2>
+      <img class="screen" src="screens/comeback.png" alt="" />
+    </div>
+    <div class="phone" id="phone-2" style="--up: 0.2">
+      <div class="sun"><img src="../assets/splash-icon.png" alt="" /></div>
+      <h2>One tap logs a set</h2>
+      <img class="screen" src="screens/logger.png" alt="" />
+    </div>
+    <div class="phone" id="phone-3" style="--up: 0.4">
+      <div class="sun"><img src="../assets/splash-icon.png" alt="" /></div>
+      <h2>Rest days count too</h2>
+      <img class="screen" src="screens/streak.png" alt="" />
+    </div>
+    <div class="phone" id="phone-4" style="--up: 0.6">
+      <div class="sun"><img src="../assets/splash-icon.png" alt="" /></div>
+      <h2>Friends keep you going</h2>
+      <img class="screen" src="screens/group.png" alt="" />
+    </div>
+    <div class="phone" id="phone-5" style="--up: 0.8">
+      <div class="sun"><img src="../assets/splash-icon.png" alt="" /></div>
+      <h2>XP for showing up</h2>
+      <img class="screen" src="screens/ranks.png" alt="" />
+    </div>
+    <div class="phone" id="phone-6" style="--up: 1">
+      <div class="sun"><img src="../assets/splash-icon.png" alt="" /></div>
+      <h2>See every day you trained</h2>
+      <img class="screen" src="screens/history.png" alt="" />
+    </div>
+  </body>
+</html>

@@ -88,7 +88,8 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 - [ ] PostHog account and key (Tarun, `docs/analytics.md` part 2). Until then the app doesn't ask and sends nothing
 - [x] Website: start page, privacy policy, invite page and a page to delete your account (`website/`, on GitHub Pages)
 - [ ] Buy rizenapp.in and move the website there (Tarun)
-- [ ] Closed beta with friends / gym (Play Store internal testing)
+- [x] Ready for the beta: build settings, pictures (`store/`), and every text and answer for the Play Store: `docs/play-store.md`
+- [ ] Closed beta with friends / gym (Tarun, `docs/play-store.md`: internal testing first)
 
 ## Data model (SQLite now, mirrored in Supabase in Phase 6)
 | Table | Key fields |
