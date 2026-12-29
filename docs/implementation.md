@@ -59,7 +59,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [ ] Before the Play Store: declare the steps permission in the Play Console (Tarun, see `docs/play-store.md`)
 
 ## Phase 6 — Auth, sync, basic Groups (~1.5–2 weeks)
-The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntvc` (28 Dec 2026), and tested there. Logging in and out, saving and loading everything, a group of one and deleting the account work with it in the simulator. Not yet tried: signing up, and a group with two phones.
+The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntvc` (28 Dec 2026), and tested there. On 30 Dec 2026 with two test accounts on two simulators: sign up, the first questions, a group, the invite link, joining, a nudge, a workout that shows up at the friend, logging in on a second phone, and deleting an account in the app and on the website. Nothing of it is left on the server.
 - [x] Sign-in with email + password: sign up, log in, new password, log out, delete account
 - [x] Sync: push local workouts → Supabase (local stays the source of truth)
 - [x] Groups: create, join with a code, invite, leave, remove a member, new code
@@ -83,7 +83,7 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 
 ## Phase 7 — Polish + beta (~1–2 weeks)
 - [x] Onboarding flow (≤ 90 s to first workout): five questions, a first week that fits your answers, then Start
-- [ ] Empty states, loading states, error states
+- [x] Empty states, loading states, error states. Checked with an empty account, on a small phone and with large text
 - [ ] PostHog analytics: activation, week-4 retention, Comeback conversion
 - [x] Website: start page, privacy policy, invite page and a page to delete your account (`website/`, on GitHub Pages)
 - [ ] Buy rizenapp.in and move the website there (Tarun)

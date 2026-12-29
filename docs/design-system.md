@@ -177,6 +177,8 @@ badges in Figma, the other three follow the same recipe with our own colours.
   means for you in grey. Chosen = surface2, white border and a check, as on the small choices.
 - **First week:** the picture (56) and name of the plan, then one line for each workout: "Today", "Fri", "Mon" and
   its name, with the muscles below it as long as there are no more than 4.
+- **A page that breaks:** "This page didn’t open", that everything you logged is saved, "Try again" and "Go back". Only
+  that page: the tab bar and the other pages stay (`PageError.tsx`).
 - **Sign-in:** the ring (120) in the centre, title, one grey line, then the form. Google is a pill on
   surface2 below "OR".
 - **Page header:** round back button and a centred title. Settings has a plain arrow and a big title.

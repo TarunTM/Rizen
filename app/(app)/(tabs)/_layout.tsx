@@ -7,6 +7,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { getGroupByCode } from '@/cloud/group';
 import { forgetInvite, useInvite } from '@/cloud/invite';
+import { catchPageErrors } from '@/components/PageError';
 import { RecordSheet } from '@/components/RecordSheet';
 import { TabBar } from '@/components/TabBar';
 import { HomeIcon, PlansIcon } from '@/components/TabIcons';
@@ -74,6 +75,7 @@ export default function TabLayout() {
             />
           </View>
         )}
+        screenLayout={catchPageErrors}
         screenOptions={{
           headerShown: false,
           sceneStyle: [styles.scene, record === 'open' && styles.blurred],

@@ -3,13 +3,14 @@ import { Inter_700Bold } from '@expo-google-fonts/inter/700Bold';
 import { Inter_800ExtraBold } from '@expo-google-fonts/inter/800ExtraBold';
 import { Inter_900Black } from '@expo-google-fonts/inter/900Black';
 import { useFonts } from 'expo-font';
-import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, Stack, ThemeProvider, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useEffect, useState } from 'react';
 
 import { DatabaseError } from '@/components/DatabaseError';
+import { PageError } from '@/components/PageError';
 import { Splash } from '@/components/Splash';
 import { useDatabaseSetup } from '@/db/useDatabaseSetup';
 import { useAppLock } from '@/hooks/useAppLock';
@@ -36,6 +37,11 @@ const navigationTheme = {
     primary: colors.text,
   },
 };
+
+/** The last safety net: for whatever breaks outside of a single page */
+export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  return <PageError onRetry={retry} />;
+}
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
