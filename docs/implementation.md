@@ -98,13 +98,17 @@ saved plans, friend streaks and photos stay hidden until v1.2, Meals until v1.1.
 
 Decide first (Tarun):
 - [ ] `expo-blur` for the glass: a new dependency
-- [ ] Ranks: Bronze or not, steps for Elite Rizen, XP for each step (PRD, section 15)
+- [x] Ranks: 16 of them, the XP for each step, seasons and edge cases (PRD, section 11)
 
 Then, one at a time:
 - [ ] Theme: soft black #0C0D0C and white #F2F3EF, three steps of text, glass card, neon only as the light in the navigation, orange only for the streak. `docs/design-system.md` and `src/theme/` together
 - [ ] Shared components: glass card, white main button, 40 round header button (48 to tap), section headings in sentence case, dashed "add" tile
 - [ ] Glass navigation: Home, Plans, Groups, your picture; round Record button beside it. Also what the bar of a running workout looks like above it (not designed yet). Update "Navigation" in `CLAUDE.md`
-- [ ] Ranks instead of levels: `ranks.ts` and `xp.ts` + tests, rank card, Profile, summary, "XP and Ranks" page. Nobody loses XP or a rank
+- [ ] XP by weekly goal: `xp.ts` + tests (a full week is 450 for every goal, 3 PRs a week, comeback once a month, nothing for extra workouts). Workouts you already did keep the XP they have
+- [ ] What counts for the week: one workout a day, at least 10 min and 3 sets, a new goal from next Monday, a shorter first week. Also on the server (`checkins`, `profiles`), so the leaderboard says the same
+- [ ] Seasons: `season.ts` + tests (first Monday of March, July and November; joining late). The rank comes from the XP of the season, so no workout is ever changed
+- [ ] Ranks instead of levels: `ranks.ts` + tests, rank card, Profile with your best rank of every season, summary, "XP and Ranks" page
+- [ ] The first Monday of a new season: a card on Home with your best rank and the fresh start (not designed yet)
 - [ ] Home
 - [ ] Workout Plans: short current plan card, Create plan as a tile beside your own plans
 - [ ] Record: Change plan inside today's card, Log weight above it

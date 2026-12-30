@@ -82,7 +82,8 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - If it breaks: Comeback card, and the best streak stays visible.
 
 ## 9. Weekly goal
-- Goal = days per week. Week runs Mon–Sun. Any completed workout counts.
+- Goal = days per week. Week runs Mon–Sun. Any completed workout of at least 10 min and 3 sets counts, one a day.
+- A new goal starts next Monday. In your first week only the workout days that are left count.
 - Weekly goal % powers the Groups leaderboard.
 
 ## 10. Comeback mode
@@ -91,23 +92,70 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - Comeback session = main lifts only, ~50–60% of sets. Bonus XP, Comeback Kid badge.
 - At most 1 missed-workout nudge per missed planned day; can be turned off.
 
-## 11. Gamification
-| Action | XP |
-|---|---|
-| Planned session | +100 |
-| Empty / unplanned workout | +60 |
-| New PR | +25 each (max 3) |
-| Weekly goal hit | +150 |
-| Comeback session | +75 bonus |
+## 11. XP, ranks and seasons
+Tables: Figma, "App in the new style, version 2", "Rank system" and "Rank edge cases".
+**The idea:** who does the whole own plan is never behind somebody who missed a workout, however many days the plan has.
 
-- Anti-cheat: only workouts ≥ 10 min with ≥ 3 ticked sets earn XP.
-- **No levels.** A rank has three steps, counting up: Iron 1, Iron 2, Iron 3, then the next rank. The rank card shows
-  the logo, "Silver 1", "1,600 / 1,750 XP" and a bar. XP is lifetime.
+### How you earn XP
+A full week is 450 XP for every plan: the workouts of the week share 300, and the weekly goal adds 150.
+
+| Your weekly goal | One planned workout |
+|---|---|
+| 2 workouts | +150 |
+| 3 | +100 |
+| 4 | +75 |
+| 5 | +60 |
+| 6 | +50 |
+
+| Also | XP |
+|---|---|
+| Weekly goal reached | +150 |
+| Workout without your plan | 60% of a planned one |
+| New PR | +25, up to 3 a week |
+| Comeback session | +75, at most once a month |
+
+- Only workouts of at least 10 min with at least 3 ticked sets earn XP.
 - Weight and steps earn no XP: only training does.
 - Steps: counted by the phone if you allow it, else typed in. With both, the higher number shows.
-- **Ranks** never go down. The first finished workout unlocks Iron 1, before that the rank card says "Do a workout to unlock your rank". Iron · Bronze · Silver · Gold · Diamond · Elite Rizen (Bronze is not decided, see 15).
+
+### 16 ranks, no levels
+Iron, Bronze, Silver, Gold and Diamond have three steps, counting up (Iron 1, Iron 2, Iron 3). Elite Rizen is the top and has none.
+
+| Rank | XP to the next step | Step 1 at | Step 2 at | Step 3 at |
+|---|---|---|---|---|
+| Iron | 150 | first workout | 150 | 300 |
+| Bronze | 250 | 450 | 700 | 950 |
+| Silver | 350 | 1,200 | 1,550 | 1,900 |
+| Gold | 450 | 2,250 | 2,700 | 3,150 |
+| Diamond | 600 | 3,600 | 4,200 | 4,800 |
+| Elite Rizen | – | 5,400 | | |
+
+- With full weeks you are Elite Rizen in week 12, with 3 PRs a week as well in week 11.
+- The first finished workout unlocks Iron 1. Before that the rank card says "Do a workout to unlock your rank".
+- The rank card shows the logo, "Silver 1", "250 / 350 XP" and a bar.
+
+### Seasons
+- Three a year, 4 months each: Summer Arc (March to June), Monsoon Arc (July to October), Winter Arc (November to February).
+- A season starts on the first Monday of its first month, so no week is cut in two. It has 17 or 18 weeks: you can miss 5 and still reach Elite Rizen.
+- Then everybody starts at Iron 1 again. Your best rank of every season stays on Profile, and your workouts, PRs, streak and badges stay as they are.
+- A rank never goes down during a season, also when you are ill, on holiday or miss a week.
+- Copy: a new season is a fresh start for everybody, never something you lost.
+
+### Edge cases
+| What happens | Rule |
+|---|---|
+| Two people finish their plan | They share the place on the leaderboard |
+| More workouts than the goal | Still 100%. They count for history and PRs, but give no workout XP |
+| The goal or the plan changes in the middle of the week | The new weekly goal starts next Monday |
+| Two workouts in one day | One counts for the goal, XP and the leaderboard |
+| Under 10 min or 3 sets | No XP, and it doesn't count for the goal or the leaderboard |
+| You start in the middle of a week | The first week counts only the workout days that are left |
+| You join with less than 12 weeks left in the season | Your rank stays through the next season |
+| Elite Rizen before the season ends | You stay it until the end. The leaderboard still starts new every Monday |
+| A workout past midnight | It counts for the day it started |
+| A workout without a connection | It counts for the day you trained, also if it is sent after the season |
+
 - Badges (8): First Rep, Week One, Iron Habit (30-day streak), Comeback Kid, PR Hunter, Ten Down, Fifty Strong, Crew Starter.
-- **Later:** seasonal ranks (Summer / Monsoon / Winter Arc), soft reset of 2 tiers.
 
 ## 12. Groups (basic v1)
 1. Create and join several groups, up to 10 each. The Groups tab is a list like the one in WhatsApp, with only
@@ -115,6 +163,7 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
    the code of 6 in it. No member limit
 2. Leaderboard by goal %: week (resets Monday), month and year. Everybody stands on a column, you in the
    middle, top 10 + you. Who hasn't trained yet has no place: nobody reads that they are last.
+   It never looks at ranks: somebody at Iron 1 can be first in a group of Diamonds.
 3. Everybody has a character, one of 12 gym animals. Today: awake = trained, asleep = not yet. Tap somebody for
    their workouts of this week (auto-generated, no posts)
 4. Nudge: a member gets at most 1 a day, whoever sends it and however many groups they are in. Not if they trained that day.
@@ -134,14 +183,13 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - **v1.1, the first big update after the launch:** Meals, with full food tracking (section 16)
 - **v1.2:** saved and shared plans, share a plan by link, trainer plans, friend streaks, progress photos, member card, reactions, plan-day reminders, weekly summary, goals, set types
 - **v2:** meal plans, barcode scanning
-- **Later:** seasonal ranks, challenges, share cards, more body metrics, videos, more from Health Connect than steps, wearables
+- **Later:** challenges, share cards, more body metrics, videos, more from Health Connect than steps, wearables
 
 ## 14. Metrics
 - **North star:** week-4 retention (target ≥ 25%)
 - Activation (first workout within 24 h), weekly goal hit rate, Comeback conversion, % of users in a group
 
 ## 15. Open questions
-- Ranks: does Bronze stay between Iron and Silver? Does Elite Rizen have steps too? How much XP is each step?
 - Search on Home: today it finds exercises. Should it also find people? Then only friends from your groups (12: no discover)
 - Friend streaks: what counts as one, and may friends see it? Today a group doesn't see your streak (12.6)
 - A weekly goal for a whole group: drawn in Figma, not decided
