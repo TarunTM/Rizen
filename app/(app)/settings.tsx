@@ -29,14 +29,15 @@ import {
 } from '@/components/SolidIcons';
 import { StatisticsSheet } from '@/components/StatisticsSheet';
 import { isDemo, switchDemo } from '@/db/demoMode';
-import { DEFAULT_WEEKLY_GOAL, getPlanGoal } from '@/db/schedule';
+import { readRank } from '@/db/rewards';
+import { DEFAULT_WEEKLY_GOAL, getPlanGoal, keepGoalOfWeek } from '@/db/schedule';
 import { getUser, updateUser } from '@/db/user';
 import { formatTime, toDay } from '@/lib/date';
 import { formatNumber, plural } from '@/lib/format';
 import { PRIVACY_POLICY } from '@/lib/links';
 import { toMoment } from '@/lib/reminders';
 import { DAYS_PER_WEEK } from '@/lib/week';
-import { levelOf } from '@/lib/xp';
+import { MIN_MINUTES, MIN_SETS } from '@/lib/xp';
 import { useNotificationAccess } from '@/notifications/setup';
 import { changeUnits, useUnits } from '@/stores/units';
 import { showWelcome } from '@/stores/welcome';
@@ -44,12 +45,15 @@ import { screenPadding, spacing } from '@/theme';
 
 const STEP_GOALS = [4000, 6000, 8000, 10_000, 12_000];
 
-const readSettings = () => ({ user: getUser(), planGoal: getPlanGoal(toDay(new Date())) });
+function readSettings() {
+  const today = toDay(new Date());
+  return { user: getUser(), planGoal: getPlanGoal(today), rank: readRank(today).rank };
+}
 
 /** You, and how the app works for you. Every change is saved at once. */
 export default function SettingsScreen() {
   const router = useRouter();
-  const [{ user, planGoal }, setSettings] = useState(readSettings);
+  const [{ user, planGoal, rank }, setSettings] = useState(readSettings);
   const refresh = useCallback(() => setSettings(readSettings()), []);
   // You may come back with a new name, or another plan.
   useFocusEffect(refresh);
@@ -61,7 +65,7 @@ export default function SettingsScreen() {
   const counting = useStatistics((statistics) => statistics.allowed === true);
   const canNotify = useNotificationAccess((state) => state.access === 'allowed');
 
-  const { name, xp, weeklyGoal, reminderTime, nudges, stepGoal } = user;
+  const { name, weeklyGoal, reminderTime, nudges, stepGoal } = user;
 
   const closeSheet = () => {
     setSheet(null);
@@ -70,6 +74,7 @@ export default function SettingsScreen() {
   };
 
   const chooseGoal = (goal: number | null) => {
+    keepGoalOfWeek();
     updateUser({ weeklyGoal: goal });
     closeSheet();
   };
@@ -87,7 +92,7 @@ export default function SettingsScreen() {
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={styles.content}>
         <ProfileRow
           name={name}
-          level={levelOf(xp).level}
+          rank={rank}
           onPress={() => router.navigate('/edit-profile')}
         />
 
@@ -188,7 +193,7 @@ export default function SettingsScreen() {
         open={sheet === 'goal'}
         onClose={closeSheet}
         title="Weekly goal"
-        text="From Monday to Sunday. Every workout you finish counts."
+        text={`One workout a day counts, from ${MIN_MINUTES} minutes and ${MIN_SETS} sets. If your week is under way, a new goal starts on Monday.`}
       >
         <SheetRow
           label={

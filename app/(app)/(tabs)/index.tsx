@@ -6,7 +6,7 @@ import { AppText } from '@/components/AppText';
 import { DailyCards } from '@/components/DailyCards';
 import { HomeHeader } from '@/components/HomeHeader';
 import { LastWorkoutCard } from '@/components/LastWorkoutCard';
-import { LevelCard } from '@/components/LevelCard';
+import { RankCard } from '@/components/RankCard';
 import { RecentRecords } from '@/components/RecentRecords';
 import { ReminderSheet } from '@/components/ReminderSheet';
 import { Screen } from '@/components/Screen';
@@ -22,14 +22,13 @@ import {
   getRecentRecords,
   getTimeBefore,
 } from '@/db/history';
+import { readRank } from '@/db/rewards';
 import { readToday } from '@/db/today';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
 import { getUser } from '@/db/user';
 import { useStartWorkout } from '@/hooks/useStartWorkout';
 import { formatComingDay, formatLongDay } from '@/lib/date';
-import { rankOf } from '@/lib/ranks';
 import { greeting } from '@/lib/today';
-import { levelOf } from '@/lib/xp';
 import { useNotificationAccess } from '@/notifications/setup';
 import { startEmpty, useSession } from '@/stores/session';
 import { spacing } from '@/theme';
@@ -37,12 +36,10 @@ import { spacing } from '@/theme';
 function readHome() {
   const today = readToday();
   const last = getLastWorkout();
-  const { name, xp } = getUser();
   return {
     today,
-    name,
-    lifetimeXp: xp,
-    rank: rankOf(levelOf(xp).level, last !== undefined),
+    name: getUser().name,
+    rank: readRank(today.today),
     daily: readDailyNumbers(today.today),
     greeting: greeting(new Date()),
     last: last && { workout: last, muscles: getMusclesOf(last.id), before: getTimeBefore(last) },
@@ -53,8 +50,7 @@ function readHome() {
 /** What do I do today? */
 export default function HomeScreen() {
   const router = useRouter();
-  const { today, name, lifetimeXp, rank, daily, greeting, last, records } =
-    useDatabaseRead(readHome);
+  const { today, name, rank, daily, greeting, last, records } = useDatabaseRead(readHome);
   const session = useSession((state) => state.session);
   const { start } = useStartWorkout();
   const [sheet, setSheet] = useState<'streak' | 'reminders' | null>(null);
@@ -89,9 +85,9 @@ export default function HomeScreen() {
         </AppText>
       ) : null}
 
-      <LevelCard
-        lifetimeXp={lifetimeXp}
-        rank={rank}
+      <RankCard
+        seasonXp={rank.seasonXp}
+        rank={rank.rank}
         onPress={() => router.navigate('/ranks')}
       />
 

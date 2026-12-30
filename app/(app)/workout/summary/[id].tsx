@@ -15,9 +15,8 @@ import { SummaryProgress } from '@/components/SummaryProgress';
 import { WorkoutNumbers } from '@/components/WorkoutNumbers';
 import { WorkoutReview } from '@/components/WorkoutReview';
 import { XpCard } from '@/components/XpCard';
-import { getNewBadges, getNewRank } from '@/db/rewards';
+import { getNewBadges, getNewRank, readRank } from '@/db/rewards';
 import { readWeekGoal } from '@/db/schedule';
-import { getUser } from '@/db/user';
 import { getLoggedExercises, getWorkout, type FullWorkout } from '@/db/workouts';
 import { formatDay, toDay } from '@/lib/date';
 import { colors, screenPadding, spacing } from '@/theme';
@@ -34,14 +33,14 @@ const readSummary = (workout: FullWorkout) => ({
   exercises: getLoggedExercises(workout),
   badges: getNewBadges(workout),
   newRank: getNewRank(workout),
-  lifetimeXp: getUser().xp,
+  rank: readRank(workout.date),
   week: readWeekGoal(workout.date),
 });
 
 function Summary({ workout }: { workout: FullWorkout }) {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const [{ exercises, badges, newRank, lifetimeXp, week }] = useState(() => readSummary(workout));
+  const [{ exercises, badges, newRank, rank, week }] = useState(() => readSummary(workout));
 
   return (
     <KeyboardAvoidingView behavior="padding" style={[styles.page, { paddingTop: insets.top }]}>
@@ -58,8 +57,8 @@ function Summary({ workout }: { workout: FullWorkout }) {
         <WorkoutNumbers workout={workout} exercises={exercises} />
         {newRank ? <NewRank rank={newRank} /> : null}
         {badges.length > 0 ? <NewBadges badges={badges} /> : null}
-        <XpCard parts={workout.xpParts ?? []} />
-        <SummaryProgress lifetimeXp={lifetimeXp} earned={workout.xp} week={week} />
+        <XpCard workout={workout} />
+        <SummaryProgress {...rank} isNew={newRank !== null} week={week} />
 
         <Section title="What you did">
           <Card>

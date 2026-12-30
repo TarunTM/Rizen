@@ -1,10 +1,10 @@
 import Lock from 'lucide-react-native/icons/lock';
 import { Image, StyleSheet, View } from 'react-native';
 
-import type { RankId } from '@/lib/ranks';
+import type { TierId } from '@/lib/ranks';
 import { colors } from '@/theme';
 
-const PICTURES: Record<RankId, number> = {
+const PICTURES: Record<TierId, number> = {
   iron: require('../../assets/ranks/iron.png'),
   bronze: require('../../assets/ranks/bronze.png'),
   silver: require('../../assets/ranks/silver.png'),
@@ -14,20 +14,20 @@ const PICTURES: Record<RankId, number> = {
 };
 
 type RankPictureProps = {
-  id: RankId;
+  tier: TierId;
   size: number;
   /** Not yours yet: faint, with a lock in the ring */
   locked?: boolean;
 };
 
-/** The emblem of a rank from Figma. The name is always next to it, so screen readers skip it. */
-export function RankPicture({ id, size, locked = false }: RankPictureProps) {
+/** The emblem of a rank from Figma, the same for its three steps. The name is always next to it, so screen readers skip it. */
+export function RankPicture({ tier, size, locked = false }: RankPictureProps) {
   const lock = size * 0.24;
 
   return (
     <View aria-hidden style={{ width: size, height: size }}>
       <Image
-        source={PICTURES[id]}
+        source={PICTURES[tier]}
         style={[{ width: size, height: size }, locked && styles.locked]}
       />
       {locked ? (

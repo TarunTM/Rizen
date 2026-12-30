@@ -129,11 +129,12 @@ Sentence case everywhere: no capitals for labels or section titles.
 - **Calendar:** 7 columns of at least 48. Day with a workout = white circle of 36, today = white outline. As wide as the
   other cards; on a phone narrower than 378 a bit wider, so a day stays 48
 - **XP card (summary):** "+325 XP" as a title in the centre, below it one line for each reason
-- **Level card (Home):** below the week strip. Ring of 72 with the number exactly in
-  the middle and LEVEL (6 / 700) right above it. 6 between name, XP and bar. The name of
-  your rank, XP bar, and the emblem of the rank (70). Before the first workout:
-  "Do a workout to unlock your rank" and a faint Iron emblem with a lock. Opens "XP and Ranks".
-- **Rank emblem:** the six pictures from Figma in `assets/ranks/`. Not reached = 35 %, with a lock.
+- **Rank card (Home):** below the week strip. The emblem (88 in a place of 72, Elite Rizen 76), then the rank as title,
+  "250 / 350 XP" and the bar. Before the first workout: "Do a workout to unlock your rank" and a faint Iron emblem with a
+  lock. As Elite Rizen the bar is full, with the XP of the season. Opens "XP and Ranks".
+- **Past seasons (Profile):** a card with a line for each season that is over: emblem of 40, rank, "Winter Arc 2026".
+  Only there once a season has ended.
+- **Rank emblem:** the six pictures from Figma in `assets/ranks/`, the same for the three steps of a rank. Not reached = 35 %, with a lock.
 - **Daily cards (Home):** two of the full width, one below the other. Name in grey, the number as display,
   on the right white "Log today", or grey once you did. Below it the weight line (112 high) or the steps bar.
 - **Steps page:** "Stop typing your steps" with one white button until the phone counts. After that the
@@ -142,7 +143,7 @@ Sentence case everywhere: no capitals for labels or section titles.
   white ring. Thin lines at round weights with the number on the left, dates below. Shows at least 2 kg. Never red or green, and no
   word about good or bad.
 - **Profile header:** page name, search and settings, then the cover (127 high, edge to edge) with the
-  avatar of 80 over its lower edge. Name (20 / 700) with a white "LVL 6" pill, one line about you,
+  avatar of 80 over its lower edge. Name (20 / 700), one line about you,
   "Current Split" pill (27 high), two glass pills of 40.
 - **Avatar:** dark initials on silver, #F2F3EF → #9A9D95, like the ring of the logo, 80 on Profile, 50 in Settings, 28 in the navigation
 - **Lifetime numbers (Profile):** best streak, workouts and rank in one row, stat above a tag in grey, thin lines of 1 × 40 between

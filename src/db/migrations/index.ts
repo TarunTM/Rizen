@@ -61,6 +61,18 @@ export default {
         "when": 1798583019599,
         "tag": "0009_onboarded",
         "breakpoints": true
+      },
+      {
+        "idx": 10,
+        "when": 1798667955998,
+        "tag": "0010_goal_of_week",
+        "breakpoints": true
+      },
+      {
+        "idx": 11,
+        "when": 1798667956557,
+        "tag": "0011_no_levels",
+        "breakpoints": true
       }
     ]
   },
@@ -74,6 +86,8 @@ export default {
     "m0006": "ALTER TABLE `daily_log` ADD `steps_counted` integer;",
     "m0007": "ALTER TABLE `users` ADD `had_group` integer DEFAULT false NOT NULL;--> statement-breakpoint\nALTER TABLE `users` ADD `account_id` text;--> statement-breakpoint\nALTER TABLE `workouts` ADD `changed_at` integer DEFAULT 0 NOT NULL;--> statement-breakpoint\nALTER TABLE `workouts` ADD `sent_at` integer;",
     "m0008": "ALTER TABLE `users` ADD `character` text;",
-    "m0009": "ALTER TABLE `users` ADD `onboarded` integer DEFAULT false NOT NULL;"
+    "m0009": "ALTER TABLE `users` ADD `onboarded` integer DEFAULT false NOT NULL;",
+    "m0010": "ALTER TABLE `users` ADD `goal_week` text;--> statement-breakpoint\nALTER TABLE `users` ADD `goal_of_week` integer;",
+    "m0011": "ALTER TABLE `users` DROP COLUMN `level`;--> statement-breakpoint\nALTER TABLE `users` DROP COLUMN `xp`;"
   }
 };

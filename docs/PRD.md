@@ -3,7 +3,7 @@
 Owner: Tarun Madan · Status: Draft v0.3 (31 Dec 2026: new look, ranks instead of levels, Meals after the launch) · Domain: rizenapp.in
 Full visual version: Figma › Rizen › PPT Page › "PRD" frame.
 **Final look:** Figma › page "Design Canvs New" › section "App in the new style, version 2". The app gets it in
-Phase 8 of `docs/implementation.md`; until then it still has the old look, levels and navigation.
+Phase 8 of `docs/implementation.md`, one step after the other.
 
 ## 1. Problem
 People don't struggle to start working out; they struggle to keep going. About 30% of survey respondents dropped off within 2 weeks, and missing 2–3 days often means quitting.
@@ -112,7 +112,7 @@ A full week is 450 XP for every plan: the workouts of the week share 300, and th
 | Weekly goal reached | +150 |
 | Workout without your plan | 60% of a planned one |
 | New PR | +25, up to 3 a week |
-| Comeback session | +75, at most once a month |
+| Comeback session | +75, at most once in a calendar month |
 
 - Only workouts of at least 10 min with at least 3 ticked sets earn XP.
 - Weight and steps earn no XP: only training does.
@@ -146,10 +146,10 @@ Iron, Bronze, Silver, Gold and Diamond have three steps, counting up (Iron 1, Ir
 |---|---|
 | Two people finish their plan | They share the place on the leaderboard |
 | More workouts than the goal | Still 100%. They count for history and PRs, but give no workout XP |
-| The goal or the plan changes in the middle of the week | The new weekly goal starts next Monday |
-| Two workouts in one day | One counts for the goal, XP and the leaderboard |
-| Under 10 min or 3 sets | No XP, and it doesn't count for the goal or the leaderboard |
-| You start in the middle of a week | The first week counts only the workout days that are left |
+| The goal or the plan changes in the middle of the week | The new weekly goal starts next Monday. On a Monday before your workout it counts at once |
+| Two workouts in one day | One counts for the goal, XP and the leaderboard. The second one is in your history |
+| Under 10 min or 3 sets | No XP, and it doesn't count for the goal or the leaderboard. Your streak goes on: you did train |
+| You start in the middle of a week | The first week counts only the workout days that are left. Each workout gives its normal XP |
 | You join with less than 12 weeks left in the season | Your rank stays through the next season |
 | Elite Rizen before the season ends | You stay it until the end. The leaderboard still starts new every Monday |
 | A workout past midnight | It counts for the day it started |

@@ -33,7 +33,7 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
   const router = useRouter();
   const { height } = useWindowDimensions();
   const below = use(NavigationHeight) ?? 0;
-  const [{ todo, next, exercises, week }] = useState(readToday);
+  const [{ todo, next, exercises, week, weekSoFar }] = useState(readToday);
   const isComeback = todo === 'comeback';
   // On a rest day, or after today's workout, this one is for later. You can still start it.
   const isForLater = todo === 'rest' || todo === 'done';
@@ -128,7 +128,7 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
                 label={isComeback ? 'Welcome back' : label}
                 title={next.day.name}
                 exercises={exercises}
-                xp={xpToEarn({ planned: true, comeback: isComeback })}
+                xp={xpToEarn({ planned: true, comeback: isComeback }, weekSoFar)}
               >
                 <View style={styles.week}>
                   <ProgressBar progress={weekProgress} />

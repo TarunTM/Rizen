@@ -12,8 +12,8 @@ Menus on these websites change now and then, so a name may be slightly different
    you, for example Mumbai. Save the database password in your password manager; the app never needs it.
    Leave the other options as they are: our SQL file sets its own access rules.
 2. Open **SQL Editor**, paste all of `supabase/1-tables-and-rules.sql`, and press **Run**.
-   It should say "Success". Run it once only. Then do the same with `supabase/3-account-data.sql` and
-   `supabase/4-characters-and-leaderboard.sql`.
+   It should say "Success". Run it once only. Then do the same with `supabase/3-account-data.sql`,
+   `supabase/4-characters-and-leaderboard.sql` and `supabase/5-what-counts.sql`.
 3. Copy two values: the **Project URL** and the **publishable key**. Both are behind the **Connect** button at
    the top of your project (the key is also in Settings → API Keys).
    Never use the *secret* key here: it skips all rules.

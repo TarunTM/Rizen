@@ -5,7 +5,6 @@ import { Image, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { IconButton } from '@/components/IconButton';
-import { LevelPill } from '@/components/LevelPill';
 import { Pressable } from '@/components/Pressable';
 import { PlansIcon } from '@/components/TabIcons';
 import { formatMonth, type Day } from '@/lib/date';
@@ -13,7 +12,6 @@ import { colors, fonts, glass, radius, screenPadding, size, spacing } from '@/th
 
 type ProfileHeaderProps = {
   name: string | null;
-  level: number;
   /** Day of your first workout */
   firstDay: Day | null;
   /** The plan you follow */
@@ -25,10 +23,9 @@ type ProfileHeaderProps = {
   onPlan: (id: string) => void;
 };
 
-/** The top of Profile: cover, picture, name and level, and what you train. */
+/** The top of Profile: cover, picture, name, and what you train. */
 export function ProfileHeader({
   name,
-  level,
   firstDay,
   plan,
   onSearch,
@@ -54,12 +51,9 @@ export function ProfileHeader({
         <Avatar name={name} size="large" />
       </View>
 
-      <View style={styles.nameRow}>
-        <AppText variant="name" role="heading" numberOfLines={1} style={styles.name}>
-          {name ?? 'Your name'}
-        </AppText>
-        <LevelPill level={level} />
-      </View>
+      <AppText variant="name" role="heading" numberOfLines={1} style={styles.name}>
+        {name ?? 'Your name'}
+      </AppText>
       <AppText color="textSecondary" style={styles.about}>
         {firstDay
           ? `Training since ${formatMonth(firstDay)}`
@@ -142,14 +136,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: colors.bg,
   },
-  nameRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.ms,
-    paddingTop: spacing.xs,
-  },
   name: {
-    flexShrink: 1,
+    paddingTop: spacing.xs,
   },
   about: {
     paddingTop: spacing.sm,

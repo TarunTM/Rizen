@@ -4,16 +4,17 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
 import { Pressable } from '@/components/Pressable';
+import type { Rank } from '@/lib/ranks';
 import { colors, size, spacing } from '@/theme';
 
-type ProfileRowProps = { name: string | null; level: number; onPress: () => void };
+type ProfileRowProps = { name: string | null; rank: Rank | null; onPress: () => void };
 
 /** You, at the top of Settings. Opens the page where you change your name. */
-export function ProfileRow({ name, level, onPress }: ProfileRowProps) {
+export function ProfileRow({ name, rank, onPress }: ProfileRowProps) {
   return (
     <Pressable
       role="button"
-      aria-label={name ? `${name}, level ${level}. Edit profile.` : 'Add your name'}
+      aria-label={name ? `${[name, rank?.name].filter(Boolean).join(', ')}. Edit profile.` : 'Add your name'}
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >
@@ -22,9 +23,11 @@ export function ProfileRow({ name, level, onPress }: ProfileRowProps) {
         <AppText variant="name" numberOfLines={1}>
           {name ?? 'Add your name'}
         </AppText>
-        <AppText variant="bodyStrong" color="textSecondary">
-          LVL {level}
-        </AppText>
+        {rank ? (
+          <AppText variant="bodyStrong" color="textSecondary">
+            {rank.name}
+          </AppText>
+        ) : null}
       </View>
       <ChevronRight size={size.icon} color={colors.text} />
     </Pressable>

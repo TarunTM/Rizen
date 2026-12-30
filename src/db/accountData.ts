@@ -17,7 +17,6 @@ import {
 } from '@/db/schema';
 import { createUser, getUser } from '@/db/user';
 import type { AccountData, Part, PlanData } from '@/lib/accountData';
-import { levelOf } from '@/lib/xp';
 
 /** SQLite takes only so many values at once. */
 const ROWS_AT_ONCE = 200;
@@ -41,6 +40,8 @@ const READ: { [P in Part]: () => AccountData[P] } = {
       goal: you.goal,
       experience: you.experience,
       weeklyGoal: you.weeklyGoal,
+      goalWeek: you.goalWeek,
+      goalOfWeek: you.goalOfWeek,
       units: you.units,
       stepGoal: you.stepGoal,
       reminderTime: you.reminderTime,
@@ -237,14 +238,6 @@ export function saveFromAccount(rows: WorkoutFromAccount[]) {
         }));
       inPieces(lifted, (piece) => tx.insert(sets).values(piece).run());
     }
-
-    const { total } = tx
-      .select({ total: sql<number>`coalesce(sum(${workouts.xp}), 0)` })
-      .from(workouts)
-      .get()!;
-    tx.update(users)
-      .set({ xp: total, level: levelOf(total).level })
-      .run();
   });
 }
 

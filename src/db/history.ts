@@ -7,6 +7,7 @@ import {
   desc,
   eq,
   gt,
+  gte,
   isNotNull,
   isNull,
   lt,
@@ -20,6 +21,7 @@ import { exercises, sets, workouts, type Exercise } from '@/db/schema';
 import type { Day } from '@/lib/date';
 import type { Muscle } from '@/lib/muscles';
 import { bestOf, topSet, type LoggedSet } from '@/lib/pr';
+import { MIN_MINUTES, MIN_SETS } from '@/lib/xp';
 
 const isFinished = isNotNull(workouts.endedAt);
 
@@ -54,6 +56,28 @@ export function getWorkoutsBetween(from: Day, to: Day) {
     .where(and(isFinished, between(workouts.date, from, to)))
     .all();
 }
+
+/** The ones long enough to count for your week. The same rule as `isLongEnough` in lib/xp.ts. */
+export function getCounted(from: Day, to: Day) {
+  return db
+    .select({ id: workouts.id, date: workouts.date, startedAt: workouts.startedAt })
+    .from(workouts)
+    .innerJoin(sets, eq(sets.workoutId, workouts.id))
+    .where(
+      and(
+        isFinished,
+        between(workouts.date, from, to),
+        gte(sql`${workouts.endedAt} - ${workouts.startedAt}`, MIN_MINUTES * 60_000),
+      ),
+    )
+    .groupBy(workouts.id)
+    .having(gte(count(sets.id), MIN_SETS))
+    .all();
+}
+
+/** Days with a workout that counts: two on one day are one. */
+export const countDays = (from: Day, to: Day): number =>
+  new Set(getCounted(from, to).map(({ date }) => date)).size;
 
 /** The day of your first workout, null if there is none yet */
 export function getFirstDay(): Day | null {

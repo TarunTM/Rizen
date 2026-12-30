@@ -71,6 +71,20 @@
       "when": 1798583019599,
       "tag": "0009_onboarded",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798667955998,
+      "tag": "0010_goal_of_week",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1798667956557,
+      "tag": "0011_no_levels",
+      "breakpoints": true
     }
   ]
 }

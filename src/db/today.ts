@@ -1,3 +1,4 @@
+import { readWeekSoFar } from '@/db/rewards';
 import { readStreak, readWeekGoal } from '@/db/schedule';
 import { getNextWorkout } from '@/db/workouts';
 import { trimForComeback } from '@/lib/comeback';
@@ -30,6 +31,8 @@ export function readToday() {
     nextWorkoutDay: nextWorkoutDay({ today, schedule, streak }),
     streak,
     week: { ...readWeekGoal(today), days: getWeekDays(streak, schedule, trained, today) },
+    /** To say what a workout earns before you start it */
+    weekSoFar: readWeekSoFar(today),
     /** You changed your rest days, and the new ones don't count yet. */
     newRestDaysFrom: schedule.findLast(({ from }) => from > today)?.from ?? null,
   };

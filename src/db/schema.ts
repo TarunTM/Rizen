@@ -46,12 +46,15 @@ export const users = sqliteTable('users', {
   experience: text('experience', { enum: EXPERIENCES }),
   /** Workouts per week, if you chose a goal of your own. Empty: the workout days of your plan. */
   weeklyGoal: integer('weekly_goal'),
+  /**
+   * If you change your goal or your plan in the middle of a week, that week keeps the goal it had:
+   * the Monday it started, and the goal.
+   */
+  goalWeek: text('goal_week'),
+  goalOfWeek: integer('goal_of_week'),
   units: text('units', { enum: ['kg', 'lb'] })
     .notNull()
     .default('kg'),
-  level: integer('level').notNull().default(1),
-  /** Lifetime total */
-  xp: integer('xp').notNull().default(0),
   /** Steps you want to take in a day */
   stepGoal: integer('step_goal').notNull().default(8000),
   /** "18:30": when to remind you on workout days. Empty: never. */

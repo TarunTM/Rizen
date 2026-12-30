@@ -10,7 +10,7 @@ import {
 import { announceBackgroundChange } from '@/db/backgroundChanges';
 import { isDemo } from '@/db/demoMode';
 import { updateRewards } from '@/db/rewards';
-import { getWeeklyGoal } from '@/db/schedule';
+import { getWeekTarget } from '@/db/schedule';
 import { getUnsentIds, getWorkoutsToSend, markSent, type WorkoutToSend } from '@/db/sending';
 import { getUser } from '@/db/user';
 import { mergePart, PARTS, printOf, type AccountData, type Part } from '@/lib/accountData';
@@ -35,7 +35,7 @@ async function sendProfile(userId: string) {
   const { name, character } = getUser();
   const values = {
     p_name: name ?? NO_NAME,
-    p_weekly_goal: Math.min(Math.max(getWeeklyGoal(toDay(new Date())), 1), 7),
+    p_weekly_goal: Math.min(Math.max(getWeekTarget(toDay(new Date())), 1), 7),
   };
   const profile = JSON.stringify([userId, values, character]);
   if (profile === sentProfile) return;

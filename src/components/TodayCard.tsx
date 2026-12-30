@@ -23,7 +23,7 @@ type TodayCardProps = {
 
 /** What do I do today? One answer, with one main button. */
 export function TodayCard({
-  today: { today, todo, next, exercises, nextWorkoutDay, streak },
+  today: { today, todo, next, exercises, nextWorkoutDay, streak, weekSoFar },
   session,
   onStart,
   onStartEmpty,
@@ -36,7 +36,7 @@ export function TodayCard({
         label="In progress"
         title={name}
         exercises={started}
-        xp={xpToEarn({ planned: planDayId !== null, comeback: isComeback })}
+        xp={xpToEarn({ planned: planDayId !== null, comeback: isComeback }, weekSoFar)}
       >
         <Button label="Resume Workout" icon={PlayIcon} compact onPress={onStart} />
       </WorkoutCard>
@@ -102,7 +102,7 @@ export function TodayCard({
         title="Welcome back"
         text={`${offer} ${catchUp}`}
         exercises={exercises}
-        xp={xpToEarn({ planned: true, comeback: true })}
+        xp={xpToEarn({ planned: true, comeback: true }, weekSoFar)}
       >
         <View style={styles.buttons}>
           <Button
@@ -123,7 +123,7 @@ export function TodayCard({
       title={next.day.name}
       text={catchUp || undefined}
       exercises={exercises}
-      xp={xpToEarn({ planned: true, comeback: false })}
+      xp={xpToEarn({ planned: true, comeback: false }, weekSoFar)}
     >
       <Button label="Start Workout" icon={PlayIcon} compact onPress={onStart} />
     </WorkoutCard>

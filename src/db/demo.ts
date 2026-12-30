@@ -80,7 +80,13 @@ export function fillDemo() {
   db.delete(userBadges).run();
   db.delete(plans).where(sql`${plans.source} <> 'starter'`).run();
 
-  updateUser({ name: 'Garvit Sharma', goal: 'hypertrophy', experience: 'inconsistent' });
+  updateUser({
+    name: 'Garvit Sharma',
+    goal: 'hypertrophy',
+    experience: 'inconsistent',
+    goalWeek: null,
+    goalOfWeek: null,
+  });
   setCurrentPlan(PLAN);
   const plan = getPlan(PLAN)!;
   // You follow it since the first workout, not since today.

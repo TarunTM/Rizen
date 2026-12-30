@@ -1,10 +1,18 @@
-import { and, asc, between, count, eq, gte, isNotNull } from 'drizzle-orm';
+import { asc, eq, gte, isNotNull } from 'drizzle-orm';
 
 import { db, type Transaction } from '@/db/client';
+import { countDays, getFirstDay } from '@/db/history';
 import { plans, restSchedule, workouts } from '@/db/schema';
-import { getUser } from '@/db/user';
+import { getUser, updateUser } from '@/db/user';
 import { addDays, mondayOf, toDay, type Day } from '@/lib/date';
-import { getStreak, goalOfWeek, restDaysOn, type Schedule, type Streak } from '@/lib/streak';
+import {
+  getStreak,
+  goalOfFirstWeek,
+  goalOfWeek,
+  restDaysOn,
+  type Schedule,
+  type Streak,
+} from '@/lib/streak';
 
 function getSchedule(tx: Transaction | typeof db): Schedule {
   return tx.select().from(restSchedule).orderBy(asc(restSchedule.from)).all();
@@ -39,23 +47,40 @@ export const DEFAULT_WEEKLY_GOAL = 3;
 /** The workout days of your plan in the week of this day. Null without a plan. */
 export const getPlanGoal = (day: Day): number | null => goalOfWeek(getSchedule(db), day);
 
-/** Workouts to do in the week of this day: your own number, or else the workout days of your plan */
-export const getWeeklyGoal = (day: Day): number =>
-  getUser().weeklyGoal ?? getPlanGoal(day) ?? DEFAULT_WEEKLY_GOAL;
+/** Your own number, or else the workout days of your plan. What a workout is worth depends on it. */
+export function getWeeklyGoal(day: Day): number {
+  const { weeklyGoal, goalWeek, goalOfWeek: kept } = getUser();
+  if (kept !== null && goalWeek === mondayOf(day)) return kept;
+  return weeklyGoal ?? getPlanGoal(day) ?? DEFAULT_WEEKLY_GOAL;
+}
+
+/** Workouts to do in the week of this day. Less than your goal if you only started that week. */
+export function getWeekTarget(day: Day): number {
+  const goal = getWeeklyGoal(day);
+  const firstDay = getFirstDay() ?? toDay(new Date());
+  return mondayOf(firstDay) === mondayOf(day)
+    ? goalOfFirstWeek(getSchedule(db), firstDay, goal)
+    : goal;
+}
+
+/**
+ * Call this before your goal or your plan changes: the new goal starts next Monday. Otherwise you
+ * could make the week easier on Friday. On a Monday before your workout it still counts at once.
+ */
+export function keepGoalOfWeek(today = toDay(new Date())) {
+  const monday = mondayOf(today);
+  if (getUser().goalWeek === monday) return;
+  const trained = getTrainedDays(db);
+  if (trained.size === 0 || (today === monday && !trained.has(today))) return;
+  updateUser({ goalWeek: monday, goalOfWeek: getWeeklyGoal(today) });
+}
 
 export type WeekGoal = { done: number; goal: number };
 
-/** Workouts from Monday to Sunday. Each finished one counts, also without a plan. */
+/** From Monday to Sunday, one workout a day. Also without a plan. */
 export function readWeekGoal(today: Day): WeekGoal {
   const monday = mondayOf(today);
-  const done = db
-    .select({ count: count() })
-    .from(workouts)
-    .where(
-      and(isNotNull(workouts.endedAt), between(workouts.date, monday, addDays(monday, 6))),
-    )
-    .get()!.count;
-  return { done, goal: getWeeklyGoal(today) };
+  return { done: countDays(monday, addDays(monday, 6)), goal: getWeekTarget(today) };
 }
 
 const isSame = (a: number[] | null, b: number[] | null) =>
@@ -76,6 +101,7 @@ export function updateSchedule(tx: Transaction, today = toDay(new Date())) {
 
   const before = getSchedule(tx);
   if (isSame(before.at(-1)?.restDays ?? null, restDays)) return;
+  keepGoalOfWeek(today);
 
   const { current } = getStreak(before, getTrainedDays(tx), today);
   const weekUnderWay = current > 0 && restDaysOn(before, today) !== null;

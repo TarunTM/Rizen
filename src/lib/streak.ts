@@ -179,6 +179,17 @@ export function goalOfWeek(schedule: Schedule, day: Day): number | null {
   return restDays && toWorkoutDays(restDays).length;
 }
 
+/**
+ * Your goal in the week of your very first workout. Only the workout days that are left count, so
+ * starting on a Thursday doesn't mean you can't reach it.
+ */
+export function goalOfFirstWeek(schedule: Schedule, firstDay: Day, goal: number): number {
+  const left = Array.from({ length: 7 - weekdayOf(firstDay) }, (_, i) => weekdayOf(firstDay) + i);
+  const restDays = restDaysOn(schedule, addDays(mondayOf(firstDay), 6)) ?? [];
+  const days = left.filter((weekday) => !restDays.includes(weekday)).length;
+  return Math.max(1, Math.min(goal, days));
+}
+
 export type WeekDay = {
   day: Day;
   isToday: boolean;

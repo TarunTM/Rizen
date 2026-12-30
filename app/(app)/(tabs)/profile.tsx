@@ -8,14 +8,13 @@ import { BadgeSheet } from '@/components/BadgeSheet';
 import { BestSets } from '@/components/BestSets';
 import { Card } from '@/components/Card';
 import { LifetimeStats } from '@/components/LifetimeStats';
+import { PastRanks } from '@/components/PastRanks';
 import { ProfileHeader } from '@/components/ProfileHeader';
 import { Screen } from '@/components/Screen';
 import { Section } from '@/components/Section';
 import { readProfile } from '@/db/profile';
 import type { BadgeStatus } from '@/db/rewards';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
-import { rankOf } from '@/lib/ranks';
-import { levelOf } from '@/lib/xp';
 import { spacing } from '@/theme';
 
 /** The other ones are on their own page. */
@@ -24,10 +23,8 @@ const BEST_SETS_SHOWN = 5;
 /** Who am I over time? */
 export default function ProfileScreen() {
   const router = useRouter();
-  const { name, lifetimeXp, firstDay, plan, workouts, bestStreak, badges, bestSets } =
+  const { name, rank, pastRanks, firstDay, plan, workouts, bestStreak, badges, bestSets } =
     useDatabaseRead(readProfile);
-  const { level } = levelOf(lifetimeXp);
-  const rank = rankOf(level, firstDay !== null);
   const [sheetOpen, setSheetOpen] = useState(false);
   /** The badge the sheet is about. Stays while the sheet slides away. */
   const [chosen, setChosen] = useState<BadgeStatus | null>(null);
@@ -36,7 +33,6 @@ export default function ProfileScreen() {
     <Screen contentStyle={styles.content}>
       <ProfileHeader
         name={name}
-        level={level}
         firstDay={firstDay}
         plan={plan}
         onSearch={() => router.navigate('/exercises')}
@@ -81,6 +77,12 @@ export default function ProfileScreen() {
             bestSets={bestSets.slice(0, BEST_SETS_SHOWN)}
             onOpen={(id) => router.navigate(`/history/${id}`)}
           />
+        </Section>
+      ) : null}
+
+      {pastRanks.length > 0 ? (
+        <Section title="Past seasons">
+          <PastRanks ranks={pastRanks} />
         </Section>
       ) : null}
 

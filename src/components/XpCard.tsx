@@ -2,7 +2,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
-import { MIN_MINUTES, MIN_SETS, sumXp, type XpPart } from '@/lib/xp';
+import type { FullWorkout } from '@/db/workouts';
+import { isLongEnough, MIN_MINUTES, MIN_SETS, sumXp, type XpPart } from '@/lib/xp';
 import { colors, spacing } from '@/theme';
 
 const REASONS: Record<XpPart['for'], string> = {
@@ -14,13 +15,19 @@ const REASONS: Record<XpPart['for'], string> = {
 };
 
 /** What a workout earned, and what for. */
-export function XpCard({ parts }: { parts: XpPart[] }) {
+export function XpCard({ workout }: { workout: FullWorkout }) {
+  const parts = workout.xpParts ?? [];
   if (parts.length === 0) {
     return (
       <Card>
-        <AppText variant="cardTitle">Saved, and it counts for your week</AppText>
+        <AppText variant="cardTitle">Saved in your history</AppText>
         <AppText color="textSecondary">
-          XP starts at {MIN_MINUTES} minutes and {MIN_SETS} sets.
+          {isLongEnough({
+            durationMs: +workout.endedAt! - +workout.startedAt,
+            sets: workout.sets.length,
+          })
+            ? 'You already have all the XP there is for now. It still counts for your history and PRs.'
+            : `From ${MIN_MINUTES} minutes and ${MIN_SETS} sets, a workout counts for your week and earns XP.`}
         </AppText>
       </Card>
     );

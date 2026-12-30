@@ -1,5 +1,5 @@
 import type { GroupServer } from '@/cloud/groupServer';
-import { getWorkoutsBetween } from '@/db/history';
+import { countDays, getWorkoutsBetween } from '@/db/history';
 import { readWeekGoal } from '@/db/schedule';
 import { getUser } from '@/db/user';
 import type { CharacterId } from '@/lib/characters';
@@ -81,8 +81,8 @@ function makeYou(today: Day) {
     character,
     goal,
     done,
-    doneMonth: getWorkoutsBetween(firstOf.month(today), today).length,
-    doneYear: getWorkoutsBetween(firstOf.year(today), today).length,
+    doneMonth: countDays(firstOf.month(today), today),
+    doneYear: countDays(firstOf.year(today), today),
     trainedToday: mine.some(({ date }) => date === today),
     nudgedToday: false,
   };

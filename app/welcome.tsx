@@ -42,7 +42,7 @@ import {
   WELCOME_STEPS,
   type WelcomeStep,
 } from '@/lib/welcome';
-import { xpToEarn } from '@/lib/xp';
+import { workoutXp } from '@/lib/xp';
 import { updateReminders } from '@/notifications/reminders';
 import { askForNotifications } from '@/notifications/setup';
 import { startPlanned } from '@/stores/session';
@@ -276,7 +276,7 @@ export default function WelcomeScreen() {
           label="First workout"
           title={firstWorkout.name}
           exercises={firstWorkout.exercises}
-          xp={xpToEarn({ planned: true, comeback: false })}
+          xp={workoutXp(days, true)}
         />
       ),
       bottom: invited ? (

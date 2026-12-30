@@ -17,10 +17,10 @@ import { Card } from '@/components/Card';
 import { Chip } from '@/components/Chip';
 import { ChoiceTile } from '@/components/ChoiceTile';
 import { IconButton } from '@/components/IconButton';
-import { LevelCard } from '@/components/LevelCard';
 import { LifetimeStats } from '@/components/LifetimeStats';
 import { PillButton } from '@/components/PillButton';
 import { ProgressRing } from '@/components/ProgressRing';
+import { RankCard } from '@/components/RankCard';
 import { Screen } from '@/components/Screen';
 import { Section } from '@/components/Section';
 import { SettingsRow } from '@/components/SettingsRow';
@@ -139,14 +139,15 @@ export default function GalleryScreen() {
           </View>
         </Card>
         <Card>
-          <XPBar xp={3250} target={4500} />
+          <XPBar seasonXp={1450} />
         </Card>
       </Section>
 
-      <Section title="Level and lifetime numbers">
-        <LevelCard lifetimeXp={3250} rank={RANKS[1]} onPress={() => {}} />
-        <LevelCard lifetimeXp={0} rank={null} onPress={() => {}} />
-        <LifetimeStats workouts={57} bestStreak={33} rank={RANKS[4]} />
+      <Section title="Rank and lifetime numbers">
+        <RankCard seasonXp={1450} rank={RANKS[6]!} onPress={() => {}} />
+        <RankCard seasonXp={5900} rank={RANKS[15]!} onPress={() => {}} />
+        <RankCard seasonXp={0} rank={null} onPress={() => {}} />
+        <LifetimeStats workouts={57} bestStreak={33} rank={RANKS[12]!} />
       </Section>
 
       <Section title="Badges: earned, and halfway there">

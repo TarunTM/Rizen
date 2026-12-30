@@ -4,50 +4,44 @@ import { AppText } from '@/components/AppText';
 import { ProgressBar } from '@/components/ProgressBar';
 import { formatNumber } from '@/lib/format';
 import { toProgress } from '@/lib/progress';
+import { stepProgress } from '@/lib/ranks';
+import { spacing } from '@/theme';
 
-type XPBarProps = {
-  /** XP earned so far in this level */
-  xp: number;
-  /** XP this level needs */
-  target: number;
-};
-
-/** Bar with "3,250 / 4,500 XP" above it. */
-export function XPBar({ xp, target }: XPBarProps) {
-  const earned = formatNumber(xp);
-  const needed = formatNumber(target);
+/** Bar with "250 / 350 XP" above it: how far you are in your rank. At the top it is full. */
+export function XPBar({ seasonXp }: { seasonXp: number }) {
+  const { xp, target } = stepProgress(seasonXp);
+  const earned = formatNumber(target === null ? seasonXp : xp);
+  const needed = target === null ? null : formatNumber(target);
 
   return (
     <View
       accessible
       role="progressbar"
-      aria-label="XP to next level"
+      aria-label={needed ? 'XP to the next rank' : 'XP this season'}
       aria-valuemin={0}
-      aria-valuemax={target}
-      aria-valuenow={xp}
-      aria-valuetext={`${earned} of ${needed} XP`}
+      aria-valuemax={target ?? seasonXp}
+      aria-valuenow={target === null ? seasonXp : xp}
+      aria-valuetext={needed ? `${earned} of ${needed} XP` : `${earned} XP`}
       style={styles.container}
     >
       <View style={styles.numbers}>
-        <AppText variant="bodyStrong">
-          {earned}
-        </AppText>
-        <AppText variant="caption" color="textSecondary">
-          / {needed} XP
+        <AppText variant="bodyStrong">{earned}</AppText>
+        <AppText variant="caption" color="textTertiary">
+          {needed ? `/ ${needed} XP` : 'XP this season'}
         </AppText>
       </View>
-      <ProgressBar progress={toProgress(xp, target)} />
+      <ProgressBar progress={target === null ? 1 : toProgress(xp, target)} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    gap: 6,
+    gap: 7,
   },
   numbers: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    gap: 5,
+    gap: spacing.xs,
   },
 });

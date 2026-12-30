@@ -1,9 +1,16 @@
-import { and, between, count, eq, gt, isNotNull, lt, lte, max, sql } from 'drizzle-orm';
+import { and, between, eq, gt, isNotNull, lt, lte, max, sql } from 'drizzle-orm';
 
-import { db, type Transaction } from '@/db/client';
-import { getLifetime, getWorkoutsWithoutXp, type WorkoutSummary } from '@/db/history';
-import { getWeeklyGoal, readStreak, readWeekGoal } from '@/db/schedule';
-import { userBadges, users, workouts } from '@/db/schema';
+import { db } from '@/db/client';
+import {
+  getCounted,
+  getFirstDay,
+  getLifetime,
+  getWorkoutsBetween,
+  getWorkoutsWithoutXp,
+  type WorkoutSummary,
+} from '@/db/history';
+import { getWeeklyGoal, getWeekTarget, readStreak, readWeekGoal } from '@/db/schedule';
+import { userBadges, workouts } from '@/db/schema';
 import { getUser } from '@/db/user';
 import type { FullWorkout } from '@/db/workouts';
 import {
@@ -15,7 +22,8 @@ import {
 } from '@/lib/badges';
 import { addDays, mondayOf, toDay, type Day } from '@/lib/date';
 import { rankOf, type Rank } from '@/lib/ranks';
-import { earnXp, levelOf, sumXp } from '@/lib/xp';
+import { pastSeasons, yourSeason, type Season } from '@/lib/season';
+import { earnXp, sumXp, XP, type WeekSoFar, type XpPart } from '@/lib/xp';
 
 /**
  * Gives XP and badges to every finished workout that has none yet. Mostly that is the one you just
@@ -27,7 +35,7 @@ import { earnXp, levelOf, sumXp } from '@/lib/xp';
 export function updateRewards() {
   try {
     for (const workout of getWorkoutsWithoutXp()) {
-      db.transaction((tx) => giveXp(tx, workout));
+      giveXp(workout);
       unlockBadges(workout.date, workout.endedAt!);
     }
     // A streak also grows on rest days, so a badge can be due without a workout.
@@ -40,46 +48,101 @@ export function updateRewards() {
 
 // ───────────────────────── XP ─────────────────────────
 
-function giveXp(tx: Transaction, workout: WorkoutSummary) {
-  const { id, planDayId, startedAt, endedAt, isComeback, sets, records } = workout;
-  const xpParts = earnXp({
-    durationMs: endedAt!.getTime() - startedAt.getTime(),
-    sets,
-    planned: planDayId !== null,
-    comeback: isComeback,
-    records,
-    goalReached: isGoalDue(tx, workout),
-  });
-  tx.update(workouts)
+function giveXp({ id, date, planDayId, startedAt, endedAt, ...workout }: WorkoutSummary) {
+  const xpParts = earnXp(
+    {
+      durationMs: endedAt!.getTime() - startedAt.getTime(),
+      sets: workout.sets,
+      planned: planDayId !== null,
+      comeback: workout.isComeback,
+      records: workout.records,
+    },
+    readWeekSoFar(date, startedAt),
+  );
+  db.update(workouts)
     .set({ xpParts, xp: sumXp(xpParts), changedAt: Date.now() })
     .where(eq(workouts.id, id))
     .run();
-
-  const { total } = tx
-    .select({ total: sql<number>`coalesce(sum(${workouts.xp}), 0)` })
-    .from(workouts)
-    .get()!;
-  tx.update(users)
-    .set({ xp: total, level: levelOf(total).level })
-    .run();
 }
 
-/** The weekly goal pays once a week: with this workout you have enough, and no other got it. */
-function isGoalDue(tx: Transaction, { date, startedAt }: WorkoutSummary): boolean {
-  const monday = mondayOf(date);
-  const week = tx
+/** What you did and earned in the week of this day, before this moment */
+export function readWeekSoFar(day: Day, before = new Date()): WeekSoFar {
+  const monday = mondayOf(day);
+  const sunday = addDays(monday, 6);
+  const counted = getCounted(monday, sunday)
+    .filter(({ startedAt }) => startedAt < before)
+    .map(({ date }) => date);
+
+  const paid = getPaidParts(monday, sunday);
+  const records = paid.filter((part) => part.for === 'records');
+  return {
+    goal: getWeeklyGoal(day),
+    target: getWeekTarget(day),
+    days: new Set(counted.filter((date) => date !== day)).size,
+    dayCounted: counted.includes(day),
+    records: sumXp(records) / XP.record,
+    goalPaid: paid.some((part) => part.for === 'weekly goal'),
+    comebackPaid: getPaidParts(`${day.slice(0, 7)}-01`, `${day.slice(0, 7)}-31`).some(
+      (part) => part.for === 'comeback',
+    ),
+  };
+}
+
+/** Everything these workouts earned XP for */
+const getPaidParts = (from: Day, to: Day): XpPart[] =>
+  db
     .select({ xpParts: workouts.xpParts })
+    .from(workouts)
+    .where(and(isNotNull(workouts.endedAt), between(workouts.date, from, to)))
+    .all()
+    .flatMap(({ xpParts }) => xpParts ?? []);
+
+// ───────────────────────── Ranks ─────────────────────────
+
+/** XP of this season, up to this moment */
+function readSeasonXp({ start, end }: Season, before?: Date): number {
+  return db
+    .select({ xp: sql<number>`coalesce(sum(${workouts.xp}), 0)` })
     .from(workouts)
     .where(
       and(
         isNotNull(workouts.endedAt),
-        between(workouts.date, monday, addDays(monday, 6)),
-        lte(workouts.startedAt, startedAt),
+        between(workouts.date, start, end),
+        before && lt(workouts.startedAt, before),
       ),
     )
-    .all();
-  const isPaid = week.some(({ xpParts }) => xpParts?.some((part) => part.for === 'weekly goal'));
-  return !isPaid && week.length >= getWeeklyGoal(date);
+    .get()!.xp;
+}
+
+/** Your rank on this day, and the season it belongs to. It is added up from your workouts. */
+export function readRank(day: Day) {
+  const firstDay = getFirstDay();
+  const season = yourSeason(day, firstDay);
+  const seasonXp = readSeasonXp(season);
+  return { season, seasonXp, rank: rankOf(seasonXp, firstDay !== null) };
+}
+
+export type SeasonRank = ReturnType<typeof readRank>;
+
+/** The rank you ended each season with, the newest first. Not the ones without a workout. */
+export function readPastRanks(today: Day): { season: Season; rank: Rank }[] {
+  return pastSeasons(today, getFirstDay())
+    .filter(({ start, end }) => getWorkoutsBetween(start, end).length > 0)
+    .map((season) => ({ season, rank: rankOf(readSeasonXp(season), true)! }));
+}
+
+/** The rank this workout brought you, if it is a new one. The first workout always unlocks one. */
+export function getNewRank({ date, startedAt, xp }: FullWorkout): Rank | null {
+  const firstDay = getFirstDay();
+  const xpBefore = readSeasonXp(yourSeason(date, firstDay), startedAt);
+  const isFirst = !db
+    .select({ id: workouts.id })
+    .from(workouts)
+    .where(and(isNotNull(workouts.endedAt), lt(workouts.startedAt, startedAt)))
+    .limit(1)
+    .get();
+  const rank = rankOf(xpBefore + xp, true);
+  return rank === rankOf(xpBefore, !isFirst) ? null : rank;
 }
 
 // ───────────────────────── Badges ─────────────────────────
@@ -122,17 +185,6 @@ export function readBadges(): BadgeStatus[] {
     unlockedAt: rows.find(({ badgeId }) => badgeId === badge.id)?.unlockedAt ?? null,
     done: progressOf(badge, numbers),
   }));
-}
-
-/** The rank this workout brought you, if it is a new one. The first workout always unlocks one. */
-export function getNewRank({ startedAt, xp }: FullWorkout): Rank | null {
-  const before = db
-    .select({ count: count(), xp: sql<number>`coalesce(sum(${workouts.xp}), 0)` })
-    .from(workouts)
-    .where(and(isNotNull(workouts.endedAt), lt(workouts.startedAt, startedAt)))
-    .get()!;
-  const rank = rankOf(levelOf(before.xp + xp).level, true);
-  return rank === rankOf(levelOf(before.xp).level, before.count > 0) ? null : rank;
 }
 
 /**

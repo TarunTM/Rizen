@@ -16,12 +16,15 @@ export type Part = keyof AccountData;
 /** Plans come before the workouts that point to them. */
 export const PARTS = ['profile', 'plans', 'days', 'badges'] as const satisfies Part[];
 
-/** Not your XP and level: those are added up from your workouts. */
+/** Not your XP and rank: those are added up from your workouts. */
 export type ProfileData = {
   name: string | null;
   goal: string | null;
   experience: string | null;
   weeklyGoal: number | null;
+  /** A week that keeps its goal although you changed it, see schema.ts */
+  goalWeek: Day | null;
+  goalOfWeek: number | null;
   units: string;
   stepGoal: number;
   reminderTime: string | null;
@@ -99,8 +102,11 @@ const MERGE: {
 } = {
   profile: (phone, account, first) => {
     const [winner, other] = first ? [account, phone] : [phone, account];
+    const kept = (account.goalWeek ?? '') > (phone.goalWeek ?? '') ? account : phone;
     return {
       ...winner,
+      goalWeek: kept.goalWeek,
+      goalOfWeek: kept.goalOfWeek,
       name: winner.name ?? other.name,
       goal: winner.goal ?? other.goal,
       experience: winner.experience ?? other.experience,

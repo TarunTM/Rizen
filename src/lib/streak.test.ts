@@ -2,6 +2,7 @@ import { addDays, type Day } from '@/lib/date';
 import {
   getStreak,
   getWeekDays,
+  goalOfFirstWeek,
   goalOfWeek,
   needsComeback,
   restDaysOn,
@@ -342,5 +343,24 @@ describe('needsComeback', () => {
   it('does not come with your first plan', () => {
     const schedule = [{ from: at(5), restDays: [1, 3, 5, 6] }];
     expect(comebackOn(5, [0], schedule)).toBe(false);
+  });
+});
+
+describe('goalOfFirstWeek', () => {
+  it('counts the workout days that are left', () => {
+    expect([0, 1, 2, 3, 4].map((day) => goalOfFirstWeek(PLAN, at(day), 3))).toEqual([3, 2, 2, 1, 1]);
+  });
+
+  it('is at least one workout', () => {
+    expect(goalOfFirstWeek(PLAN, at(5), 3)).toBe(1);
+    expect(goalOfFirstWeek(PLAN, at(6), 3)).toBe(1);
+  });
+
+  it('is never more than your goal', () => {
+    expect(goalOfFirstWeek(PLAN, at(0), 2)).toBe(2);
+  });
+
+  it('counts every day that is left without a plan', () => {
+    expect([0, 4, 5, 6].map((day) => goalOfFirstWeek([], at(day), 3))).toEqual([3, 3, 2, 1]);
   });
 });

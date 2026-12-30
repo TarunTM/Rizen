@@ -103,11 +103,11 @@ Decide first (Tarun):
 Then, one at a time:
 - [x] Theme: soft black #0C0D0C and white #F2F3EF, three steps of text, glass card, neon only as the light in the navigation, orange only for the streak. `docs/design-system.md` and `src/theme/` together
 - [x] Shared components: glass card, white main button, 40 round header button (48 to tap), section headings in sentence case, dashed "add" tile
-- [x] Glass navigation: Home, Plans, Groups, your picture; round Record button beside it. A running workout is its own glass pill above it. Still to check on the Nothing Phone 2a: does scrolling stay smooth?
-- [ ] XP by weekly goal: `xp.ts` + tests (a full week is 450 for every goal, 3 PRs a week, comeback once a month, nothing for extra workouts). Workouts you already did keep the XP they have
-- [ ] What counts for the week: one workout a day, at least 10 min and 3 sets, a new goal from next Monday, a shorter first week. Also on the server (`checkins`, `profiles`), so the leaderboard says the same
-- [ ] Seasons: `season.ts` + tests (first Monday of March, July and November; joining late). The rank comes from the XP of the season, so no workout is ever changed
-- [ ] Ranks instead of levels: `ranks.ts` + tests, rank card, Profile with your best rank of every season, summary, "XP and Ranks" page
+- [x] Glass navigation: Home, Plans, Groups, your picture; round Record button beside it. A running workout is its own glass pill above it. Scrolling is smooth on the Nothing Phone 2a (Tarun, 31 Dec 2026)
+- [x] XP by weekly goal: `xp.ts` + tests (a full week is 450 for every goal, 3 PRs a week, comeback once a month, nothing for extra workouts). Workouts you already did keep the XP they have
+- [x] What counts for the week: one workout a day, at least 10 min and 3 sets, a new goal from next Monday, a shorter first week. Also on the server (`checkins`, `profiles`), so the leaderboard says the same (`supabase/5-what-counts.sql`, tested here, not on the server yet)
+- [x] Seasons: `season.ts` + tests (first Monday of March, July and November; joining late). The rank comes from the XP of the season, so no workout is ever changed
+- [x] Ranks instead of levels: `ranks.ts` + tests, rank card, Profile with your best rank of every season, summary, "XP and Ranks" page
 - [ ] The first Monday of a new season: a card on Home with your best rank and the fresh start (not designed yet)
 - [ ] Home
 - [ ] Workout Plans: short current plan card, Create plan as a tile beside your own plans
@@ -142,7 +142,7 @@ Designs: Figma, "App in the new style, version 2" (Workout Plans, Share plan, Sh
 ## Data model (SQLite now, mirrored in Supabase in Phase 6)
 | Table | Key fields |
 |---|---|
-| users | id, name, goal, experience, weekly_goal (empty: as the plan), units, level, xp, step_goal, reminder_time, nudges, character, had_group, onboarded (you had the first questions), account_id (whose account has the workouts) |
+| users | id, name, goal, experience, weekly_goal (empty: as the plan), goal_week and goal_of_week (a week that keeps its goal), units, step_goal, reminder_time, nudges, character, had_group, onboarded (you had the first questions), account_id (whose account has the workouts) |
 | exercises | id, name, muscle, equipment, image, cues, position (common ones first) |
 | plans | id, name, goal, days_per_week, rest_days, is_current, source |
 | daily_log | day, weight (kg), steps (typed), steps_counted (by the phone) |
@@ -163,7 +163,7 @@ Only on the server (`supabase/`):
 | workouts | user_id + id, and the fields of the phone; the sets are in one field (`sets`) |
 | groups | id, name, icon, code, owner_id |
 | group_members | user_id + group_id, joined_at |
-| checkins | made by the server from each workout: day, name of the workout, minutes |
+| checkins | made by the server from each workout: day, name of the workout, minutes, counts (long enough) |
 | nudges | to_user + day (so one a day), from_user |
 | account_data | user_id + part (`profile`, `plans`, `days`, `badges`), data, updated_at: `supabase/3-account-data.sql` |
 | join_attempts, push_tokens | against guessing codes; where a nudge notification goes |

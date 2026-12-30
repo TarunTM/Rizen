@@ -11,6 +11,8 @@ const profile = (changes: Partial<ProfileData> = {}): ProfileData => ({
   goal: null,
   experience: null,
   weeklyGoal: null,
+  goalWeek: null,
+  goalOfWeek: null,
   units: 'kg',
   stepGoal: 8000,
   reminderTime: null,
@@ -53,6 +55,15 @@ describe('printOf', () => {
 describe('profile', () => {
   const phone = profile({ name: 'Ace', units: 'lb' });
   const account = profile({ name: 'Tarun', goal: 'strength', hadGroup: true });
+
+  test('the goal that a week keeps is the one of the newest week', () => {
+    const older = profile({ goalWeek: '2026-12-21', goalOfWeek: 3 });
+    const newer = profile({ goalWeek: '2026-12-28', goalOfWeek: 5 });
+    for (const first of [true, false]) {
+      expect(mergePart('profile', older, newer, first)).toMatchObject(newer);
+      expect(mergePart('profile', newer, older, first)).toMatchObject(newer);
+    }
+  });
 
   test('the first time, your account wins', () => {
     expect(mergePart('profile', phone, account, true)).toEqual(account);

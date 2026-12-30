@@ -21,7 +21,7 @@ export function LifetimeStats({ workouts, bestStreak, rank }: LifetimeStatsProps
         <View style={styles.line} />
         <View accessible aria-label={`Rank: ${rank.name}`} style={styles.stat}>
           <View style={styles.rank}>
-            <RankPicture id={rank.id} size={RANK_SIZE} />
+            <RankPicture tier={rank.tier} size={RANK_SIZE} />
           </View>
           <AppText variant="tag" color="textSecondary">
             {rank.name}
