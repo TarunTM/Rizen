@@ -17,7 +17,7 @@ Estimates are part-time with Claude Code. Total is about 9–11 weeks.
 - [x] Seed the exercise library (~200, open-source dataset) into SQLite
 - [x] Exercise list: search + filter by muscle
 - [x] 4 starter plans seeded
-- [x] Plans tab: current plan card ("Day 4 of 6"), created by you, starter (saved plans come with "Save plan" in v1.1)
+- [x] Plans tab: current plan card ("Day 4 of 6"), created by you, starter (saved plans come with "Save plan" in v1.2)
 - [x] Plan builder: Basics (name, goal, days/week, rest days) → Add exercises → Sets & reps → Save
 - [x] Edit, duplicate, delete, set as current
 
@@ -91,13 +91,49 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 - [x] Ready for the beta: build settings, pictures (`store/`), and every text and answer for the Play Store: `docs/play-store.md`
 - [ ] Closed beta with friends / gym (Tarun, `docs/play-store.md`: internal testing first)
 
-## v1.1 — Saved and shared plans (after the beta; the rest of v1.1 is in the PRD, section 13)
-Designs: Figma, "App in the new style, version 2" (Workout Plans, Share plan, Shared plan).
+## Phase 8 — New look (before the closed beta)
+Before the beta, so testers and the Play Store pictures get the final look at once. The design is final (Tarun, 31 Dec 2026):
+Figma, page "Design Canvs New", section "App in the new style, version 2". Only what the app can do already;
+saved plans, friend streaks and photos stay hidden until v1.2, Meals until v1.1.
+
+Decide first (Tarun):
+- [ ] `expo-blur` for the glass: a new dependency
+- [ ] Ranks: Bronze or not, steps for Elite Rizen, XP for each step (PRD, section 15)
+
+Then, one at a time:
+- [ ] Theme: soft black #0C0D0C and white #F2F3EF, three steps of text, glass card, neon only as the light in the navigation, orange only for the streak. `docs/design-system.md` and `src/theme/` together
+- [ ] Shared components: glass card, white main button, 40 round header button (48 to tap), section headings in sentence case, dashed "add" tile
+- [ ] Glass navigation: Home, Plans, Groups, your picture; round Record button beside it. Also what the bar of a running workout looks like above it (not designed yet). Update "Navigation" in `CLAUDE.md`
+- [ ] Ranks instead of levels: `ranks.ts` and `xp.ts` + tests, rank card, Profile, summary, "XP and Ranks" page. Nobody loses XP or a rank
+- [ ] Home
+- [ ] Workout Plans: short current plan card, Create plan as a tile beside your own plans
+- [ ] Record: Change plan inside today's card, Log weight above it
+- [ ] Groups: search, a card for each group with its members, menu with Create group and Join group
+- [ ] Profile: no search, All-time PRs before Achievements
+- [ ] The pages without a new design yet, in the same style: live logger, summary, plan builder, exercises, history, inside a group, settings, sign-in, first questions
+- [ ] Check: small phone, large text, contrast, and scrolling with glass on the Nothing Phone 2a
+- [ ] New pictures for the README and the Play Store, and "level" out of their texts
+
+## v1.1 — Meals (the first big update after the launch)
+What and why: PRD, section 16. No design yet.
+- [ ] Check the licences and choose the food data (packaged foods and Indian dishes)
+- [ ] Design in Figma: Meals page, search a food, choose how much
+- [ ] Tables for foods and meals; works offline, and goes into your account like the rest
+- [ ] Search and log a food; calories and protein of the day
+- [ ] A goal for calories and protein, without shaming
+- [ ] "Log yesterday's meals again", and foods you use often
+- [ ] Meals tab between Plans and Groups; log a meal from Record
+- [ ] Privacy policy and Play Store answers: food is new data about people
+
+## v1.2 — Saved and shared plans, friends and photos (the rest of v1.2 is in the PRD, section 13)
+Designs: Figma, "App in the new style, version 2" (Workout Plans, Share plan, Shared plan, Profile, Progress photos).
 - [ ] Share a plan you made with one of your groups
 - [ ] Shared plan page: who shared it, the days and exercises, Save plan
 - [ ] "Saved plans" on the Plans tab: your own copy, with who it is from (`plans.source` already allows `saved`)
 - [ ] Share a plan by link: it opens the Shared plan page, or the website if you don't have the app
 - [ ] Trainer plans: the trainer's name and a "Trainer" tag. First decide who gets the tag (PRD, section 15)
+- [ ] Friend streaks on Profile. First decide what counts and who may see it (PRD, section 15)
+- [ ] Progress photos from Record: optional, once a week, only on this phone
 
 ## Data model (SQLite now, mirrored in Supabase in Phase 6)
 | Table | Key fields |

@@ -1,7 +1,9 @@
 # Rizen — PRD (v1 MVP)
 
-Owner: Tarun Madan · Status: Draft v0.2 · Domain: rizenapp.in
+Owner: Tarun Madan · Status: Draft v0.3 (31 Dec 2026: new look, ranks instead of levels, Meals after the launch) · Domain: rizenapp.in
 Full visual version: Figma › Rizen › PPT Page › "PRD" frame.
+**Final look:** Figma › page "Design Canvs New" › section "App in the new style, version 2". The app gets it in
+Phase 8 of `docs/implementation.md`; until then it still has the old look, levels and navigation.
 
 ## 1. Problem
 People don't struggle to start working out; they struggle to keep going. About 30% of survey respondents dropped off within 2 weeks, and missing 2–3 days often means quitting.
@@ -22,15 +24,17 @@ Strong, Hevy and JEFIT track workouts well, but none build a behavioural reinfor
 5. Offline first.
 
 ## 4. Navigation
-- **v1:** Home · Plans · Record (centre) · Groups · Profile
-- **v2:** Home (profile icon top-right) · Plans · Record · Meals · Groups
+- **v1:** Home · Plans · Groups · Profile in one glass bar, and Record as a round button beside it. Icons only.
+  The Profile tab is your own picture (or your initials). A neon light sits under the open tab.
+- **v1.1:** Home · Plans · Meals · Groups · Profile, and Record. All five fit, so nothing moves.
+- Everything you enter yourself is under Record: a workout, your weight, later photos and meals.
 - Every screen is at most 2 taps from logging a set. No "coming soon" tabs.
 
 | Page | Answers | Shows |
 |---|---|---|
-| Home | What do I do today? | Streak (tap it for your freezes), rank + level + XP, today card (workout / rest day / Comeback), Mon–Sun week strip, daily weight and steps, last workout vs last time, recent PRs |
+| Home | What do I do today? | Streak (tap it for your freezes), rank + XP, today card (workout / rest day / Comeback), Mon–Sun week strip, daily weight and steps, last workout vs last time, recent PRs |
 | Groups | How is my crew doing this week? | A list like your chats: name, "2/5 trained today", your place. Inside a group: the leaderboard (goal %, week / month / year), who trained today, who needs a nudge, invite |
-| Profile | Who am I over time? | Name, level, rank, current plan, lifetime stats, best streak, badges with progress, all-time PRs, settings |
+| Profile | Who am I over time? | Name, rank, current plan, lifetime stats, best streak, badges with progress, all-time PRs, settings |
 
 Rules: Home never shows other people. Groups never shows your detailed stats. Profile never shows "today". The current streak appears only on Home.
 
@@ -54,7 +58,7 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - Custom builder: Basics (name, goal, days/week, rest days) → Add exercises → Sets & reps → Save
 - Edit, duplicate, delete, set as current. "Day 4 of 6" progress.
 - Exercise library: ~200 exercises (open-source database), image, muscle, equipment, 2–3 cues. No video.
-- **v1.1, saved and shared plans:**
+- **v1.2, saved and shared plans:**
   - Share a plan you made with one of your groups, or with anybody by link.
   - Who gets it sees the days and exercises first, then taps Save plan. They get their own copy under
     "Saved plans": nobody can change yours. The copy has your sets and reps, not your weights (see 12.6).
@@ -67,7 +71,7 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - Tick a set → rest timer auto-starts (+30s / skip). Background notification.
 - Add / remove sets; add / swap / reorder exercises; session timer; running volume
 - Offline, autosave, survives being killed. Confirm unticked sets on finish; discard option.
-- **Summary (one screen):** duration, sets, volume, PRs, XP breakdown, level bar, weekly progress, inline badge, optional rating and notes. No "Claim XP".
+- **Summary (one screen):** duration, sets, volume, PRs, XP breakdown, rank bar, weekly progress, inline badge, optional rating and notes. No "Claim XP".
 - **Acceptance:** logging a prefilled set takes ≤ 2 taps.
 
 ## 8. Streak (days on plan)
@@ -97,10 +101,11 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 | Comeback session | +75 bonus |
 
 - Anti-cheat: only workouts ≥ 10 min with ≥ 3 ticked sets earn XP.
-- Levels are lifetime. Level n needs 500 + 250 × (n − 1) XP.
+- **No levels.** A rank has three steps, counting up: Iron 1, Iron 2, Iron 3, then the next rank. The rank card shows
+  the logo, "Silver 1", "1,600 / 1,750 XP" and a bar. XP is lifetime.
 - Weight and steps earn no XP: only training does.
 - Steps: counted by the phone if you allow it, else typed in. With both, the higher number shows.
-- **Ranks** follow the level and never go down. The first finished workout unlocks Iron, before that the level card says "Do a workout to unlock your rank". Iron · Bronze (level 3) · Silver (6) · Gold (10) · Diamond (14) · Elite Rizen (19).
+- **Ranks** never go down. The first finished workout unlocks Iron 1, before that the rank card says "Do a workout to unlock your rank". Iron · Bronze · Silver · Gold · Diamond · Elite Rizen (Bronze is not decided, see 15).
 - Badges (8): First Rep, Week One, Iron Habit (30-day streak), Comeback Kid, PR Hunter, Ten Down, Fifty Strong, Crew Starter.
 - **Later:** seasonal ranks (Summer / Monsoon / Winter Arc), soft reset of 2 tiers.
 
@@ -118,21 +123,50 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 6. A group sees your name, character and weekly goal, your finished workouts of this week (name, day,
    minutes) and how many you did this month and year. Never sets, weights, PRs, body weight, steps or notes.
 
-- **v1.1:** member card + Save plan, emoji reactions, group streaks
+- The page also has a search in your groups, the members of each group as their characters, Create group at the
+  bottom right, and a menu with Create group and Join group.
+- **v1.2:** member card + Save plan, emoji reactions, group streaks, friend streaks on Profile
+- No cheering while somebody is training.
 - **Never:** follow, discover, public profiles, public feed, in-app chat (v1)
 
 ## 13. Roadmap
 - **v1:** everything above
-- **v1.1:** member card, Save plan, share a plan by link, trainer plans, reactions, plan-day reminders, weekly summary, goals, set types
-- **v2:** meal planning
-- **Later:** seasonal ranks, challenges, share cards, body metrics and photos, videos, more from Health Connect than steps, wearables
+- **v1.1, the first big update after the launch:** Meals, with full food tracking (section 16)
+- **v1.2:** saved and shared plans, share a plan by link, trainer plans, friend streaks, progress photos, member card, reactions, plan-day reminders, weekly summary, goals, set types
+- **v2:** meal plans, barcode scanning
+- **Later:** seasonal ranks, challenges, share cards, more body metrics, videos, more from Health Connect than steps, wearables
 
 ## 14. Metrics
 - **North star:** week-4 retention (target ≥ 25%)
 - Activation (first workout within 24 h), weekly goal hit rate, Comeback conversion, % of users in a group
 
 ## 15. Open questions
-- Chat substitute in v1.1: reactions, a WhatsApp link, or both
-- Trainer plans in v1.1: who gets the "Trainer" tag, and who checks it
+- Ranks: does Bronze stay between Iron and Silver? Does Elite Rizen have steps too? How much XP is each step?
+- Search on Home: today it finds exercises. Should it also find people? Then only friends from your groups (12: no discover)
+- Friend streaks: what counts as one, and may friends see it? Today a group doesn't see your streak (12.6)
+- A weekly goal for a whole group: drawn in Figma, not decided
+- Chat substitute in v1.2: reactions, a WhatsApp link, or both
+- Trainer plans in v1.2: who gets the "Trainer" tag, and who checks it
 - Comeback trigger, session size, freeze rate
-- XP and level curve: tune in beta
+- XP for each action and step: tune in beta
+
+## 16. Meals (v1.1, after the launch)
+**Why:** people use one app for food and another for workouts. Rizen should do both, so they need only one.
+It is not in the launch: workouts have to be right first, and there is no "coming soon" tab until it works.
+
+- Search a food, choose how much, log it. Your day shows calories and protein.
+- "Log yesterday's meals again", because most people eat the same things often.
+- Works offline for foods you used before, and saves every change at once, like the workout logger.
+- Never shame: no red numbers and no "You went over". A day without meals is just empty.
+- Private: a group never sees what you eat.
+
+**Food data:** we don't build our own database. Check every licence before we use one.
+
+| Source | What it has | Check first |
+|---|---|---|
+| Open Food Facts | About 3 million packaged foods | Credit it. Mixed with other data, that database must be open too, so keep it separate |
+| USDA FoodData Central | US government food data, public domain | Probably few Indian dishes |
+| Indian Nutrient Databank | 1,095 foods and 1,014 Indian recipes, no packaged foods | We haven't found its licence yet |
+
+- In the beta, ask testers which food app they use and what annoys them.
+- **Later (v2):** barcode scanning, meal plans.
