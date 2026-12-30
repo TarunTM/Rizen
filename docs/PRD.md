@@ -54,6 +54,12 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 - Custom builder: Basics (name, goal, days/week, rest days) → Add exercises → Sets & reps → Save
 - Edit, duplicate, delete, set as current. "Day 4 of 6" progress.
 - Exercise library: ~200 exercises (open-source database), image, muscle, equipment, 2–3 cues. No video.
+- **v1.1, saved and shared plans:**
+  - Share a plan you made with one of your groups, or with anybody by link.
+  - Who gets it sees the days and exercises first, then taps Save plan. They get their own copy under
+    "Saved plans": nobody can change yours. The copy has your sets and reps, not your weights (see 12.6).
+  - Trainer plans: a trainer shares a plan in the same way. It shows the trainer's name and a "Trainer" tag.
+    No public trainer profiles and no list of trainers to browse (see "Never" in 12).
 
 ## 7. Record: live logger and summary (final, as in Figma, plus logger)
 - Today's session preloaded → Start → live logger → Finish → summary
@@ -117,7 +123,7 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 
 ## 13. Roadmap
 - **v1:** everything above
-- **v1.1:** member card, Save plan, reactions, plan-day reminders, weekly summary, goals, set types
+- **v1.1:** member card, Save plan, share a plan by link, trainer plans, reactions, plan-day reminders, weekly summary, goals, set types
 - **v2:** meal planning
 - **Later:** seasonal ranks, challenges, share cards, body metrics and photos, videos, more from Health Connect than steps, wearables
 
@@ -127,5 +133,6 @@ Rules: Home never shows other people. Groups never shows your detailed stats. Pr
 
 ## 15. Open questions
 - Chat substitute in v1.1: reactions, a WhatsApp link, or both
+- Trainer plans in v1.1: who gets the "Trainer" tag, and who checks it
 - Comeback trigger, session size, freeze rate
 - XP and level curve: tune in beta

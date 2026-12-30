@@ -91,6 +91,14 @@ The tables and rules are in the Supabase project in Mumbai, `vbtlzatrcancddfsntv
 - [x] Ready for the beta: build settings, pictures (`store/`), and every text and answer for the Play Store: `docs/play-store.md`
 - [ ] Closed beta with friends / gym (Tarun, `docs/play-store.md`: internal testing first)
 
+## v1.1 — Saved and shared plans (after the beta; the rest of v1.1 is in the PRD, section 13)
+Designs: Figma, "App in the new style, version 2" (Workout Plans, Share plan, Shared plan).
+- [ ] Share a plan you made with one of your groups
+- [ ] Shared plan page: who shared it, the days and exercises, Save plan
+- [ ] "Saved plans" on the Plans tab: your own copy, with who it is from (`plans.source` already allows `saved`)
+- [ ] Share a plan by link: it opens the Shared plan page, or the website if you don't have the app
+- [ ] Trainer plans: the trainer's name and a "Trainer" tag. First decide who gets the tag (PRD, section 15)
+
 ## Data model (SQLite now, mirrored in Supabase in Phase 6)
 | Table | Key fields |
 |---|---|
