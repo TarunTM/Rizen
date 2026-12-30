@@ -10,7 +10,7 @@ import { plural } from '@/lib/format';
 import { formatVolume } from '@/lib/units';
 import { WEEKDAYS } from '@/lib/week';
 import { useUnits } from '@/stores/units';
-import { colors, radius, size, spacing } from '@/theme';
+import { colors, glass, radius, size, spacing } from '@/theme';
 
 type WorkoutRowProps = { workout: WorkoutSummary; onPress: () => void };
 
@@ -53,14 +53,11 @@ export function WorkoutRow({ workout, onPress }: WorkoutRowProps) {
 
 const styles = StyleSheet.create({
   row: {
+    ...glass.row,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.ms,
     padding: spacing.ms,
-    borderRadius: radius.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
   },
   date: {
     width: size.tile,

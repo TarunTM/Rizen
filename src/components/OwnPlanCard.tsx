@@ -5,7 +5,7 @@ import { AppText } from '@/components/AppText';
 import { Pressable } from '@/components/Pressable';
 import type { PlanSummary } from '@/db/plans';
 import { plural } from '@/lib/format';
-import { colors, radius, size, spacing } from '@/theme';
+import { colors, glass, size, spacing } from '@/theme';
 
 type OwnPlanCardProps = {
   plan: PlanSummary;
@@ -46,9 +46,8 @@ export function OwnPlanCard({ plan, onOpen, onEdit }: OwnPlanCardProps) {
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     flex: 1,
-    borderRadius: radius.card,
-    backgroundColor: colors.surface,
   },
   main: {
     flex: 1,

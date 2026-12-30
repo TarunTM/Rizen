@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
     padding: spacing.sm,
     borderTopWidth: 1,
     borderTopColor: colors.border,
-    backgroundColor: colors.navBar,
+    backgroundColor: colors.keypad,
   },
   row: {
     flexDirection: 'row',

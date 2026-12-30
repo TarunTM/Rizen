@@ -10,7 +10,7 @@ import { PillButton } from '@/components/PillButton';
 import { Pressable } from '@/components/Pressable';
 import type { Exercise } from '@/db/schema';
 import { capitalize } from '@/lib/format';
-import { colors, radius, size, spacing } from '@/theme';
+import { colors, glass, size, spacing } from '@/theme';
 
 type ExerciseRowProps = {
   exercise: Exercise;
@@ -74,13 +74,10 @@ export const ExerciseRow = memo(function ExerciseRow({
 
 const styles = StyleSheet.create({
   row: {
+    ...glass.row,
     flexDirection: 'row',
     alignItems: 'center',
     paddingRight: spacing.ms,
-    borderRadius: radius.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
   },
   added: {
     borderColor: colors.progressFaint,

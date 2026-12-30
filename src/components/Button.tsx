@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Pressable } from '@/components/Pressable';
 import type { IconType } from '@/components/SolidIcons';
-import { colors, fonts, glow, radius, size, spacing, type ColorToken } from '@/theme';
+import { colors, fonts, glass, radius, size, spacing, type ColorToken } from '@/theme';
 
 type ButtonProps = {
   label: string;
@@ -17,10 +17,8 @@ type ButtonProps = {
   /** Number in a dark circle at the start, for example how many exercises were added */
   count?: number;
   disabled?: boolean;
-  /** A bit lower with sharper corners: inside a card or the Record sheet */
+  /** A bit lower: inside a card or the Record sheet */
   compact?: boolean;
-  /** Without the lime light around it, on a card that already stands out */
-  flat?: boolean;
   /** What screen readers say, if the label alone isn't clear */
   'aria-label'?: string;
 };
@@ -40,7 +38,6 @@ export function Button({
   count,
   disabled = false,
   compact = false,
-  flat = false,
   'aria-label': ariaLabel,
 }: ButtonProps) {
   const textColor = disabled ? 'textTertiary' : TEXT_COLORS[variant];
@@ -55,8 +52,7 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         compact && styles.compact,
-        styles[variant],
-        variant === 'primary' && !disabled && !flat && styles.glow,
+        !disabled && styles[variant],
         disabled && styles.disabled,
         pressed && styles.pressed,
       ]}
@@ -88,12 +84,11 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.sm,
-    borderRadius: radius.card,
+    borderRadius: radius.full,
     borderWidth: 1,
   },
   compact: {
     minHeight: size.buttonCompactHeight,
-    borderRadius: radius.option,
   },
   label: {
     // Lets a long label wrap (large phone text size) instead of pushing the icon out.
@@ -118,13 +113,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primary,
     borderColor: colors.primary,
   },
-  glow: {
-    boxShadow: glow.button,
-  },
-  secondary: {
-    backgroundColor: colors.surface,
-    borderColor: colors.border,
-  },
+  secondary: glass.round,
   danger: {
     backgroundColor: colors.dangerFaint,
     borderColor: colors.dangerFaint,

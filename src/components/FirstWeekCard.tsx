@@ -27,7 +27,7 @@ export function FirstWeekCard({ starter, plan, today }: FirstWeekCardProps) {
   const withMuscles = plan.days.length <= 4;
 
   return (
-    <Card outlined style={styles.card}>
+    <Card style={styles.card}>
       <View style={styles.plan}>
         <PlanPicture planId={starter.id} style={styles.picture} />
         <View style={styles.name}>

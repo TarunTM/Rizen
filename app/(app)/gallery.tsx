@@ -6,9 +6,10 @@ import PenLine from 'lucide-react-native/icons/pen-line';
 import Plus from 'lucide-react-native/icons/plus';
 import Search from 'lucide-react-native/icons/search';
 import Target from 'lucide-react-native/icons/target';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { AddTile } from '@/components/AddTile';
 import { AppText } from '@/components/AppText';
 import { BadgePicture } from '@/components/BadgePicture';
 import { Button } from '@/components/Button';
@@ -21,6 +22,7 @@ import { LifetimeStats } from '@/components/LifetimeStats';
 import { PillButton } from '@/components/PillButton';
 import { ProgressRing } from '@/components/ProgressRing';
 import { Screen } from '@/components/Screen';
+import { Section } from '@/components/Section';
 import { SettingsRow } from '@/components/SettingsRow';
 import { Sheet, SheetRow } from '@/components/Sheet';
 import { PlayIcon } from '@/components/SolidIcons';
@@ -82,8 +84,14 @@ export default function GalleryScreen() {
             onPress={() => setAdded(!added)}
           />
           <IconButton icon={Search} label="Search" onPress={() => {}} />
-          <Tag label="ACTIVE" variant="active" />
+          <Tag label="Active" variant="active" />
           <Tag label="Strength" />
+        </View>
+      </Section>
+
+      <Section title="Add tile">
+        <View style={styles.row}>
+          <AddTile label="Create plan" onPress={() => {}} />
         </View>
       </Section>
 
@@ -130,7 +138,7 @@ export default function GalleryScreen() {
             <AppText color="textSecondary">Tap the main button to fill the ring.</AppText>
           </View>
         </Card>
-        <Card outlined>
+        <Card>
           <XPBar xp={3250} target={4500} />
         </Card>
       </Section>
@@ -195,23 +203,9 @@ export default function GalleryScreen() {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <View style={styles.section}>
-      <AppText variant="label" color="textSecondary">
-        {title}
-      </AppText>
-      {children}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   page: {
     gap: spacing.xl,
-  },
-  section: {
-    gap: spacing.ms,
   },
   row: {
     flexDirection: 'row',

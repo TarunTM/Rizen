@@ -46,7 +46,7 @@ export function AccountSheet({ open, email, onClose }: AccountSheetProps) {
       >
         <SheetButtons>
           {error ? (
-            <AppText role="alert" color="flame">
+            <AppText role="alert" color="danger">
               {error}
             </AppText>
           ) : null}

@@ -7,7 +7,7 @@ import { Pressable } from '@/components/Pressable';
 import { addMonths, monthOf, weeksOf, type Month } from '@/lib/calendar';
 import { formatLongDay, formatMonth, type Day } from '@/lib/date';
 import { WEEKDAYS } from '@/lib/week';
-import { colors, radius, size, spacing } from '@/theme';
+import { colors, glass, radius, size, spacing } from '@/theme';
 
 type MonthCalendarProps = {
   month: Month;
@@ -118,11 +118,8 @@ const CIRCLE_SIZE = 36;
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     paddingVertical: spacing.sm,
-    borderRadius: radius.card,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
   },
   header: {
     flexDirection: 'row',
@@ -143,7 +140,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     textAlign: 'center',
   },
-  // The card has no space at its sides, so a day is 48 wide on every phone.
+  // The card has no space at its sides, so a day stays 48 wide.
   day: {
     flex: 1,
     height: size.tapTarget,

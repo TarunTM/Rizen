@@ -32,7 +32,8 @@ Tarun is a UI/UX designer, not a full-time developer. He has no Kotlin experienc
 8. Commit after each working task, with a clear message.
 
 ## Navigation (v1)
-Bottom tabs: **Home · Plans · Record (centre) · Groups · Profile**
+Floating glass bar: **Home · Plans · Groups · Profile (your picture)**, and beside it the round **Record** button.
+Meals gets a tab between Plans and Groups in v1.1.
 
 ## Folder structure
 ```

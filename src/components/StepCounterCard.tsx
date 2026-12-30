@@ -24,17 +24,17 @@ export function StepCounterCard() {
         : 'Your phone counts, Rizen only reads the number. It stays on this phone.';
 
   return (
-    <Card outlined style={styles.card}>
+    <Card style={styles.card}>
       <View style={styles.text}>
         <AppText variant="cardTitle">Stop typing your steps</AppText>
         <AppText color="textSecondary">{text}</AppText>
       </View>
       {status === 'needs app' ? (
-        <Button label="Get Health Connect" compact flat onPress={getHealthConnect} />
+        <Button label="Get Health Connect" compact onPress={getHealthConnect} />
       ) : declined ? (
-        <Button label="Open Health Connect" compact flat onPress={openHealthConnect} />
+        <Button label="Open Health Connect" compact onPress={openHealthConnect} />
       ) : (
-        <Button label="Count my steps" compact flat onPress={connectSteps} />
+        <Button label="Count my steps" compact onPress={connectSteps} />
       )}
     </Card>
   );

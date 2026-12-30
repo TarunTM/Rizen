@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import Plus from 'lucide-react-native/icons/plus';
 import Search from 'lucide-react-native/icons/search';
-import type { ReactNode } from 'react';
+import { use } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
@@ -9,8 +9,10 @@ import { Card } from '@/components/Card';
 import { CurrentPlanCard } from '@/components/CurrentPlanCard';
 import { IconButton } from '@/components/IconButton';
 import { OwnPlanCard } from '@/components/OwnPlanCard';
+import { NavigationHeight } from '@/components/NavigationHeight';
 import { PillButton } from '@/components/PillButton';
 import { Screen } from '@/components/Screen';
+import { Section } from '@/components/Section';
 import { StarterPlanCard } from '@/components/StarterPlanCard';
 import { getLastDoneDay, getPlans } from '@/db/plans';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
@@ -34,6 +36,7 @@ function readPlans() {
 /** Which plan am I following, and which others are there? */
 export default function PlansScreen() {
   const router = useRouter();
+  const below = use(NavigationHeight) ?? 0;
   const { current, lastDone, own, starters } = useDatabaseRead(readPlans);
   const { label, start } = useStartWorkout();
 
@@ -42,7 +45,7 @@ export default function PlansScreen() {
 
   return (
     <View style={styles.page}>
-      <Screen contentStyle={styles.content}>
+      <Screen contentStyle={{ paddingBottom: below + ROOM_FOR_BUTTON }}>
         <View style={styles.header}>
           <AppText variant="display" role="heading" style={styles.title}>
             Workout Plans
@@ -99,7 +102,7 @@ export default function PlansScreen() {
         </Section>
       </Screen>
 
-      <View style={styles.create}>
+      <View style={[styles.create, { bottom: below }]}>
         <PillButton
           label="Create plan"
           variant="outline"
@@ -112,29 +115,17 @@ export default function PlansScreen() {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <View style={styles.section}>
-      <AppText variant="label" color="textSecondary" role="heading">
-        {title}
-      </AppText>
-      <View style={styles.cards}>{children}</View>
-    </View>
-  );
-}
-
 /** [a, b, c] becomes [[a, b], [c, undefined]] */
 function inPairs<T>(items: T[]): [T, T | undefined][] {
   return items.flatMap((item, index) => (index % 2 === 0 ? [[item, items[index + 1]]] : []));
 }
 
+/** To scroll the last one out from under the floating button */
+const ROOM_FOR_BUTTON = size.tapTarget + spacing.xl;
+
 const styles = StyleSheet.create({
   page: {
     flex: 1,
-  },
-  content: {
-    // Room to scroll the last card out from under the floating button
-    paddingBottom: size.tapTarget + 2 * spacing.lg,
   },
   header: {
     flexDirection: 'row',
@@ -143,14 +134,6 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-  },
-  section: {
-    gap: spacing.ms,
-  },
-  cards: {
-    gap: spacing.ms,
-    // Cards sit closer to the edge of the screen than text.
-    marginHorizontal: screenPadding.tabCard - screenPadding.tab,
   },
   pair: {
     flexDirection: 'row',
@@ -161,7 +144,8 @@ const styles = StyleSheet.create({
   },
   create: {
     position: 'absolute',
-    right: screenPadding.tabCard,
-    bottom: spacing.lg,
+    right: screenPadding.tab,
+    // A little space between it and the navigation
+    paddingBottom: spacing.ms,
   },
 });

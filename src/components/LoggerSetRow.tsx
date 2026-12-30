@@ -143,11 +143,11 @@ export function LoggerColumns() {
   return (
     // Every field already says what it is.
     <View aria-hidden style={styles.columns}>
-      <ColumnName style={styles.setColumn}>SET</ColumnName>
-      <ColumnName style={styles.lastColumn}>LAST TIME</ColumnName>
-      <ColumnName style={styles.weightColumn}>{units.toUpperCase()}</ColumnName>
-      <ColumnName style={styles.repsColumn}>REPS</ColumnName>
-      <ColumnName style={styles.checkName}>OK</ColumnName>
+      <ColumnName style={styles.setColumn}>Set</ColumnName>
+      <ColumnName style={styles.lastColumn}>Last time</ColumnName>
+      <ColumnName style={styles.weightColumn}>{units}</ColumnName>
+      <ColumnName style={styles.repsColumn}>Reps</ColumnName>
+      <ColumnName style={styles.checkName}>Done</ColumnName>
     </View>
   );
 }

@@ -23,7 +23,7 @@ export function SummaryProgress({ lifetimeXp, earned, week }: SummaryProgressPro
   const isNewLevel = level > levelOf(lifetimeXp - earned).level;
 
   return (
-    <Card outlined style={styles.card}>
+    <Card style={styles.card}>
       <Row
         label={isNewLevel ? `Level ${level} reached!` : `Level ${level}`}
         highlighted={isNewLevel}

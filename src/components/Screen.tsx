@@ -1,8 +1,8 @@
-import { BottomTabBarHeightContext } from 'expo-router/js-tabs';
 import { use, type ReactNode } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { NavigationHeight } from '@/components/NavigationHeight';
 import { colors, screenPadding, spacing } from '@/theme';
 
 type ScreenProps = {
@@ -25,8 +25,8 @@ export function Screen({
   refreshing = false,
 }: ScreenProps) {
   const insets = useSafeAreaInsets();
-  // Our tab bar already leaves room for the phone's navigation bar. Pages without tabs add it here.
-  const insideTabs = use(BottomTabBarHeightContext) !== undefined;
+  // On a tab, our navigation floats above the end of the page. Elsewhere it is only the phone's own.
+  const below = use(NavigationHeight) ?? insets.bottom;
 
   return (
     <ScrollView
@@ -37,7 +37,7 @@ export function Screen({
         styles.content,
         {
           paddingTop: insets.top + spacing.md,
-          paddingBottom: spacing.xl + (insideTabs ? 0 : insets.bottom),
+          paddingBottom: spacing.xl + below,
         },
         contentStyle,
       ]}

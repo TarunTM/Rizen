@@ -246,7 +246,7 @@ const styles = StyleSheet.create({
     maxWidth: 270,
   },
   card: {
-    paddingHorizontal: screenPadding.tabCard,
+    paddingHorizontal: screenPadding.tab,
   },
   loading: {
     gap: spacing.md,

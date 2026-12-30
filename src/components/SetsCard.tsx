@@ -12,7 +12,7 @@ import { Pressable } from '@/components/Pressable';
 import { addSet, changeSet, MAX_SETS, removeSet, type DraftExercise } from '@/lib/planDraft';
 import { formatRest } from '@/lib/sets';
 import { useUnits } from '@/stores/units';
-import { colors, radius, size, spacing } from '@/theme';
+import { colors, glass, radius, size, spacing } from '@/theme';
 
 type SetsCardProps = {
   item: DraftExercise;
@@ -65,9 +65,9 @@ export const SetsCard = memo(function SetsCard({
       </View>
 
       <View style={styles.columns}>
-        <ColumnName style={styles.setColumn}>SET</ColumnName>
-        <ColumnName style={styles.repsColumn}>REPS</ColumnName>
-        <ColumnName style={styles.weightColumn}>WEIGHT</ColumnName>
+        <ColumnName style={styles.setColumn}>Set</ColumnName>
+        <ColumnName style={styles.repsColumn}>Reps</ColumnName>
+        <ColumnName style={styles.weightColumn}>Weight</ColumnName>
         <View style={styles.removeColumn} />
       </View>
 
@@ -167,13 +167,10 @@ const REMOVE_WIDTH = 34;
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     paddingTop: spacing.sm,
     paddingBottom: spacing.xs,
     paddingHorizontal: 18,
-    borderRadius: radius.cardLarge,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
   },
   header: {
     flexDirection: 'row',

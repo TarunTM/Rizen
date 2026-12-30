@@ -10,7 +10,7 @@ import type { PlanSummary } from '@/db/plans';
 import { plural } from '@/lib/format';
 import { planProgress } from '@/lib/planProgress';
 import { toPercent } from '@/lib/progress';
-import { gradients, radius, size, spacing } from '@/theme';
+import { glass, size, spacing } from '@/theme';
 
 type CurrentPlanCardProps = {
   plan: PlanSummary;
@@ -40,7 +40,7 @@ export function CurrentPlanCard({
         style={({ pressed }) => [styles.main, pressed && styles.pressed]}
       >
         <View style={styles.row}>
-          <Tag label="ACTIVE" variant="active" />
+          <Tag label="Active" variant="active" />
           <AppText variant="captionStrong" color="textSecondary">
             Day {next + 1} of {plan.days.length}
           </AppText>
@@ -66,11 +66,10 @@ export function CurrentPlanCard({
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     gap: 14,
     paddingVertical: 18,
     paddingHorizontal: spacing.md,
-    borderRadius: radius.cardLarge,
-    backgroundImage: gradients.currentPlan,
   },
   main: {
     gap: 14,

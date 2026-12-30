@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.flameFaint,
   },
   quiet: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surface2,
   },
   pressed: {
     opacity: 0.7,

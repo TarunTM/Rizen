@@ -6,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { Card } from '@/components/Card';
 import { DrawingCredit } from '@/components/DrawingCredit';
 import { Page } from '@/components/Page';
+import { Section } from '@/components/Section';
 import { DRAWINGS } from '@/db/library/drawings';
 import type { Exercise } from '@/db/schema';
 import { capitalize } from '@/lib/format';
@@ -40,7 +41,7 @@ export function ExerciseDetails({ exercise, bottom }: ExerciseDetailsProps) {
         </View>
 
         {drawing ? (
-          <Card outlined>
+          <Card>
             <Image
               source={drawing.picture}
               resizeMode="contain"
@@ -50,11 +51,8 @@ export function ExerciseDetails({ exercise, bottom }: ExerciseDetailsProps) {
           </Card>
         ) : null}
 
-        <View style={styles.section}>
-          <AppText variant="label" color="textSecondary">
-            How to do it
-          </AppText>
-          <Card outlined style={styles.cues}>
+        <Section title="How to do it">
+          <Card style={styles.cues}>
             {exercise.cues.map((cue, index) => (
               <View key={cue} style={styles.cue}>
                 <View style={styles.number}>
@@ -66,7 +64,7 @@ export function ExerciseDetails({ exercise, bottom }: ExerciseDetailsProps) {
               </View>
             ))}
           </Card>
-        </View>
+        </Section>
 
         {drawing ? <DrawingCredit /> : null}
       </ScrollView>
@@ -88,9 +86,6 @@ const styles = StyleSheet.create({
   picture: {
     width: '100%',
     height: 210,
-  },
-  section: {
-    gap: spacing.ms,
   },
   cues: {
     gap: spacing.md,

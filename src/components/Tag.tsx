@@ -26,7 +26,7 @@ export function Tag({ label, variant = 'info' }: TagProps) {
 
 const TEXT_COLORS = {
   info: 'textSecondary',
-  active: 'progress',
+  active: 'textSecondary',
   record: 'text',
 } as const satisfies Record<string, ColorToken>;
 
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
   info: {
     paddingHorizontal: 10,
     paddingVertical: 4,
-    backgroundColor: colors.surface2,
+    backgroundColor: colors.progressFill,
   },
   active: {
     gap: 6,
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   record: {
     paddingHorizontal: 10,
     paddingVertical: 4,
-    backgroundColor: colors.surface2,
+    backgroundColor: colors.progressFill,
   },
   dot: {
     width: 6,

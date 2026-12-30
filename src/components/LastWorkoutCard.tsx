@@ -10,7 +10,7 @@ import { capitalize, formatNumber } from '@/lib/format';
 import type { Muscle } from '@/lib/muscles';
 import { formatVolume, toUnits } from '@/lib/units';
 import { useUnits } from '@/stores/units';
-import { colors, radius, size, spacing } from '@/theme';
+import { colors, glass, radius, size, spacing } from '@/theme';
 
 type LastWorkoutCardProps = {
   workout: WorkoutSummary;
@@ -74,7 +74,7 @@ function Fact({ label, value }: { label: string; value: string }) {
       <AppText variant="statSmall" maxFontSizeMultiplier={1.4}>
         {value}
       </AppText>
-      <AppText variant="tag" color="textSecondary" style={styles.label}>
+      <AppText variant="caption" color="textTertiary">
         {label}
       </AppText>
     </View>
@@ -101,10 +101,9 @@ const PICTURE_SIZE = 50;
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     gap: spacing.md,
     padding: spacing.md,
-    borderRadius: radius.cardLarge,
-    backgroundColor: colors.surface,
   },
   top: {
     flexDirection: 'row',
@@ -131,10 +130,6 @@ const styles = StyleSheet.create({
   },
   fact: {
     gap: spacing.xs,
-  },
-  label: {
-    letterSpacing: 0.2,
-    textTransform: 'uppercase',
   },
   pressed: {
     opacity: 0.7,

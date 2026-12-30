@@ -11,7 +11,7 @@ export function StatGrid({ stats }: { stats: StatCard[] }) {
   return (
     <View style={styles.grid}>
       {stats.map(({ label, value, color }) => (
-        <Card key={label} outlined accessible style={styles.card}>
+        <Card key={label} accessible style={styles.card}>
           <AppText variant="caption" color="textSecondary">
             {label}
           </AppText>

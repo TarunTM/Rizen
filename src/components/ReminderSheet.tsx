@@ -53,7 +53,6 @@ function ReminderSettings() {
           <Button
             label="Turn on notifications"
             compact
-            flat
             // After saying no twice, Android only lets you change it in its own settings.
             onPress={access === 'can ask' ? askForNotifications : () => Linking.openSettings()}
           />

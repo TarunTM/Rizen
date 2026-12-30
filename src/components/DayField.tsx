@@ -82,7 +82,6 @@ export function DayField({
         <Button
           label={removing ? 'Remove' : 'Save'}
           disabled={!changed || value === undefined}
-          flat
           onPress={save}
         />
       </View>

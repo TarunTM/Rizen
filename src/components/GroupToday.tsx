@@ -14,7 +14,7 @@ import {
   type Group,
   type Member,
 } from '@/lib/group';
-import { colors, radius, spacing } from '@/theme';
+import { colors, glass, radius, spacing } from '@/theme';
 
 type GroupTodayProps = {
   group: Group;
@@ -107,11 +107,10 @@ const CHECK = 22;
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     gap: spacing.ms,
     paddingTop: spacing.md,
     paddingBottom: spacing.sm,
-    borderRadius: radius.sheetLarge,
-    backgroundColor: colors.surface,
   },
   title: {
     flexDirection: 'row',

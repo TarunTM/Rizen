@@ -7,7 +7,7 @@ import { RankPicture } from '@/components/RankPicture';
 import { XPBar } from '@/components/XPBar';
 import type { Rank } from '@/lib/ranks';
 import { levelOf } from '@/lib/xp';
-import { colors, radius, spacing } from '@/theme';
+import { glass, spacing } from '@/theme';
 
 type LevelCardProps = {
   lifetimeXp: number;
@@ -56,12 +56,11 @@ const RANK_SIZE = 70;
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
     padding: spacing.md,
-    borderRadius: radius.card,
-    backgroundColor: colors.surface,
   },
   level: {
     // Together these take away its own height, so the number is in the middle of the ring.

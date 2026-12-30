@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Pressable } from '@/components/Pressable';
 import type { IconType } from '@/components/SolidIcons';
-import { colors, radius, shadow, size, spacing } from '@/theme';
+import { colors, glass, radius, shadow, size, spacing } from '@/theme';
 
 type PillButtonProps = {
   label: string;
@@ -11,7 +11,7 @@ type PillButtonProps = {
   icon?: IconType;
   /** Small: inside a list row. Large: floats above the page. */
   size?: 'small' | 'medium' | 'large';
-  /** Filled is lime, for the main action of a page. Everything else is outlined. */
+  /** Filled is white, for the main action of a page. Everything else is glass. */
   variant?: 'filled' | 'outline';
   /** For buttons that switch something on and off */
   selected?: boolean;
@@ -43,7 +43,7 @@ export function PillButton({
       style={styles.touchArea}
     >
       {({ pressed }) => (
-        <View style={[styles.pill, styles[pillSize], styles[variant], selected && styles.selected, pressed && styles.pressed]}>
+        <View style={[styles.pill, styles[pillSize], styles[variant], pillSize === 'large' && variant === 'outline' && styles.solid, selected && styles.selected, pressed && styles.pressed]}>
           {Icon ? (
             <Icon size={ICON_SIZES[pillSize]} color={colors[color]} strokeWidth={2.5} />
           ) : null}
@@ -94,11 +94,13 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
     backgroundColor: colors.primary,
   },
-  outline: {
-    borderColor: colors.border,
-    backgroundColor: colors.surface2,
+  outline: glass.round,
+  /** It floats above the page, so the page may not shine through. */
+  solid: {
+    backgroundColor: colors.surface,
   },
   selected: {
+    backgroundImage: 'none',
     borderColor: colors.text,
     backgroundColor: colors.text,
   },

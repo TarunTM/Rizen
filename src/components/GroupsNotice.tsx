@@ -9,7 +9,7 @@ export function GroupsNotice({ problem = null }: { problem?: string | null }) {
 
   if (problem) {
     return (
-      <AppText role="alert" color="flame">
+      <AppText role="alert" color="danger">
         {problem}
       </AppText>
     );

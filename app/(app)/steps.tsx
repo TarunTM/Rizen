@@ -81,7 +81,7 @@ export default function StepsScreen() {
           <DayPicker day={day} today={today} onDay={setDay} />
         )}
 
-        <Card outlined style={styles.card}>
+        <Card style={styles.card}>
           <View>
             <AppText variant="bodyStrong" color="textSecondary">
               {formatPastDay(day, today)}

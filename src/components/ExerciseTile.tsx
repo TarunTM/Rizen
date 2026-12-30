@@ -3,34 +3,20 @@ import { Image, StyleSheet, View } from 'react-native';
 import { PlansIcon } from '@/components/TabIcons';
 import { DRAWINGS } from '@/db/library/drawings';
 import type { Exercise } from '@/db/schema';
-import { muscleGroupOf, type MuscleGroup } from '@/lib/muscles';
-import { colors, gradients, radius, size, type GradientToken } from '@/theme';
-
-const GROUP_GRADIENTS: Record<MuscleGroup, GradientToken> = {
-  chest: 'tileTeal',
-  back: 'tilePurple',
-  legs: 'tileOrange',
-  arms: 'tilePink',
-  shoulders: 'tileBlue',
-  core: 'tileYellow',
-};
+import { colors, gradients, radius, size } from '@/theme';
 
 type ExerciseTileProps = {
-  exercise: Pick<Exercise, 'image' | 'muscle'>;
+  exercise: Pick<Exercise, 'image'>;
   small?: boolean;
 };
 
-/** The exercise's drawing on the colour of its muscle group. A dumbbell if there is no drawing. */
+/** The drawing of an exercise. A dumbbell if there is none. */
 export function ExerciseTile({ exercise, small = false }: ExerciseTileProps) {
   const drawing = exercise.image ? DRAWINGS[exercise.image] : undefined;
-  const gradient = gradients[GROUP_GRADIENTS[muscleGroupOf(exercise.muscle)]];
 
   return (
     // Hidden from screen readers: the name is always written next to it.
-    <View
-      aria-hidden
-      style={[styles.tile, small && styles.small, { backgroundImage: gradient }]}
-    >
+    <View aria-hidden style={[styles.tile, small && styles.small]}>
       {drawing ? (
         <Image source={drawing.tile} resizeMode="contain" style={styles.drawing} />
       ) : (
@@ -47,6 +33,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.tile,
+    backgroundImage: gradients.tile,
     overflow: 'hidden',
   },
   small: {

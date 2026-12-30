@@ -124,7 +124,7 @@ export default function SetsStep() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}
       >
-        <AppText variant="label" color="textSecondary" role="heading">
+        <AppText variant="heading" role="heading">
           {name}
         </AppText>
 

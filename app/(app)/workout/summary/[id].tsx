@@ -9,6 +9,7 @@ import { Card } from '@/components/Card';
 import { LoggedExercises } from '@/components/LoggedExercises';
 import { NewBadges } from '@/components/NewBadges';
 import { NewRank } from '@/components/NewRank';
+import { Section } from '@/components/Section';
 import { StatisticsCard } from '@/components/StatisticsCard';
 import { SummaryProgress } from '@/components/SummaryProgress';
 import { WorkoutNumbers } from '@/components/WorkoutNumbers';
@@ -60,11 +61,8 @@ function Summary({ workout }: { workout: FullWorkout }) {
         <XpCard parts={workout.xpParts ?? []} />
         <SummaryProgress lifetimeXp={lifetimeXp} earned={workout.xp} week={week} />
 
-        <View style={styles.section}>
-          <AppText variant="label" color="textSecondary">
-            What you did
-          </AppText>
-          <Card outlined>
+        <Section title="What you did">
+          <Card>
             <LoggedExercises exercises={exercises} />
           </Card>
           {exercises.some((item) => item.firstTime) ? (
@@ -72,7 +70,7 @@ function Summary({ workout }: { workout: FullWorkout }) {
               The first time sets the bar. Beat it next time for a PR.
             </AppText>
           ) : null}
-        </View>
+        </Section>
 
         <WorkoutReview workout={workout} />
         <StatisticsCard />
@@ -98,9 +96,6 @@ const styles = StyleSheet.create({
   },
   heading: {
     gap: spacing.xs,
-  },
-  section: {
-    gap: spacing.ms,
   },
   bottom: {
     paddingTop: spacing.md,

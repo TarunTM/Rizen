@@ -32,11 +32,11 @@ export function RestBar({ rest, session, openId }: RestBarProps) {
 
   return (
     <View style={styles.bar}>
-      <ProgressBar progress={toProgress(left, rest.endsAt - rest.startedAt)} color="flame" thin />
+      <ProgressBar progress={toProgress(left, rest.endsAt - rest.startedAt)} thin />
       <View style={styles.row}>
         <View style={styles.time}>
           <AppText variant="tag" color="textSecondary">
-            REST
+            Rest
           </AppText>
           {/* Rounds up, so it starts at 1:30 and 0:00 means it is over. */}
           <AppText variant="stat" maxFontSizeMultiplier={1.3}>
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.ms,
-    borderRadius: radius.option,
+    borderRadius: radius.full,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.surface2,

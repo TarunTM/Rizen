@@ -131,7 +131,7 @@ function GettingReady() {
     return (
       <>
         <Heading title="Almost there" text={`We can’t get your data yet. ${explainError(error)}`} />
-        <Button label="Try again" flat onPress={() => retry(false)} />
+        <Button label="Try again" onPress={() => retry(false)} />
         <LinkButton label="Log out" onPress={leave} />
         <Problem text={problem} />
       </>
@@ -144,7 +144,7 @@ function GettingReady() {
           title="One thing first"
           text="Somebody else used Rizen on this phone, and their newest changes aren’t in their account yet. They can log in here once to save them."
         />
-        <Button label="Use another account" flat onPress={leave} />
+        <Button label="Use another account" onPress={leave} />
         <Button label="Delete their changes" variant="danger" onPress={() => retry(true)} />
         <Problem text={problem} />
       </>
@@ -160,7 +160,7 @@ function GettingReady() {
 
 function Problem({ text }: { text: string | null }) {
   return text ? (
-    <AppText role="alert" color="flame">
+    <AppText role="alert" color="danger">
       {text}
     </AppText>
   ) : null;
@@ -359,7 +359,6 @@ function SignInForm() {
         <Button
           label={busy ? 'One moment…' : step === 'sign up code' && code ? 'Confirm' : button}
           disabled={busy}
-          flat
           onPress={submit}
         />
       </View>

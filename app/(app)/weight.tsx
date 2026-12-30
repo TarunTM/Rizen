@@ -66,7 +66,7 @@ export default function WeightScreen() {
         />
 
         {average === null ? (
-          <Card outlined>
+          <Card>
             <AppText variant="cardTitle">Your line starts here</AppText>
             <AppText color="textSecondary">
               Log your weight now and then, and see where it goes over time. Same moment of the day
@@ -74,7 +74,7 @@ export default function WeightScreen() {
             </AppText>
           </Card>
         ) : (
-          <Card outlined style={styles.card}>
+          <Card style={styles.card}>
             <View>
               <AppText variant="bodyStrong" color="textSecondary">
                 7-day average

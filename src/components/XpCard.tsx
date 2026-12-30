@@ -17,7 +17,7 @@ const REASONS: Record<XpPart['for'], string> = {
 export function XpCard({ parts }: { parts: XpPart[] }) {
   if (parts.length === 0) {
     return (
-      <Card outlined>
+      <Card>
         <AppText variant="cardTitle">Saved, and it counts for your week</AppText>
         <AppText color="textSecondary">
           XP starts at {MIN_MINUTES} minutes and {MIN_SETS} sets.
@@ -27,12 +27,12 @@ export function XpCard({ parts }: { parts: XpPart[] }) {
   }
 
   return (
-    <Card outlined style={styles.card}>
+    <Card style={styles.card}>
       <View accessible style={styles.total}>
         <AppText variant="display" color="progress">
           +{sumXp(parts)} XP
         </AppText>
-        <AppText variant="label" color="textSecondary">
+        <AppText variant="caption" color="textTertiary">
           Earned this session
         </AppText>
       </View>

@@ -7,7 +7,7 @@ import { BoltIcon } from '@/components/SolidIcons';
 import { PlansIcon } from '@/components/TabIcons';
 import { listNames, plural } from '@/lib/format';
 import { estimateMinutes } from '@/lib/session';
-import { colors, gradients, radius, spacing } from '@/theme';
+import { colors, glass, spacing } from '@/theme';
 
 type WorkoutCardProps = {
   /** "Today's workout" */
@@ -31,7 +31,7 @@ export function WorkoutCard({ label, title, text, exercises, xp, children }: Wor
   return (
     <View style={styles.card}>
       <View style={styles.text}>
-        <AppText variant="tag" color="textSecondary" style={styles.label}>
+        <AppText variant="caption" color="textTertiary">
           {label}
         </AppText>
         <AppText variant="display" role="heading" numberOfLines={2}>
@@ -77,18 +77,13 @@ const ICON_SIZE = 16;
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     gap: spacing.md,
     paddingVertical: 18,
     paddingHorizontal: spacing.md,
-    borderRadius: radius.card,
-    backgroundImage: gradients.workout,
   },
   text: {
     gap: 6,
-  },
-  label: {
-    letterSpacing: 0.2,
-    textTransform: 'uppercase',
   },
   facts: {
     flexDirection: 'row',

@@ -97,13 +97,13 @@ Figma, page "Design Canvs New", section "App in the new style, version 2". Only 
 saved plans, friend streaks and photos stay hidden until v1.2, Meals until v1.1.
 
 Decide first (Tarun):
-- [ ] `expo-blur` for the glass: a new dependency
+- [x] `expo-blur` for the glass: a new dependency (approved 31 Dec 2026)
 - [x] Ranks: 16 of them, the XP for each step, seasons and edge cases (PRD, section 11)
 
 Then, one at a time:
-- [ ] Theme: soft black #0C0D0C and white #F2F3EF, three steps of text, glass card, neon only as the light in the navigation, orange only for the streak. `docs/design-system.md` and `src/theme/` together
-- [ ] Shared components: glass card, white main button, 40 round header button (48 to tap), section headings in sentence case, dashed "add" tile
-- [ ] Glass navigation: Home, Plans, Groups, your picture; round Record button beside it. Also what the bar of a running workout looks like above it (not designed yet). Update "Navigation" in `CLAUDE.md`
+- [x] Theme: soft black #0C0D0C and white #F2F3EF, three steps of text, glass card, neon only as the light in the navigation, orange only for the streak. `docs/design-system.md` and `src/theme/` together
+- [x] Shared components: glass card, white main button, 40 round header button (48 to tap), section headings in sentence case, dashed "add" tile
+- [x] Glass navigation: Home, Plans, Groups, your picture; round Record button beside it. A running workout is its own glass pill above it. Still to check on the Nothing Phone 2a: does scrolling stay smooth?
 - [ ] XP by weekly goal: `xp.ts` + tests (a full week is 450 for every goal, 3 PRs a week, comeback once a month, nothing for extra workouts). Workouts you already did keep the XP they have
 - [ ] What counts for the week: one workout a day, at least 10 min and 3 sets, a new goal from next Monday, a shorter first week. Also on the server (`checkins`, `profiles`), so the leaderboard says the same
 - [ ] Seasons: `season.ts` + tests (first Monday of March, July and November; joining late). The rank comes from the XP of the season, so no workout is ever changed

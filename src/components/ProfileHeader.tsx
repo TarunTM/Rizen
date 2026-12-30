@@ -4,12 +4,12 @@ import { Image, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Avatar } from '@/components/Avatar';
-import { HEADER_BUTTON_PADDING, HeaderButton } from '@/components/HeaderButton';
+import { IconButton } from '@/components/IconButton';
 import { LevelPill } from '@/components/LevelPill';
 import { Pressable } from '@/components/Pressable';
 import { PlansIcon } from '@/components/TabIcons';
 import { formatMonth, type Day } from '@/lib/date';
-import { colors, fonts, radius, screenPadding, size, spacing } from '@/theme';
+import { colors, fonts, glass, radius, screenPadding, size, spacing } from '@/theme';
 
 type ProfileHeaderProps = {
   name: string | null;
@@ -44,8 +44,8 @@ export function ProfileHeader({
           Profile
         </AppText>
         <View style={styles.icons}>
-          <HeaderButton icon={Search} label="Search exercises" onPress={onSearch} />
-          <HeaderButton icon={Settings} label="Settings" onPress={onSettings} />
+          <IconButton icon={Search} label="Search exercises" onPress={onSearch} />
+          <IconButton icon={Settings} label="Settings" onPress={onSettings} />
         </View>
       </View>
 
@@ -60,7 +60,7 @@ export function ProfileHeader({
         </AppText>
         <LevelPill level={level} />
       </View>
-      <AppText color="textSoft" style={styles.about}>
+      <AppText color="textSecondary" style={styles.about}>
         {firstDay
           ? `Training since ${formatMonth(firstDay)}`
           : 'Ready for workout number one.'}
@@ -75,15 +75,15 @@ export function ProfileHeader({
           <View style={styles.plan}>
             <PlansIcon size={size.iconTiny} color={colors.text} />
             <AppText variant="captionStrong" numberOfLines={1} style={styles.planName}>
-              Current Split: {plan.name}
+              Current plan: {plan.name}
             </AppText>
           </View>
         </Pressable>
       ) : null}
 
       <View style={[styles.buttons, !plan && styles.buttonsAlone]}>
-        <ProfileButton label={name ? 'Edit Profile' : 'Add your name'} onPress={onEdit} />
-        <ProfileButton label="Workout History" onPress={onHistory} />
+        <ProfileButton label={name ? 'Edit profile' : 'Add your name'} onPress={onEdit} />
+        <ProfileButton label="Workout history" onPress={onHistory} />
       </View>
     </View>
   );
@@ -127,8 +127,7 @@ const styles = StyleSheet.create({
   },
   icons: {
     flexDirection: 'row',
-    // The icon, not the invisible frame around it, lines up with the content below.
-    marginRight: -HEADER_BUTTON_PADDING,
+    gap: spacing.sm,
   },
   cover: {
     alignSelf: 'stretch',
@@ -162,15 +161,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   plan: {
+    ...glass.round,
     minHeight: PLAN_HEIGHT,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
     paddingHorizontal: 10,
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
   },
   planName: {
     flexShrink: 1,
@@ -190,12 +186,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   button: {
+    ...glass.round,
     minHeight: BUTTON_HEIGHT,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.sm,
-    borderRadius: radius.tile,
-    backgroundColor: colors.surface,
   },
   pressed: {
     opacity: 0.7,

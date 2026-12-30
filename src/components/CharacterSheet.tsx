@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     aspectRatio: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.cardLarge,
+    borderRadius: radius.control,
     borderWidth: size.outline,
     borderColor: 'transparent',
   },

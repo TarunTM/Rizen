@@ -1,25 +1,16 @@
 import { StyleSheet, View, type ViewProps } from 'react-native';
 
-import { colors, radius, spacing } from '@/theme';
+import { glass, spacing } from '@/theme';
 
-type CardProps = ViewProps & {
-  /** Thin line around the card, used on pages such as the plan builder */
-  outlined?: boolean;
-};
-
-export function Card({ outlined = false, style, ...rest }: CardProps) {
-  return <View style={[styles.card, outlined && styles.outlined, style]} {...rest} />;
+/** A glass card. What you can tap as a whole is a Pressable with the same `glass.card` style. */
+export function Card({ style, ...rest }: ViewProps) {
+  return <View style={[styles.card, style]} {...rest} />;
 }
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     gap: spacing.sm,
     padding: spacing.md,
-    borderRadius: radius.card,
-    backgroundColor: colors.surface,
-  },
-  outlined: {
-    borderWidth: 1,
-    borderColor: colors.border,
   },
 });

@@ -62,7 +62,7 @@ function describeOpen({ missed, catchUp }: { missed: Day; catchUp: Day }, today:
 /** How many you have left, and what they do. Only here: Home shows just the streak. */
 function Freezes({ left }: { left: number }) {
   return (
-    <Card outlined>
+    <Card>
       <View style={styles.freezes}>
         <AppText variant="cardTitle" style={styles.text}>
           {left > 0 ? `${plural(left, 'streak freeze')} left` : 'No streak freezes right now'}

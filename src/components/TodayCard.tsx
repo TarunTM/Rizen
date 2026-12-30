@@ -38,7 +38,7 @@ export function TodayCard({
         exercises={started}
         xp={xpToEarn({ planned: planDayId !== null, comeback: isComeback })}
       >
-        <Button label="Resume Workout" icon={PlayIcon} compact flat onPress={onStart} />
+        <Button label="Resume Workout" icon={PlayIcon} compact onPress={onStart} />
       </WorkoutCard>
     );
   }
@@ -55,7 +55,7 @@ export function TodayCard({
         title="Nice work"
         text={comingUp ?? 'Pick a plan, and your next workout waits here.'}
       >
-        {next ? null : <Button label="Pick a plan" compact flat onPress={onChoosePlan} />}
+        {next ? null : <Button label="Pick a plan" compact onPress={onChoosePlan} />}
       </WorkoutCard>
     );
   }
@@ -68,7 +68,7 @@ export function TodayCard({
         text="Pick a plan, and your next workout waits here. Or start and add exercises as you go."
       >
         <View style={styles.buttons}>
-          <Button label="Pick a plan" compact flat onPress={onChoosePlan} />
+          <Button label="Pick a plan" compact onPress={onChoosePlan} />
           <LinkButton label="Start an empty workout" onPress={onStartEmpty} />
         </View>
       </WorkoutCard>
@@ -109,7 +109,6 @@ export function TodayCard({
             label="Start Comeback"
             icon={PlayIcon}
             compact
-            flat
             onPress={() => onStart({ short: true })}
           />
           <LinkButton label="Do the full workout" onPress={onStart} />
@@ -126,7 +125,7 @@ export function TodayCard({
       exercises={exercises}
       xp={xpToEarn({ planned: true, comeback: false })}
     >
-      <Button label="Start Workout" icon={PlayIcon} compact flat onPress={onStart} />
+      <Button label="Start Workout" icon={PlayIcon} compact onPress={onStart} />
     </WorkoutCard>
   );
 }

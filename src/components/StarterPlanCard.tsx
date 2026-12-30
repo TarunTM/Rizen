@@ -7,7 +7,7 @@ import { Pressable } from '@/components/Pressable';
 import { Tag } from '@/components/Tag';
 import type { PlanSummary } from '@/db/plans';
 import { capitalize, plural } from '@/lib/format';
-import { colors, radius, spacing } from '@/theme';
+import { colors, glass, radius, spacing } from '@/theme';
 
 type StarterPlanCardProps = {
   plan: PlanSummary;
@@ -39,6 +39,7 @@ const CHEVRON_SIZE = 22;
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
@@ -46,8 +47,6 @@ const styles = StyleSheet.create({
     paddingVertical: 13,
     paddingLeft: 14,
     paddingRight: spacing.md,
-    borderRadius: radius.card,
-    backgroundColor: colors.surface,
   },
   picture: {
     width: PICTURE_SIZE,

@@ -55,7 +55,7 @@ export default function PlanScreen() {
         <View style={styles.heading}>
           {plan.isCurrent ? (
             <View style={styles.tag}>
-              <Tag label="ACTIVE" variant="active" />
+              <Tag label="Active" variant="active" />
             </View>
           ) : null}
           <AppText variant="display" role="heading">

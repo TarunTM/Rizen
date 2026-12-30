@@ -13,7 +13,7 @@ import { formatNumber } from '@/lib/format';
 import { toProgress } from '@/lib/progress';
 import { formatEstimate, formatWeight } from '@/lib/units';
 import { useUnits } from '@/stores/units';
-import { colors, radius, spacing } from '@/theme';
+import { glass, spacing } from '@/theme';
 
 type DailyCardsProps = {
   numbers: DailyNumbers;
@@ -143,10 +143,9 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   card: {
+    ...glass.card,
     gap: spacing.ms,
     padding: spacing.md,
-    borderRadius: radius.card,
-    backgroundColor: colors.surface,
   },
   heading: {
     flexDirection: 'row',

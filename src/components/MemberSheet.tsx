@@ -70,7 +70,7 @@ export function MemberSheet({
       </View>
       <SheetButtons>
         {nudgeable ? (
-          <Button label={`Nudge ${firstName}`} flat onPress={onNudge} />
+          <Button label={`Nudge ${firstName}`} onPress={onNudge} />
         ) : nudgedToday && !isYou && !trainedToday ? (
           <AppText color="textSecondary" style={styles.nudged}>
             {firstName} got a nudge today.

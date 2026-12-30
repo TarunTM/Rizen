@@ -11,7 +11,7 @@ type TextFieldProps = Omit<TextInputProps, 'style' | 'value' | 'ref'> & {
   label: string;
   value: string;
   icon?: IconType;
-  /** A little lower, for a search field above a list */
+  /** A little lower and fully round, for a search field above a list */
   compact?: boolean;
   /** Shows a small cross that empties the field */
   onClear?: () => void;
@@ -86,6 +86,7 @@ const styles = StyleSheet.create({
   },
   compact: {
     minHeight: size.searchHeight,
+    borderRadius: radius.full,
   },
   focused: {
     borderColor: colors.text,

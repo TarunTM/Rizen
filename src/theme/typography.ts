@@ -39,7 +39,7 @@ export const typography = {
   },
   /** Your name on Profile and in Settings */
   name: { fontFamily: fonts.bold, fontSize: 20, lineHeight: 24 },
-  /** Title of a page you opened: "New Plan" */
+  /** Title of a page you opened: "New Plan". And of a section: "Last workout" */
   heading: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 22, letterSpacing: -0.05 },
   /** Card titles and main buttons */
   cardTitle: { fontFamily: fonts.bold, fontSize: 16, lineHeight: 20 },
@@ -54,14 +54,6 @@ export const typography = {
   /** Details under a name: "Barbell · Chest" */
   caption: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 15 },
   captionStrong: { fontFamily: fonts.bold, fontSize: 12, lineHeight: 15 },
-  /** Names of sections: "CREATED BY YOU" */
-  label: {
-    fontFamily: fonts.bold,
-    fontSize: 12,
-    lineHeight: 15,
-    letterSpacing: 0.12,
-    textTransform: 'uppercase',
-  },
   /** Smallest text: tags, column names, bottom navigation */
   tag: { fontFamily: fonts.bold, fontSize: 10, lineHeight: 12 },
   /** The version on the splash screen */

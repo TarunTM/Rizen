@@ -2,7 +2,7 @@ import type { LucideIcon } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 
 import { Pressable } from '@/components/Pressable';
-import { colors, radius, size } from '@/theme';
+import { colors, glass, size } from '@/theme';
 
 type IconButtonProps = {
   icon: LucideIcon;
@@ -53,14 +53,11 @@ const styles = StyleSheet.create({
     margin: -OVERHANG,
   },
   circle: {
+    ...glass.round,
     width: size.roundButton,
     height: size.roundButton,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.full,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
   },
   active: {
     borderColor: colors.text,

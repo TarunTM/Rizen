@@ -67,7 +67,7 @@ export default function BasicsStep() {
         contentContainerStyle={styles.content}
       >
         {source === 'starter' ? (
-          <Card outlined>
+          <Card>
             <AppText color="textSecondary">
               You are making your own copy. The starter plan stays as it is.
             </AppText>

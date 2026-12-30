@@ -74,7 +74,7 @@ export function LogOutSheet({ open, onClose }: { open: boolean; onClose: () => v
     >
       <SheetButtons>
         {error ? (
-          <AppText role="alert" color="flame">
+          <AppText role="alert" color="danger">
             {error}
           </AppText>
         ) : null}

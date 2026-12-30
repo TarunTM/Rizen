@@ -17,7 +17,7 @@ export function PastExerciseCard({ item }: { item: LoggedExercise }) {
   const { exercise, sets, records, firstTime } = item;
 
   return (
-    <Card outlined>
+    <Card>
       <View style={styles.header}>
         <ExerciseTile exercise={exercise} />
         <View style={styles.text}>

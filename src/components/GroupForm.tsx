@@ -72,11 +72,11 @@ export function GroupForm(props: GroupFormProps) {
         {children}
         <CharacterField />
         {error?.typed === typed ? (
-          <AppText role="alert" color="flame">
+          <AppText role="alert" color="danger">
             {error.text}
           </AppText>
         ) : null}
-        <Card outlined>
+        <Card>
           <AppText variant="bodyStrong">What your group sees</AppText>
           <AppText color="textSecondary">
             Your name, character and weekly goal, how many workouts you did this week, month and

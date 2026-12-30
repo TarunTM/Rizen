@@ -9,12 +9,12 @@ import { spacing } from '@/theme';
 /** On the summary, only if you earned one. */
 export function NewBadges({ badges }: { badges: Badge[] }) {
   return (
-    <Card outlined style={styles.card}>
+    <Card style={styles.card}>
       {badges.map(({ id, name, text }) => (
         <View key={id} accessible style={styles.badge}>
           <BadgePicture id={id} earned size={72} />
           <View style={styles.text}>
-            <AppText variant="label" color="textSecondary">
+            <AppText variant="caption" color="textTertiary">
               New badge
             </AppText>
             <AppText variant="title">{name}</AppText>

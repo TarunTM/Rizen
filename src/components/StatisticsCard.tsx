@@ -19,7 +19,7 @@ export function StatisticsCard() {
 
   if (allowed !== null) {
     return (
-      <Card outlined>
+      <Card>
         <AppText color="textSecondary" role="status">
           {allowed
             ? 'Thank you! You can stop this in Settings.'
@@ -29,7 +29,7 @@ export function StatisticsCard() {
     );
   }
   return (
-    <Card outlined>
+    <Card>
       <AppText variant="cardTitle" role="heading">
         May we see how often you use Rizen?
       </AppText>

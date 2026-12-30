@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router';
 import KeyRound from 'lucide-react-native/icons/key-round';
 import Plus from 'lucide-react-native/icons/plus';
 import Users from 'lucide-react-native/icons/users';
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useAccount } from '@/cloud/account';
@@ -13,6 +13,7 @@ import { Character } from '@/components/Character';
 import { GROUP_ROW_HEIGHT, GroupRow } from '@/components/GroupRow';
 import { GroupsNotice } from '@/components/GroupsNotice';
 import { MessageCard } from '@/components/MessageCard';
+import { NavigationHeight } from '@/components/NavigationHeight';
 import { PillButton } from '@/components/PillButton';
 import { Screen } from '@/components/Screen';
 import { Sheet, SheetRow } from '@/components/Sheet';
@@ -25,6 +26,7 @@ import { screenPadding, size, spacing } from '@/theme';
 /** Your groups, like a list of chats. The leaderboard is inside each one. */
 export default function GroupsScreen() {
   const router = useRouter();
+  const below = use(NavigationHeight) ?? 0;
   const { status } = useAccount();
   const { groups, loadedAt, loading, error } = useGroups();
   const { refreshing, refresh } = useFreshGroups();
@@ -101,7 +103,7 @@ export default function GroupsScreen() {
 
   return (
     <View style={styles.page}>
-      <Screen onRefresh={refresh} refreshing={refreshing} contentStyle={styles.content}>
+      <Screen onRefresh={refresh} refreshing={refreshing} contentStyle={[styles.content, { paddingBottom: below + ROOM_FOR_BUTTON }]}>
         <View style={styles.top}>
           <AppText variant="display" role="heading">
             Groups
@@ -112,7 +114,7 @@ export default function GroupsScreen() {
       </Screen>
 
       {groups.length > 0 ? (
-        <View style={styles.add}>
+        <View style={[styles.add, { bottom: below }]}>
           <PillButton
             label="New group"
             variant="outline"
@@ -133,6 +135,9 @@ export default function GroupsScreen() {
 /** They wait for you while you have no group yet. */
 const CREW = ['fox', 'tiger', 'panda', 'frog'] as const;
 
+/** To scroll the last one out from under the floating button */
+const ROOM_FOR_BUTTON = size.tapTarget + spacing.xl;
+
 const styles = StyleSheet.create({
   page: {
     flex: 1,
@@ -140,15 +145,13 @@ const styles = StyleSheet.create({
   content: {
     // The rows reach from edge to edge.
     paddingHorizontal: 0,
-    // Room to scroll the last group out from under the floating button
-    paddingBottom: size.tapTarget + 2 * spacing.lg,
   },
   top: {
     gap: spacing.md,
     paddingHorizontal: screenPadding.tab,
   },
   card: {
-    paddingHorizontal: screenPadding.tabCard,
+    paddingHorizontal: screenPadding.tab,
   },
   crew: {
     flexDirection: 'row',
@@ -173,7 +176,8 @@ const styles = StyleSheet.create({
   },
   add: {
     position: 'absolute',
-    right: screenPadding.tabCard,
-    bottom: spacing.lg,
+    right: screenPadding.tab,
+    // A little space between it and the navigation
+    paddingBottom: spacing.ms,
   },
 });

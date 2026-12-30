@@ -6,6 +6,8 @@ import { initialsOf } from '@/lib/format';
 import { colors, gradients, radius } from '@/theme';
 
 const SIZES = {
+  /** In the navigation */
+  tiny: { diameter: 28, text: 'tag', icon: 16 },
   small: { diameter: 36, text: 'chip', icon: 18 },
   medium: { diameter: 50, text: 'heading', icon: 26 },
   large: { diameter: 80, text: 'display', icon: 40 },
@@ -13,7 +15,7 @@ const SIZES = {
 
 type AvatarProps = { name: string | null; size?: keyof typeof SIZES };
 
-/** Your initials on a silver circle, like the ring of our logo. */
+/** Your picture. For now: your initials on a silver circle, like the ring of our logo. */
 export function Avatar({ name, size = 'medium' }: AvatarProps) {
   const { diameter, text, icon } = SIZES[size];
   const initials = initialsOf(name ?? '');

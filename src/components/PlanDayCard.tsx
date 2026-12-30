@@ -23,7 +23,7 @@ export function PlanDayCard({ day, next, onOpenExercise }: PlanDayCardProps) {
   const number = `Day ${day.dayIndex + 1}`;
 
   return (
-    <Card outlined>
+    <Card>
       <View style={styles.header}>
         <View style={styles.title}>
           {day.name === number ? null : (
@@ -35,7 +35,7 @@ export function PlanDayCard({ day, next, onOpenExercise }: PlanDayCardProps) {
             {day.name}
           </AppText>
         </View>
-        {next ? <Tag label="NEXT" /> : null}
+        {next ? <Tag label="Next" /> : null}
       </View>
 
       {day.exercises.length === 0 ? (

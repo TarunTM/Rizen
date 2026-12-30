@@ -58,7 +58,7 @@ function Stat({ value, label }: { value: string; label: string }) {
       <AppText variant="stat" numberOfLines={1} maxFontSizeMultiplier={1.3}>
         {value}
       </AppText>
-      <AppText variant="tag" color="textSecondary" style={styles.statLabel}>
+      <AppText variant="caption" color="textTertiary">
         {label}
       </AppText>
     </View>
@@ -85,9 +85,5 @@ const styles = StyleSheet.create({
   stat: {
     flex: 1,
     gap: 2,
-  },
-  statLabel: {
-    letterSpacing: 0.1,
-    textTransform: 'uppercase',
   },
 });

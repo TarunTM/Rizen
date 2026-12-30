@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
@@ -10,6 +10,7 @@ import { LevelCard } from '@/components/LevelCard';
 import { RecentRecords } from '@/components/RecentRecords';
 import { ReminderSheet } from '@/components/ReminderSheet';
 import { Screen } from '@/components/Screen';
+import { Section } from '@/components/Section';
 import { StreakBadge } from '@/components/StreakBadge';
 import { StreakSheet } from '@/components/StreakSheet';
 import { TodayCard } from '@/components/TodayCard';
@@ -31,7 +32,7 @@ import { greeting } from '@/lib/today';
 import { levelOf } from '@/lib/xp';
 import { useNotificationAccess } from '@/notifications/setup';
 import { startEmpty, useSession } from '@/stores/session';
-import { screenPadding, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
 function readHome() {
   const today = readToday();
@@ -88,38 +89,32 @@ export default function HomeScreen() {
         </AppText>
       ) : null}
 
-      <View style={styles.wide}>
-        <LevelCard
-          lifetimeXp={lifetimeXp}
-          rank={rank}
-          onPress={() => router.navigate('/ranks')}
-        />
-      </View>
+      <LevelCard
+        lifetimeXp={lifetimeXp}
+        rank={rank}
+        onPress={() => router.navigate('/ranks')}
+      />
 
-      <View style={styles.wide}>
-        <TodayCard
-          today={today}
-          session={session}
-          onStart={start}
-          onStartEmpty={() => {
-            startEmpty();
-            router.navigate('/workout');
-          }}
-          onChoosePlan={() => router.navigate('/plans')}
-        />
-      </View>
+      <TodayCard
+        today={today}
+        session={session}
+        onStart={start}
+        onStartEmpty={() => {
+          startEmpty();
+          router.navigate('/workout');
+        }}
+        onChoosePlan={() => router.navigate('/plans')}
+      />
 
-      <View style={styles.wide}>
-        <DailyCards
-          numbers={daily}
-          today={today.today}
-          onWeight={() => router.navigate('/weight')}
-          onSteps={() => router.navigate('/steps')}
-        />
-      </View>
+      <DailyCards
+        numbers={daily}
+        today={today.today}
+        onWeight={() => router.navigate('/weight')}
+        onSteps={() => router.navigate('/steps')}
+      />
 
       {last ? (
-        <Section title="Last Workout">
+        <Section title="Last workout">
           <LastWorkoutCard
             {...last}
             today={today.today}
@@ -149,17 +144,6 @@ export default function HomeScreen() {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <View style={styles.section}>
-      <AppText variant="cardTitle" role="heading">
-        {title}
-      </AppText>
-      {children}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   top: {
     flexDirection: 'row',
@@ -168,12 +152,5 @@ const styles = StyleSheet.create({
   },
   greeting: {
     flex: 1,
-  },
-  // These cards sit closer to the edge of the screen than text.
-  wide: {
-    marginHorizontal: screenPadding.tabCard - screenPadding.tab,
-  },
-  section: {
-    gap: spacing.ms,
   },
 });

@@ -15,7 +15,7 @@ import { AppText } from '@/components/AppText';
 import { BigChoice } from '@/components/BigChoice';
 import { Button } from '@/components/Button';
 import { FirstWeekCard } from '@/components/FirstWeekCard';
-import { HeaderButton } from '@/components/HeaderButton';
+import { IconButton } from '@/components/IconButton';
 import { LinkButton } from '@/components/LinkButton';
 import { Pressable } from '@/components/Pressable';
 import { Sheet, SheetRow } from '@/components/Sheet';
@@ -304,7 +304,7 @@ export default function WelcomeScreen() {
 
       <View style={[styles.header, { paddingTop: insets.top + spacing.xs }]}>
         {index > 0 ? (
-          <HeaderButton icon={ChevronLeft} label="Back" onPress={back} />
+          <IconButton icon={ChevronLeft} label="Back" onPress={back} />
         ) : (
           <View style={styles.side} />
         )}
@@ -356,7 +356,7 @@ export default function WelcomeScreen() {
       {bottom ? (
         <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, spacing.ml) }]}>
           {saveFailed ? (
-            <AppText role="alert" color="flame">
+            <AppText role="alert" color="danger">
               We couldn’t save your plan. Check if your phone has free storage, then try again.
             </AppText>
           ) : null}
@@ -409,11 +409,11 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
-    paddingHorizontal: spacing.sm,
+    gap: spacing.md,
+    paddingHorizontal: spacing.md,
   },
   side: {
-    width: size.tapTarget,
+    width: size.roundButton,
     height: size.tapTarget,
   },
   bars: {

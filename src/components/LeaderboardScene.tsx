@@ -194,7 +194,7 @@ const HORIZON = 0.5;
 const TONES = {
   you: { fill: 'columnYou', place: 'placeYou', text: 'onPrimary' },
   first: { fill: 'columnFirst', place: 'placeFirst', text: 'onPrimary' },
-  other: { fill: 'columnOther', place: 'placeOther', text: 'textSoft' },
+  other: { fill: 'columnOther', place: 'placeOther', text: 'textSecondary' },
 } as const;
 
 const styles = StyleSheet.create({

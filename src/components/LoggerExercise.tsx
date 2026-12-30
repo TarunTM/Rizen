@@ -23,7 +23,7 @@ import { formatRest, formatSets } from '@/lib/sets';
 import { closeKeypad, openExercise } from '@/stores/logger';
 import { addOneSet, changeSession } from '@/stores/session';
 import { useUnits } from '@/stores/units';
-import { colors, radius, size, spacing } from '@/theme';
+import { colors, glass, radius, size, spacing } from '@/theme';
 
 type LoggerExerciseProps = {
   item: SessionExercise;
@@ -162,10 +162,7 @@ const FINISHED_SIZE = 24;
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: radius.cardLarge,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
+    ...glass.card,
   },
   closed: {
     flexDirection: 'row',
@@ -219,7 +216,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: spacing.sm,
     paddingHorizontal: spacing.sm,
-    borderRadius: radius.option,
+    borderRadius: radius.full,
     borderWidth: 1,
     borderColor: colors.border,
   },

@@ -1,11 +1,12 @@
 import { useRouter } from 'expo-router';
 import Pencil from 'lucide-react-native/icons/pencil';
-import { useEffect, useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import { Animated, Easing, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { LinkButton } from '@/components/LinkButton';
+import { NavigationHeight } from '@/components/NavigationHeight';
 import { PlanPicture } from '@/components/PlanPicture';
 import { Pressable } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
@@ -31,6 +32,7 @@ type RecordSheetProps = {
 export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
   const router = useRouter();
   const { height } = useWindowDimensions();
+  const below = use(NavigationHeight) ?? 0;
   const [{ todo, next, exercises, week }] = useState(readToday);
   const isComeback = todo === 'comeback';
   // On a rest day, or after today's workout, this one is for later. You can still start it.
@@ -96,7 +98,7 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
           {next ? (
             <>
               <View style={styles.plan}>
-                <AppText variant="tag" color="textSecondary" style={styles.label}>
+                <AppText variant="caption" color="textTertiary">
                   Current plan
                 </AppText>
                 <View style={styles.planRow}>
@@ -116,7 +118,7 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
                   >
                     <Pencil size={size.iconTiny} color={colors.textSecondary} />
                     <AppText variant="captionStrong" color="textSecondary">
-                      Change Plan
+                      Change plan
                     </AppText>
                   </Pressable>
                 </View>
@@ -135,42 +137,45 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
                   </AppText>
                 </View>
               </WorkoutCard>
-
-              <View style={styles.buttons}>
-                {isComeback ? (
-                  <View style={styles.links}>
-                    <LinkButton label="Full workout" onPress={() => start(startPlanned)} />
-                    {emptyWorkout}
-                  </View>
-                ) : (
-                  emptyWorkout
-                )}
-                <Button
-                  label={isComeback ? 'Start Comeback' : 'Start Workout'}
-                  icon={PlayIcon}
-                  compact
-                  onPress={() => start(() => startPlanned({ short: isComeback }))}
-                />
-              </View>
+            </>
+          ) : (
+            <View style={styles.noPlan}>
+              <AppText variant="title" role="heading">
+                Ready when you are
+              </AppText>
+              <AppText color="textSecondary">
+                Pick a plan and your next workout waits here. Or just start and add exercises as
+                you go.
+              </AppText>
+            </View>
+          )}
+        </ScrollView>
+        {/* Not part of what scrolls: on a small phone it would hide behind the navigation. */}
+        <View style={[styles.buttons, { paddingBottom: below + spacing.ml }]}>
+          {next ? (
+            <>
+              {isComeback ? (
+                <View style={styles.links}>
+                  <LinkButton label="Full workout" onPress={() => start(startPlanned)} />
+                  {emptyWorkout}
+                </View>
+              ) : (
+                emptyWorkout
+              )}
+              <Button
+                label={isComeback ? 'Start Comeback' : 'Start Workout'}
+                icon={PlayIcon}
+                compact
+                onPress={() => start(() => startPlanned({ short: isComeback }))}
+              />
             </>
           ) : (
             <>
-              <View style={styles.noPlan}>
-                <AppText variant="title" role="heading">
-                  Ready when you are
-                </AppText>
-                <AppText color="textSecondary">
-                  Pick a plan and your next workout waits here. Or just start and add exercises as
-                  you go.
-                </AppText>
-              </View>
-              <View style={styles.buttons}>
-                {emptyWorkout}
-                <Button label="Pick a plan" compact onPress={choosePlan} />
-              </View>
+              {emptyWorkout}
+              <Button label="Pick a plan" compact onPress={choosePlan} />
             </>
           )}
-        </ScrollView>
+        </View>
       </Animated.View>
     </View>
   );
@@ -183,7 +188,6 @@ const styles = StyleSheet.create({
   frame: {
     ...StyleSheet.absoluteFill,
     justifyContent: 'flex-end',
-    // The sheet comes out from behind the tab bar.
     overflow: 'hidden',
   },
   outside: {
@@ -193,9 +197,12 @@ const styles = StyleSheet.create({
   sheet: {
     maxHeight: '92%',
     paddingTop: 14,
-    borderTopLeftRadius: radius.sheetLarge,
-    borderTopRightRadius: radius.sheetLarge,
-    backgroundColor: colors.recordSheet,
+    borderTopLeftRadius: radius.sheet,
+    borderTopRightRadius: radius.sheet,
+    borderWidth: 1,
+    borderBottomWidth: 0,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     boxShadow: shadow.sheet,
   },
   handle: {
@@ -211,7 +218,6 @@ const styles = StyleSheet.create({
   content: {
     gap: spacing.md,
     paddingTop: spacing.md,
-    paddingBottom: spacing.lg,
     paddingHorizontal: spacing.md,
   },
   plan: {
@@ -219,10 +225,6 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     paddingTop: 14,
     paddingBottom: spacing.sm,
-  },
-  label: {
-    letterSpacing: 0.1,
-    textTransform: 'uppercase',
   },
   planRow: {
     flexDirection: 'row',
@@ -250,7 +252,8 @@ const styles = StyleSheet.create({
   },
   buttons: {
     gap: spacing.sm,
-    paddingHorizontal: spacing.sm,
+    paddingTop: spacing.sm,
+    paddingHorizontal: spacing.md,
   },
   links: {
     flexDirection: 'row',

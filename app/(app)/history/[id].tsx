@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { Page } from '@/components/Page';
 import { PastExerciseCard } from '@/components/PastExerciseCard';
+import { Section } from '@/components/Section';
 import { Tag } from '@/components/Tag';
 import { WorkoutNumbers } from '@/components/WorkoutNumbers';
 import { WorkoutReview } from '@/components/WorkoutReview';
@@ -36,21 +37,18 @@ function PastWorkout({ workout }: { workout: FullWorkout }) {
           </AppText>
           {workout.isComeback ? (
             <View style={styles.tag}>
-              <Tag label="COMEBACK" />
+              <Tag label="Comeback" />
             </View>
           ) : null}
         </View>
 
         <WorkoutNumbers workout={workout} exercises={exercises} />
 
-        <View style={styles.section}>
-          <AppText variant="label" color="textSecondary">
-            What you did
-          </AppText>
+        <Section title="What you did">
           {exercises.map((item) => (
             <PastExerciseCard key={item.exercise.id} item={item} />
           ))}
-        </View>
+        </Section>
 
         <WorkoutReview workout={workout} />
       </ScrollView>
@@ -70,8 +68,5 @@ const styles = StyleSheet.create({
   },
   tag: {
     paddingTop: spacing.xs,
-  },
-  section: {
-    gap: spacing.ms,
   },
 });

@@ -8,7 +8,7 @@ import type { RecentRecord } from '@/db/history';
 import { formatPastDay, type Day } from '@/lib/date';
 import { formatSet } from '@/lib/sets';
 import { useUnits } from '@/stores/units';
-import { colors, radius, spacing } from '@/theme';
+import { glass, spacing } from '@/theme';
 
 type RecentRecordsProps = {
   records: RecentRecord[];
@@ -48,10 +48,9 @@ export function RecentRecords({ records, today, onOpen }: RecentRecordsProps) {
 
 const styles = StyleSheet.create({
   card: {
+    ...glass.card,
     gap: spacing.ms,
     padding: spacing.md,
-    borderRadius: radius.cardLarge,
-    backgroundColor: colors.surface,
   },
   row: {
     flexDirection: 'row',

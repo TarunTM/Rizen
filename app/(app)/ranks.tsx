@@ -44,7 +44,7 @@ export default function RanksScreen() {
           </AppText>
         </View>
 
-        <Card outlined>
+        <Card>
           <AppText variant="cardTitle">Level {level}</AppText>
           <XPBar xp={xp} target={target} />
         </Card>
@@ -53,7 +53,7 @@ export default function RanksScreen() {
           <AppText variant="heading" role="heading">
             How you earn XP
           </AppText>
-          <Card outlined style={styles.list}>
+          <Card style={styles.list}>
             {REASONS.map(({ label, xp: earned }) => (
               <View key={label} accessible style={styles.reason}>
                 <AppText style={styles.label}>{label}</AppText>
@@ -73,7 +73,7 @@ export default function RanksScreen() {
           <AppText variant="heading" role="heading">
             Ranks
           </AppText>
-          <Card outlined style={styles.list}>
+          <Card style={styles.list}>
             {RANKS.map((item) => (
               <RankRow
                 key={item.id}

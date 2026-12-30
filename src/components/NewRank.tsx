@@ -11,11 +11,11 @@ export function NewRank({ rank }: { rank: Rank }) {
   const next = rankAfter(rank);
 
   return (
-    <Card outlined>
+    <Card>
       <View accessible style={styles.rank}>
         <RankPicture id={rank.id} size={PICTURE_SIZE} />
         <View style={styles.text}>
-          <AppText variant="label" color="textSecondary">
+          <AppText variant="caption" color="textTertiary">
             Rank unlocked
           </AppText>
           <AppText variant="title">{rank.name}</AppText>

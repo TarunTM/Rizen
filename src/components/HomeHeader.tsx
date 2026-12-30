@@ -2,8 +2,8 @@ import Bell from 'lucide-react-native/icons/bell';
 import Search from 'lucide-react-native/icons/search';
 import { Image, StyleSheet, View } from 'react-native';
 
-import { HEADER_BUTTON_PADDING, HeaderButton } from '@/components/HeaderButton';
-import { colors, radius, size } from '@/theme';
+import { IconButton } from '@/components/IconButton';
+import { colors, radius, size, spacing } from '@/theme';
 
 type HomeHeaderProps = {
   onSearch: () => void;
@@ -23,9 +23,9 @@ export function HomeHeader({ onSearch, onReminders, bellDot }: HomeHeaderProps) 
         style={styles.logo}
       />
       <View style={styles.buttons}>
-        <HeaderButton icon={Search} label="Search exercises" onPress={onSearch} />
+        <IconButton icon={Search} label="Search exercises" onPress={onSearch} />
         <View>
-          <HeaderButton icon={Bell} label="Reminders" onPress={onReminders} />
+          <IconButton icon={Bell} label="Reminders" onPress={onReminders} />
           {bellDot ? <View style={styles.dot} /> : null}
         </View>
       </View>
@@ -51,13 +51,12 @@ const styles = StyleSheet.create({
   },
   buttons: {
     flexDirection: 'row',
-    // The icon, not the invisible frame around it, lines up with the text below.
-    marginRight: -HEADER_BUTTON_PADDING,
+    gap: spacing.sm,
   },
   dot: {
     position: 'absolute',
-    top: HEADER_BUTTON_PADDING - 3,
-    right: HEADER_BUTTON_PADDING + 1,
+    top: 9,
+    right: 10,
     width: DOT_SIZE,
     height: DOT_SIZE,
     borderRadius: radius.full,

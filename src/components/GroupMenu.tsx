@@ -88,7 +88,7 @@ export function GroupMenu({
             >
               {group.code}
             </AppText>
-            <Button label="Share the link" icon={Share2} flat onPress={onShare} />
+            <Button label="Share the link" icon={Share2} onPress={onShare} />
           </SheetButtons>
         </Sheet>
       );
@@ -103,7 +103,7 @@ export function GroupMenu({
         >
           <SheetButtons>
             {cancel}
-            <Button label="Make a new code" flat onPress={onNewCode} />
+            <Button label="Make a new code" onPress={onNewCode} />
           </SheetButtons>
         </Sheet>
       );

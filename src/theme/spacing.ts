@@ -11,10 +11,8 @@ export const spacing = {
 
 /** Space between the screen edge and its content */
 export const screenPadding = {
-  /** Text on a tab */
+  /** Everything on a tab: text and cards line up. */
   tab: spacing.md,
-  /** Cards on a tab sit closer to the edge than the text above them */
-  tabCard: spacing.sm,
   /** Pages you open from a tab, such as the plan builder */
   page: spacing.ml,
 } as const;
@@ -27,15 +25,10 @@ export const radius = {
   /** Number choices, pictures on plan cards */
   option: 12,
   /** Text fields, big choices */
-  control: 14,
-  /** Cards and main buttons */
-  card: 16,
-  /** Cards that hold other controls: current plan, sets */
-  cardLarge: 18,
-  sheet: 22,
-  /** The Record sheet */
-  sheetLarge: 28,
-  /** Fully round: chips, small buttons, progress bars */
+  control: 18,
+  card: 24,
+  sheet: 28,
+  /** Fully round: all buttons, chips, search fields, progress bars */
   full: 999,
 } as const;
 
@@ -45,7 +38,7 @@ export const size = {
   /** Main button */
   buttonHeight: 56,
   /** Main button inside a card or the Record sheet */
-  buttonCompactHeight: 50,
+  buttonCompactHeight: 54,
   /** Text field */
   inputHeight: 56,
   searchHeight: 50,

@@ -1,11 +1,13 @@
 import { useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { BestSets } from '@/components/BestSets';
 import { Page } from '@/components/Page';
+import { Section } from '@/components/Section';
 import { getBestSets } from '@/db/history';
 import { useDatabaseRead } from '@/db/useDatabaseRead';
+import { capitalize } from '@/lib/format';
 import { MUSCLE_GROUPS, muscleGroupOf } from '@/lib/muscles';
 import { screenPadding, spacing } from '@/theme';
 
@@ -27,16 +29,12 @@ export default function RecordsScreen() {
           once.
         </AppText>
         {groups.map(({ group, own }) => (
-          <View key={group} style={styles.group}>
-            <AppText variant="label" color="textSecondary" role="heading">
-              {group}
-            </AppText>
+          <Section key={group} title={capitalize(group)}>
             <BestSets
-              outlined
               bestSets={own}
               onOpen={(id) => router.navigate(`/history/${id}`)}
             />
-          </View>
+          </Section>
         ))}
       </ScrollView>
     </Page>
@@ -49,8 +47,5 @@ const styles = StyleSheet.create({
     paddingTop: spacing.sm,
     paddingBottom: spacing.xl,
     paddingHorizontal: screenPadding.page,
-  },
-  group: {
-    gap: spacing.ms,
   },
 });
