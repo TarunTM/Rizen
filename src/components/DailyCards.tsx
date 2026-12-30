@@ -114,7 +114,7 @@ function DailyCard({
           >
             {value ?? '–'}
             {value !== null && unit ? (
-              <AppText variant="bodyStrong" color="textSecondary">
+              <AppText variant="bodyStrong" color="textTertiary">
                 {' '}
                 {unit}
               </AppText>
@@ -122,8 +122,8 @@ function DailyCard({
           </AppText>
         </View>
         <AppText
-          variant="captionStrong"
-          color={note ? 'textSecondary' : 'text'}
+          variant={note ? 'caption' : 'captionStrong'}
+          color={note ? 'textTertiary' : 'text'}
           style={styles.note}
         >
           {note ?? invite}
@@ -135,7 +135,7 @@ function DailyCard({
 }
 
 const LINE_DAYS = 30;
-const GRAPH_HEIGHT = 112;
+const GRAPH_HEIGHT = 107;
 
 const styles = StyleSheet.create({
   cards: {
@@ -154,7 +154,7 @@ const styles = StyleSheet.create({
   },
   number: {
     flex: 1,
-    gap: spacing.xs,
+    gap: 2,
   },
   note: {
     // On the baseline of the big number

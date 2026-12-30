@@ -20,12 +20,14 @@ export const screenPadding = {
 export const radius = {
   /** Small fields inside a card */
   field: 8,
-  /** Exercise pictures in a list */
-  tile: 10,
-  /** Number choices, pictures on plan cards */
+  /** Number choices, keys */
   option: 12,
+  /** Pictures: exercises, workouts and plans */
+  picture: 14,
   /** Text fields, big choices */
   control: 18,
+  /** Small cards: Log weight, a menu */
+  small: 20,
   card: 24,
   sheet: 28,
   /** Fully round: all buttons, chips, search fields, progress bars */

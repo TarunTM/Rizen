@@ -20,7 +20,8 @@ export function initialsOf(name: string): string {
 export function listNames(names: string[], max = 3): string {
   const rest = names.length - max;
   const shown = names.slice(0, max).join(' · ');
-  return rest > 0 ? `${shown} +${rest} more` : shown;
+  // That space never breaks, so "+2" and "more" stay on one line.
+  return rest > 0 ? `${shown} +${rest}\u00a0more` : shown;
 }
 
 /** Little room for a big number: 12,480 becomes "12.5K" and 1,240,000 becomes "1.2M". */

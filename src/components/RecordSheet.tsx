@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import Pencil from 'lucide-react-native/icons/pencil';
+import Weight from 'lucide-react-native/icons/weight';
 import { use, useEffect, useState } from 'react';
 import { Animated, Easing, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -7,18 +8,19 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { LinkButton } from '@/components/LinkButton';
 import { NavigationHeight } from '@/components/NavigationHeight';
-import { PlanPicture } from '@/components/PlanPicture';
 import { Pressable } from '@/components/Pressable';
 import { ProgressBar } from '@/components/ProgressBar';
 import { BoltIcon, PlayIcon } from '@/components/SolidIcons';
 import { WorkoutCard } from '@/components/WorkoutCard';
+import { getLastWeight } from '@/db/daily';
 import { readToday } from '@/db/today';
 import { useBackButton } from '@/hooks/useBackButton';
-import { plural } from '@/lib/format';
-import { toPercent, toProgress } from '@/lib/progress';
+import { toProgress } from '@/lib/progress';
 import { xpToEarn } from '@/lib/xp';
+import { formatWeight } from '@/lib/units';
 import { startEmpty, startPlanned } from '@/stores/session';
-import { colors, radius, shadow, size, spacing } from '@/theme';
+import { useUnits } from '@/stores/units';
+import { colors, glass, radius, shadow, size, spacing } from '@/theme';
 
 type RecordSheetProps = {
   /** Turns true when it should slide away */
@@ -28,17 +30,18 @@ type RecordSheetProps = {
   onClosed: () => void;
 };
 
-/** Today's workout, ready to start. Slides up over the page you are on. */
+/** Today's workout, ready to start, and your weight. Slides up over the page you are on. */
 export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
   const router = useRouter();
   const { height } = useWindowDimensions();
   const below = use(NavigationHeight) ?? 0;
-  const [{ todo, next, exercises, week, weekSoFar }] = useState(readToday);
+  const units = useUnits();
+  const [{ today, todo, next, exercises, week, weekSoFar }] = useState(readToday);
+  const [lastWeight] = useState(getLastWeight);
   const isComeback = todo === 'comeback';
   // On a rest day, or after today's workout, this one is for later. You can still start it.
   const isForLater = todo === 'rest' || todo === 'done';
   const label = isForLater ? 'Next workout' : 'Today’s workout';
-  const weekProgress = toProgress(week.done, week.goal);
 
   const [shown] = useState(() => new Animated.Value(0));
   useEffect(() => {
@@ -69,6 +72,12 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
     router.navigate('/plans');
   };
 
+  const logWeight = () => {
+    onClose();
+    router.navigate('/weight');
+  };
+  const weight = lastWeight && `${formatWeight(lastWeight.value, units)} ${units}`;
+
   const emptyWorkout = (
     <LinkButton
       label={isComeback ? 'Empty workout' : 'Start an empty workout'}
@@ -95,49 +104,60 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
       >
         <View style={styles.handle} />
         <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+          <Pressable
+            role="button"
+            onPress={logWeight}
+            style={({ pressed }) => [styles.quickLog, pressed && styles.pressed]}
+          >
+            <View style={styles.quickIcon}>
+              <Weight size={size.iconMedium} color={colors.text} />
+            </View>
+            <View style={styles.quickText}>
+              <AppText variant="bodyStrong">Log weight</AppText>
+              <AppText variant="caption" color="textTertiary">
+                {!weight ? 'Once a day, if you like' : `${lastWeight.day === today ? 'Today' : 'Last'}: ${weight}`}
+              </AppText>
+            </View>
+          </Pressable>
+
           {next ? (
-            <>
-              <View style={styles.plan}>
-                <AppText variant="caption" color="textTertiary">
-                  Current plan
-                </AppText>
-                <View style={styles.planRow}>
-                  <PlanPicture planId={next.plan.id} style={styles.picture} />
-                  <View style={styles.planName}>
-                    <AppText variant="cardTitle" numberOfLines={2}>
-                      {next.plan.name}
-                    </AppText>
-                    <AppText variant="caption" color="textSecondary">
-                      {plural(next.plan.daysPerWeek, 'day')} / week
-                    </AppText>
-                  </View>
-                  <Pressable
-                    role="button"
-                    onPress={choosePlan}
-                    style={({ pressed }) => [styles.change, pressed && styles.pressed]}
-                  >
+            <WorkoutCard
+              label={isComeback ? 'Welcome back' : label}
+              action={
+                <Pressable
+                  role="button"
+                  onPress={choosePlan}
+                  style={({ pressed }) => [styles.changeArea, pressed && styles.pressed]}
+                >
+                  <View style={styles.change}>
                     <Pencil size={size.iconTiny} color={colors.textSecondary} />
                     <AppText variant="captionStrong" color="textSecondary">
                       Change plan
                     </AppText>
-                  </Pressable>
-                </View>
-              </View>
-
-              <WorkoutCard
-                label={isComeback ? 'Welcome back' : label}
-                title={next.day.name}
-                exercises={exercises}
-                xp={xpToEarn({ planned: true, comeback: isComeback }, weekSoFar)}
-              >
-                <View style={styles.week}>
-                  <ProgressBar progress={weekProgress} />
-                  <AppText variant="caption" color="textSecondary">
-                    Week’s progress · {toPercent(weekProgress)}%
+                  </View>
+                </Pressable>
+              }
+              title={next.day.name}
+              exercises={exercises}
+              xp={xpToEarn({ planned: true, comeback: isComeback }, weekSoFar)}
+            >
+              <View style={styles.week}>
+                <View style={styles.weekText}>
+                  <AppText
+                    variant="captionStrong"
+                    color="textSecondary"
+                    numberOfLines={1}
+                    style={styles.planName}
+                  >
+                    {next.plan.name}
+                  </AppText>
+                  <AppText variant="caption" color="textTertiary">
+                    {week.done} of {week.goal} this week
                   </AppText>
                 </View>
-              </WorkoutCard>
-            </>
+                <ProgressBar progress={toProgress(week.done, week.goal)} />
+              </View>
+            </WorkoutCard>
           ) : (
             <View style={styles.noPlan}>
               <AppText variant="title" role="heading">
@@ -181,9 +201,6 @@ export function RecordSheet({ closing, onClose, onClosed }: RecordSheetProps) {
   );
 }
 
-/** How far the invisible frame around "Change plan" sticks out above and below the row */
-const CHANGE_OVERHANG = -4;
-
 const styles = StyleSheet.create({
   frame: {
     ...StyleSheet.absoluteFill,
@@ -197,12 +214,10 @@ const styles = StyleSheet.create({
   sheet: {
     maxHeight: '92%',
     paddingTop: 14,
+    ...glass.sheet,
     borderTopLeftRadius: radius.sheet,
     borderTopRightRadius: radius.sheet,
-    borderWidth: 1,
     borderBottomWidth: 0,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
     boxShadow: shadow.sheet,
   },
   handle: {
@@ -210,48 +225,64 @@ const styles = StyleSheet.create({
     width: 36,
     height: 4,
     borderRadius: radius.full,
-    backgroundColor: colors.border,
+    backgroundColor: colors.progressFaint,
   },
   scroll: {
     flexGrow: 0,
   },
   content: {
-    gap: spacing.md,
+    gap: spacing.ms,
     paddingTop: spacing.md,
     paddingHorizontal: spacing.md,
   },
-  plan: {
-    gap: spacing.ms,
-    padding: spacing.md,
-    paddingTop: 14,
-    paddingBottom: spacing.sm,
-  },
-  planRow: {
+  quickLog: {
+    ...glass.card,
+    borderRadius: radius.small,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.ms,
+    padding: 14,
   },
-  picture: {
-    width: 54,
-    height: 51,
-    borderRadius: radius.field,
+  quickIcon: {
+    width: size.roundButton,
+    height: size.roundButton,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.full,
+    backgroundColor: colors.fill,
   },
-  planName: {
+  quickText: {
     flex: 1,
     gap: 2,
   },
-  change: {
+  // Drawn 32 high as in Figma, 48 to tap. The invisible frame may overlap the space around it.
+  changeArea: {
     minHeight: size.tapTarget,
+    justifyContent: 'center',
+    marginVertical: (size.pillSmallHeight - size.tapTarget) / 2,
+  },
+  change: {
+    minHeight: size.pillSmallHeight,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.xs,
-    marginVertical: CHANGE_OVERHANG,
+    gap: 6,
+    paddingHorizontal: spacing.ms,
+    borderRadius: radius.full,
+    backgroundColor: colors.fill,
   },
   week: {
     gap: spacing.sm,
   },
+  weekText: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: spacing.ms,
+  },
+  planName: {
+    flex: 1,
+  },
   buttons: {
-    gap: spacing.sm,
+    gap: spacing.xs,
     paddingTop: spacing.sm,
     paddingHorizontal: spacing.md,
   },

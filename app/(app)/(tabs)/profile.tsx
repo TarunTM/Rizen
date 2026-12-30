@@ -35,7 +35,6 @@ export default function ProfileScreen() {
         name={name}
         firstDay={firstDay}
         plan={plan}
-        onSearch={() => router.navigate('/exercises')}
         onSettings={() => router.navigate('/settings')}
         onEdit={() => router.navigate('/edit-profile')}
         onHistory={() => router.navigate('/history')}
@@ -53,6 +52,19 @@ export default function ProfileScreen() {
         </Card>
       )}
 
+      {bestSets.length > 0 ? (
+        <Section
+          title="All-time PRs"
+          openLabel="View all PRs"
+          onOpen={() => router.navigate('/records')}
+        >
+          <BestSets
+            bestSets={bestSets.slice(0, BEST_SETS_SHOWN)}
+            onOpen={(id) => router.navigate(`/history/${id}`)}
+          />
+        </Section>
+      ) : null}
+
       <Section
         title="Achievements"
         openLabel="View all achievements"
@@ -66,19 +78,6 @@ export default function ProfileScreen() {
           }}
         />
       </Section>
-
-      {bestSets.length > 0 ? (
-        <Section
-          title="All-time PRs"
-          openLabel="View all PRs"
-          onOpen={() => router.navigate('/records')}
-        >
-          <BestSets
-            bestSets={bestSets.slice(0, BEST_SETS_SHOWN)}
-            onOpen={(id) => router.navigate(`/history/${id}`)}
-          />
-        </Section>
-      ) : null}
 
       {pastRanks.length > 0 ? (
         <Section title="Past seasons">

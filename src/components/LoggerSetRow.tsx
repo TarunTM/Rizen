@@ -225,7 +225,7 @@ const styles = StyleSheet.create({
     // Together with the space above and below, this is 48 to tap.
     marginVertical: (size.loggerRowHeight - size.loggerFieldHeight) / 2,
     paddingHorizontal: spacing.xs,
-    borderRadius: radius.tile,
+    borderRadius: radius.option,
     borderWidth: size.outline,
     borderColor: colors.border,
     backgroundColor: colors.bg,

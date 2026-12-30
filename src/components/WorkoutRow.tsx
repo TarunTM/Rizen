@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     height: size.tile,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.tile,
+    borderRadius: radius.picture,
     backgroundColor: colors.surface2,
   },
   text: {

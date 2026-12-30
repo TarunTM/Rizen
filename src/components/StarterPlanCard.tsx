@@ -29,7 +29,7 @@ export function StarterPlanCard({ plan, onOpen }: StarterPlanCardProps) {
         </AppText>
         <Tag label={capitalize(plan.goal)} />
       </View>
-      <ChevronRight size={CHEVRON_SIZE} color={colors.textTertiary} />
+      <ChevronRight size={CHEVRON_SIZE} color={colors.textSecondary} />
     </Pressable>
   );
 }
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
   picture: {
     width: PICTURE_SIZE,
     height: PICTURE_SIZE,
-    borderRadius: radius.option,
+    borderRadius: radius.picture,
   },
   text: {
     flex: 1,

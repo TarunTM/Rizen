@@ -6,7 +6,7 @@ import { RankPicture } from '@/components/RankPicture';
 import { FlameIcon } from '@/components/SolidIcons';
 import { formatShort } from '@/lib/format';
 import type { Rank } from '@/lib/ranks';
-import { colors, radius, spacing } from '@/theme';
+import { colors, spacing } from '@/theme';
 
 type LifetimeStatsProps = { workouts: number; bestStreak: number; rank: Rank };
 
@@ -23,7 +23,7 @@ export function LifetimeStats({ workouts, bestStreak, rank }: LifetimeStatsProps
           <View style={styles.rank}>
             <RankPicture tier={rank.tier} size={RANK_SIZE} />
           </View>
-          <AppText variant="tag" color="textSecondary">
+          <AppText variant="caption" color="textTertiary">
             {rank.name}
           </AppText>
         </View>
@@ -39,22 +39,19 @@ function Stat({ label, value, flame = false }: StatProps) {
     <View accessible aria-label={`${label}: ${value}`} style={styles.stat}>
       <View style={styles.value}>
         {flame ? (
-          <View style={styles.circle}>
-            <FlameIcon size={ICON_SIZE} color={colors.flame} />
-          </View>
+          <FlameIcon size={ICON_SIZE} color={colors.flame} />
         ) : null}
         <AppText variant="stat" maxFontSizeMultiplier={1.3}>
           {value}
         </AppText>
       </View>
-      <AppText variant="tag" color="textSecondary">
+      <AppText variant="caption" color="textTertiary">
         {label}
       </AppText>
     </View>
   );
 }
 
-const CIRCLE_SIZE = 24;
 const ICON_SIZE = 16;
 const RANK_SIZE = 40;
 
@@ -86,13 +83,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-  },
-  circle: {
-    width: CIRCLE_SIZE,
-    height: CIRCLE_SIZE,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.full,
-    backgroundColor: colors.flameFaint,
   },
 });

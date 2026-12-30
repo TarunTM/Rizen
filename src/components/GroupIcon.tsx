@@ -27,7 +27,7 @@ export type GroupIconId = keyof typeof GROUP_ICONS;
 
 /** In a list, and above the leaderboard of the group */
 const SIZES = {
-  medium: { circle: 54, icon: 26 },
+  medium: { circle: 50, icon: 24 },
   small: { circle: 40, icon: 20 },
 } as const;
 

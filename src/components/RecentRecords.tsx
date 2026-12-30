@@ -59,7 +59,7 @@ const styles = StyleSheet.create({
   },
   text: {
     flex: 1,
-    gap: spacing.xs,
+    gap: 2,
   },
   pressed: {
     opacity: 0.7,

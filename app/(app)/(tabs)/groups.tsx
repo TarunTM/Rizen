@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import KeyRound from 'lucide-react-native/icons/key-round';
 import Plus from 'lucide-react-native/icons/plus';
-import Users from 'lucide-react-native/icons/users';
+import Search from 'lucide-react-native/icons/search';
 import { use, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -10,65 +10,60 @@ import { loadGroups, useGroups } from '@/cloud/group';
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Character } from '@/components/Character';
-import { GROUP_ROW_HEIGHT, GroupRow } from '@/components/GroupRow';
+import { GroupCard } from '@/components/GroupCard';
 import { GroupsNotice } from '@/components/GroupsNotice';
 import { MessageCard } from '@/components/MessageCard';
+import { MoreMenu } from '@/components/MoreMenu';
 import { NavigationHeight } from '@/components/NavigationHeight';
 import { PillButton } from '@/components/PillButton';
 import { Screen } from '@/components/Screen';
-import { Sheet, SheetRow } from '@/components/Sheet';
 import { Skeleton, SkeletonShape } from '@/components/Skeleton';
+import { TextField } from '@/components/TextField';
 import { useFreshGroups } from '@/hooks/useFreshGroups';
 import { explainError } from '@/lib/cloudErrors';
 import { toDay } from '@/lib/date';
-import { screenPadding, size, spacing } from '@/theme';
+import { searchGroups } from '@/lib/group';
+import { glass, screenPadding, size, spacing } from '@/theme';
 
-/** Your groups, like a list of chats. The leaderboard is inside each one. */
+/** Your groups, a card for each. The leaderboard is inside. */
 export default function GroupsScreen() {
   const router = useRouter();
   const below = use(NavigationHeight) ?? 0;
   const { status } = useAccount();
   const { groups, loadedAt, loading, error } = useGroups();
   const { refreshing, refresh } = useFreshGroups();
-  const [adding, setAdding] = useState(false);
+  const [search, setSearch] = useState('');
   const today = toDay(new Date());
 
-  const create = () => {
-    setAdding(false);
-    router.navigate('/group/new');
-  };
-  const join = () => {
-    setAdding(false);
-    router.navigate('/group/join');
-  };
+  const create = () => router.navigate('/group/new');
+  const join = () => router.navigate('/group/join');
+  const hasGroups = groups.length > 0;
 
   const content = () => {
     // Only for a moment, or if your login ended during a workout.
     if (status !== 'signed in') return null;
     if (loadedAt === null) {
       return error && !loading ? (
-        <View style={styles.card}>
-          <MessageCard title="We can’t load your groups" text={explainError(error)}>
-            <Button label="Try again" onPress={loadGroups} />
-          </MessageCard>
-        </View>
+        <MessageCard title="We can’t load your groups" text={explainError(error)}>
+          <Button label="Try again" onPress={loadGroups} />
+        </MessageCard>
       ) : (
-        <Skeleton>
-          {[128, 164, 104].map((width) => (
-            <View key={width} style={styles.loadingRow}>
-              <SkeletonShape width={54} height={54} round />
+        <Skeleton style={styles.groups}>
+          {[104, 128].map((width) => (
+            <View key={width} style={styles.loadingCard}>
+              <SkeletonShape width={50} height={50} round />
               <View style={styles.loadingNames}>
-                <SkeletonShape width={width} height={15} />
-                <SkeletonShape width={112} height={12} />
+                <SkeletonShape width={width} height={16} />
+                <SkeletonShape width={132} height={14} />
               </View>
             </View>
           ))}
         </Skeleton>
       );
     }
-    if (groups.length === 0) {
+    if (!hasGroups) {
       return (
-        <View style={styles.card}>
+        <View>
           <View style={styles.crew}>
             {CREW.map((id) => (
               <View key={id} style={styles.crewMember}>
@@ -87,10 +82,27 @@ export default function GroupsScreen() {
         </View>
       );
     }
+    const found = searchGroups(groups, search);
     return (
-      <View>
-        {groups.map((group) => (
-          <GroupRow
+      <View style={styles.groups}>
+        <TextField
+          label="Search your groups"
+          placeholder="Search your groups"
+          icon={Search}
+          compact
+          value={search}
+          onChangeText={setSearch}
+          onClear={() => setSearch('')}
+          returnKeyType="search"
+          autoCorrect={false}
+        />
+        {found.length === 0 ? (
+          <AppText color="textSecondary" style={styles.nothing}>
+            No group with that name.
+          </AppText>
+        ) : null}
+        {found.map((group) => (
+          <GroupCard
             key={group.id}
             group={group}
             today={today}
@@ -103,31 +115,36 @@ export default function GroupsScreen() {
 
   return (
     <View style={styles.page}>
-      <Screen onRefresh={refresh} refreshing={refreshing} contentStyle={[styles.content, { paddingBottom: below + ROOM_FOR_BUTTON }]}>
-        <View style={styles.top}>
-          <AppText variant="display" role="heading">
+      <Screen onRefresh={refresh} refreshing={refreshing} contentStyle={hasGroups && { paddingBottom: below + ROOM_FOR_BUTTON }}>
+        <View style={styles.header}>
+          <AppText variant="display" role="heading" style={styles.title}>
             Groups
           </AppText>
-          <GroupsNotice />
+          {hasGroups ? (
+            <MoreMenu
+              label="More options"
+              items={[
+                { label: 'Create group', icon: Plus, onPress: create },
+                { label: 'Join group', icon: KeyRound, onPress: join },
+              ]}
+            />
+          ) : null}
         </View>
+        <GroupsNotice />
         {content()}
       </Screen>
 
-      {groups.length > 0 ? (
+      {hasGroups ? (
         <View style={[styles.add, { bottom: below }]}>
           <PillButton
-            label="New group"
+            label="Create group"
             variant="outline"
             icon={Plus}
             size="large"
-            onPress={() => setAdding(true)}
+            onPress={create}
           />
         </View>
       ) : null}
-      <Sheet open={adding} onClose={() => setAdding(false)} title="New group">
-        <SheetRow icon={Users} label="Create a group" onPress={create} />
-        <SheetRow icon={KeyRound} label="Join with a code" onPress={join} />
-      </Sheet>
     </View>
   );
 }
@@ -142,16 +159,21 @@ const styles = StyleSheet.create({
   page: {
     flex: 1,
   },
-  content: {
-    // The rows reach from edge to edge.
-    paddingHorizontal: 0,
-  },
-  top: {
+  header: {
+    minHeight: size.roundButton,
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.md,
-    paddingHorizontal: screenPadding.tab,
   },
-  card: {
-    paddingHorizontal: screenPadding.tab,
+  title: {
+    flex: 1,
+  },
+  groups: {
+    gap: spacing.ms,
+  },
+  nothing: {
+    paddingVertical: spacing.lg,
+    textAlign: 'center',
   },
   crew: {
     flexDirection: 'row',
@@ -163,16 +185,17 @@ const styles = StyleSheet.create({
   crewMember: {
     marginHorizontal: -spacing.xs,
   },
-  loadingRow: {
-    height: GROUP_ROW_HEIGHT,
+  loadingCard: {
+    ...glass.card,
+    height: 136,
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    paddingHorizontal: screenPadding.tab,
+    gap: 14,
+    padding: spacing.md,
   },
   loadingNames: {
     flex: 1,
     gap: spacing.sm,
+    paddingTop: spacing.sm,
   },
   add: {
     position: 'absolute',

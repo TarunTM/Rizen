@@ -110,23 +110,27 @@ export default function HomeScreen() {
       />
 
       {last ? (
-        <Section title="Last workout">
-          <LastWorkoutCard
-            {...last}
-            today={today.today}
-            onPress={() => router.navigate(`/history/${last.workout.id}`)}
-          />
-        </Section>
+        <View style={styles.section}>
+          <Section title="Last workout">
+            <LastWorkoutCard
+              {...last}
+              today={today.today}
+              onPress={() => router.navigate(`/history/${last.workout.id}`)}
+            />
+          </Section>
+        </View>
       ) : null}
 
       {records.length > 0 ? (
-        <Section title="Recent PRs">
-          <RecentRecords
-            records={records}
-            today={today.today}
-            onOpen={(id) => router.navigate(`/history/${id}`)}
-          />
-        </Section>
+        <View style={styles.section}>
+          <Section title="Recent PRs">
+            <RecentRecords
+              records={records}
+              today={today.today}
+              onOpen={(id) => router.navigate(`/history/${id}`)}
+            />
+          </Section>
+        </View>
       ) : null}
 
       <StreakSheet
@@ -148,5 +152,9 @@ const styles = StyleSheet.create({
   },
   greeting: {
     flex: 1,
+  },
+  /** A bit more space above a title than between two cards */
+  section: {
+    paddingTop: spacing.sm,
   },
 });

@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   picture: {
     width: PICTURE_SIZE,
     height: PICTURE_SIZE,
-    borderRadius: radius.option,
+    borderRadius: radius.picture,
   },
   name: {
     flex: 1,

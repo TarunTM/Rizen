@@ -53,7 +53,7 @@ export function LastWorkoutCard({
               .join(' · ')}
           </AppText>
         </View>
-        <ChevronRight size={size.iconMedium} color={colors.textTertiary} />
+        <ChevronRight size={size.iconMedium} color={colors.textSecondary} />
       </View>
 
       <View style={styles.numbers}>
@@ -91,7 +91,7 @@ function Comparison({ volume, before }: { volume: number; before: number }) {
       {formatVolume(more, units)} more than last time
     </AppText>
   ) : (
-    <AppText variant="caption" color="textSecondary">
+    <AppText variant="caption" color="textTertiary">
       Last time: {formatVolume(before, units)}
     </AppText>
   );
@@ -108,12 +108,12 @@ const styles = StyleSheet.create({
   top: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm,
+    gap: spacing.ms,
   },
   picture: {
     width: PICTURE_SIZE,
     height: PICTURE_SIZE,
-    borderRadius: radius.option,
+    borderRadius: radius.picture,
   },
   text: {
     flex: 1,
@@ -123,13 +123,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: spacing.sm,
-    marginHorizontal: spacing.sm,
-    paddingTop: spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
   },
   fact: {
-    gap: spacing.xs,
+    gap: 2,
   },
   pressed: {
     opacity: 0.7,

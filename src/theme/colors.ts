@@ -14,6 +14,10 @@ export const colors = {
   border: '#3A3C39',
   /** Fainter line, above the bar that holds the main button */
   borderFaint: '#242524',
+  /** Around something still empty: a day to come, the place where you add something */
+  outline: '#4A4E47',
+  /** Round icons and small pills on a glass card */
+  fill: 'rgba(255, 255, 255, 0.1)',
 
   /** The main button, and the set you tick next */
   primary: '#F2F3EF',
@@ -34,9 +38,8 @@ export const colors = {
   progressFaint: 'rgba(242, 243, 239, 0.35)',
   progressFill: 'rgba(242, 243, 239, 0.14)',
 
-  /** Orange: only the flame of the streak. The faint one is the circle behind it. */
+  /** Orange: only the flame of the streak */
   flame: '#FF6B35',
-  flameFaint: 'rgba(255, 107, 53, 0.16)',
   /** First place, and the stars you give a workout */
   amber: '#E0A22A',
   /** Blue: streak freezes. The faint one is the fill behind the icon. */
@@ -64,9 +67,6 @@ export const colors = {
   hillFar: '#1A1B19',
   hillNear: '#131412',
   sun: '#F2F3EF',
-
-  /** The disc behind the icon of a badge */
-  badgeDisc: '#0C0D0C',
 
   /** Behind the keys of the logger */
   keypad: '#141513',

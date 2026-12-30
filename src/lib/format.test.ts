@@ -58,7 +58,7 @@ describe('formatShort', () => {
 describe('listNames', () => {
   it('names the first three and counts the others', () => {
     expect(listNames(['Bench Press', 'Squat', 'Row', 'Curl', 'Plank'])).toBe(
-      'Bench Press · Squat · Row +2 more',
+      'Bench Press · Squat · Row +2\u00a0more',
     );
     expect(listNames(['Bench Press', 'Squat', 'Row'])).toBe('Bench Press · Squat · Row');
     expect(listNames([])).toBe('');

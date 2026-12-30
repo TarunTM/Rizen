@@ -159,6 +159,28 @@ export function peopleToday({ members, youId }: People): Member[] {
   return [...members].sort((a, b) => order(a) - order(b));
 }
 
+/**
+ * Everybody on one line, as far as there is room: who trained today first, you at the end. `more`
+ * is how many don't fit, and takes a place itself.
+ */
+export function membersInRow(
+  { members, youId }: People,
+  room: number,
+): { others: Member[]; more: number; you: Member | undefined } {
+  const you = members.find(({ id }) => id === youId);
+  const others = peopleToday({ members, youId }).filter((member) => member !== you);
+  const left = room - (you ? 1 : 0);
+  if (others.length <= left) return { others, more: 0, you };
+  const shown = Math.max(left - 1, 0);
+  return { others: others.slice(0, shown), more: others.length - shown, you };
+}
+
+/** The ones with these letters in their name, big or small. Without any letters: all of them. */
+export function searchGroups<T extends { name: string }>(groups: T[], text: string): T[] {
+  const wanted = text.trim().toLowerCase();
+  return groups.filter(({ name }) => name.toLowerCase().includes(wanted));
+}
+
 export const countTrained = (members: Member[]): number =>
   members.filter(({ trainedToday }) => trainedToday).length;
 

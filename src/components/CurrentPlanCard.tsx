@@ -22,7 +22,7 @@ type CurrentPlanCardProps = {
   onStart: () => void;
 };
 
-/** The plan you are following, and which day comes next. */
+/** The plan you are following, how far you are, and the button to go on. */
 export function CurrentPlanCard({
   plan,
   lastDone,
@@ -30,7 +30,7 @@ export function CurrentPlanCard({
   startLabel,
   onStart,
 }: CurrentPlanCardProps) {
-  const { next, progress } = planProgress(lastDone, plan.days.length);
+  const { progress } = planProgress(lastDone, plan.days.length);
 
   return (
     <View style={styles.card}>
@@ -41,21 +41,20 @@ export function CurrentPlanCard({
       >
         <View style={styles.row}>
           <Tag label="Active" variant="active" />
-          <AppText variant="captionStrong" color="textSecondary">
-            Day {next + 1} of {plan.days.length}
+          <AppText variant="caption" color="textTertiary">
+            {toPercent(progress)}% complete
           </AppText>
         </View>
         <View>
           <AppText variant="title">{plan.name}</AppText>
           <AppText color="textSecondary">{plural(plan.daysPerWeek, 'day')} / week</AppText>
         </View>
-        <ProgressBar progress={progress} />
       </Pressable>
 
       <View style={styles.row}>
-        <AppText variant="caption" color="textTertiary" style={styles.status}>
-          {toPercent(progress)}% complete · Next: {plan.days[next]?.name}
-        </AppText>
+        <View style={styles.bar}>
+          <ProgressBar progress={progress} />
+        </View>
         <View style={styles.start}>
           <PillButton label={startLabel} icon={PlayIcon} onPress={onStart} />
         </View>
@@ -67,7 +66,6 @@ export function CurrentPlanCard({
 const styles = StyleSheet.create({
   card: {
     ...glass.card,
-    gap: 14,
     paddingVertical: 18,
     paddingHorizontal: spacing.md,
   },
@@ -78,9 +76,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    gap: spacing.ms,
+    gap: 14,
   },
-  status: {
+  bar: {
     flex: 1,
   },
   start: {

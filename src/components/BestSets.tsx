@@ -34,7 +34,7 @@ export function BestSets({ bestSets, onOpen }: BestSetsProps) {
             <AppText variant="rowTitle" numberOfLines={2}>
               {exercise.name}
             </AppText>
-            <AppText variant="caption" color="textSecondary">
+            <AppText variant="caption" color="textTertiary">
               {oneRepMax === null
                 ? capitalize(exercise.muscle)
                 : `Est. 1-rep max ${formatEstimate(oneRepMax, units)}`}
@@ -44,7 +44,7 @@ export function BestSets({ bestSets, onOpen }: BestSetsProps) {
             <AppText variant="statSmall" maxFontSizeMultiplier={1.4}>
               {weight === null ? reps : `${formatWeight(weight, units)} ${units}`}
             </AppText>
-            <AppText variant="caption" color="textSecondary">
+            <AppText variant="caption" color="textTertiary">
               {weight === null ? 'reps' : `× ${reps}`}
             </AppText>
           </View>

@@ -109,11 +109,11 @@ Then, one at a time:
 - [x] Seasons: `season.ts` + tests (first Monday of March, July and November; joining late). The rank comes from the XP of the season, so no workout is ever changed
 - [x] Ranks instead of levels: `ranks.ts` + tests, rank card, Profile with your best rank of every season, summary, "XP and Ranks" page
 - [ ] The first Monday of a new season: a card on Home with your best rank and the fresh start (not designed yet)
-- [ ] Home
-- [ ] Workout Plans: short current plan card, Create plan as a tile beside your own plans
-- [ ] Record: Change plan inside today's card, Log weight above it
-- [ ] Groups: search, a card for each group with its members, menu with Create group and Join group
-- [ ] Profile: no search, All-time PRs before Achievements
+- [x] Home
+- [x] Workout Plans: short current plan card, Create plan as a tile beside your own plans
+- [x] Record: Change plan inside today's card, Log weight above it
+- [x] Groups: search, a card for each group with its members, menu with Create group and Join group
+- [x] Profile: no search, All-time PRs before Achievements
 - [ ] The pages without a new design yet, in the same style: live logger, summary, plan builder, exercises, history, inside a group, settings, sign-in, first questions
 - [ ] Check: small phone, large text, contrast, and scrolling with glass on the Nothing Phone 2a
 - [ ] New pictures for the README and the Play Store, and "level" out of their texts

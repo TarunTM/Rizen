@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
     height: spacing.sm,
     overflow: 'hidden',
     borderRadius: radius.full,
-    backgroundColor: colors.surface2,
+    backgroundColor: colors.progressFill,
   },
   thin: {
     height: 3,

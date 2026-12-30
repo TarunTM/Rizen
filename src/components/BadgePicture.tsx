@@ -12,17 +12,17 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Path, Stop } from 'react-native-svg';
 
 import type { BadgeId } from '@/lib/badges';
-import { badgeTones, colors, type BadgeTone } from '@/theme';
+import { badgeGradients, colors } from '@/theme';
 
-const LOOKS: Record<BadgeId, { icon: LucideIcon; tone: BadgeTone }> = {
-  'first-rep': { icon: Dumbbell, tone: 'silver' },
-  'week-one': { icon: CalendarCheck, tone: 'green' },
-  'iron-habit': { icon: Zap, tone: 'dawn' },
-  'comeback-kid': { icon: RotateCcw, tone: 'flame' },
-  'pr-hunter': { icon: Trophy, tone: 'blue' },
-  'ten-down': { icon: ChartNoAxesCombined, tone: 'blue' },
-  'fifty-strong': { icon: BicepsFlexed, tone: 'amber' },
-  'crew-starter': { icon: Users, tone: 'purple' },
+const ICONS: Record<BadgeId, LucideIcon> = {
+  'first-rep': Dumbbell,
+  'week-one': CalendarCheck,
+  'iron-habit': Zap,
+  'comeback-kid': RotateCcw,
+  'pr-hunter': Trophy,
+  'ten-down': ChartNoAxesCombined,
+  'fifty-strong': BicepsFlexed,
+  'crew-starter': Users,
 };
 
 type BadgePictureProps = {
@@ -33,9 +33,9 @@ type BadgePictureProps = {
   size?: number;
 };
 
-/** A round badge as in Figma. Grey until you earn it. */
+/** A round badge as in Figma: white if it is yours. Before that it is grey, and its ring fills up. */
 export function BadgePicture({ id, earned, progress = 0, size = 64 }: BadgePictureProps) {
-  const { icon: Icon, tone } = LOOKS[id];
+  const Icon = ICONS[id];
   // A name of its own: in a browser, names count for the whole page, also for hidden badges.
   const gradient = useId();
 
@@ -44,9 +44,9 @@ export function BadgePicture({ id, earned, progress = 0, size = 64 }: BadgePictu
     <View aria-hidden style={[styles.frame, { width: size, height: size }]}>
       <Svg width={size} height={size} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
         <Defs>
-          <Gradient id={gradient} tone={tone} from={0} to={100} />
+          <Gradient id={gradient} tone="ring" to={100} />
         </Defs>
-        <Circle cx={50} cy={50} r={RING_RADIUS} fill={colors.badgeDisc} />
+        <Circle cx={50} cy={50} r={RING_RADIUS} fill={colors.fill} fillOpacity={0.5} />
         {earned ? (
           <>
             <Circle
@@ -54,8 +54,8 @@ export function BadgePicture({ id, earned, progress = 0, size = 64 }: BadgePictu
               cy={50}
               r={39}
               fill="none"
-              stroke={badgeTones[tone][1]}
-              strokeOpacity={0.35}
+              stroke={colors.progress}
+              strokeOpacity={0.18}
               strokeWidth={1}
             />
             {/* The small gap at the top is part of the design. */}
@@ -73,14 +73,15 @@ export function BadgePicture({ id, earned, progress = 0, size = 64 }: BadgePictu
               cy={50}
               r={RING_RADIUS}
               fill="none"
-              stroke={colors.border}
+              stroke={colors.progressFill}
               strokeWidth={RING_WIDTH}
             />
             {progress > 0 ? (
               <Path
                 d={arc(0, Math.min(progress, 0.999) * 360)}
                 fill="none"
-                stroke={badgeTones[tone][1]}
+                stroke={colors.progress}
+                strokeOpacity={0.8}
                 strokeWidth={RING_WIDTH}
               />
             ) : null}
@@ -93,9 +94,8 @@ export function BadgePicture({ id, earned, progress = 0, size = 64 }: BadgePictu
           strokeWidth={1.5}
           color={earned ? `url(#${gradient}-icon)` : colors.textTertiary}
         >
-          {/* Longer than the icon itself, so its top isn't as bright as the top of the ring. */}
           <Defs>
-            <Gradient id={`${gradient}-icon`} tone={tone} from={-8} to={36} />
+            <Gradient id={`${gradient}-icon`} tone="icon" to={24} />
           </Defs>
         </Icon>
       </View>
@@ -103,15 +103,14 @@ export function BadgePicture({ id, earned, progress = 0, size = 64 }: BadgePictu
   );
 }
 
-type GradientProps = { id: string; tone: BadgeTone; from: number; to: number };
+type GradientProps = { id: string; tone: keyof typeof badgeGradients; to: number };
 
 /** From top to bottom, in the units of the drawing: one gradient for all lines of an icon. */
-function Gradient({ id, tone, from, to }: GradientProps) {
-  const [light, middle, dark] = badgeTones[tone];
+function Gradient({ id, tone, to }: GradientProps) {
+  const [light, dark] = badgeGradients[tone];
   return (
-    <LinearGradient id={id} gradientUnits="userSpaceOnUse" x1={0} y1={from} x2={0} y2={to}>
+    <LinearGradient id={id} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={0} y2={to}>
       <Stop offset={0} stopColor={light} />
-      <Stop offset={0.5} stopColor={middle} />
       <Stop offset={1} stopColor={dark} />
     </LinearGradient>
   );

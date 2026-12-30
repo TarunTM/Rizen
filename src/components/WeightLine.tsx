@@ -57,7 +57,7 @@ export function WeightLine({
           <AppText
             key={weight}
             variant="tag"
-            color="textSecondary"
+            color="textTertiary"
             maxFontSizeMultiplier={1.2}
             style={[styles.weight, { top: yOf(weight) - LABEL_HEIGHT / 2 }]}
           >
@@ -116,10 +116,10 @@ export function WeightLine({
           ) : null}
         </View>
         <View style={styles.dates}>
-          <AppText variant="tag" color="textSecondary">
+          <AppText variant="tag" color="textTertiary">
             {formatDate(from)}
           </AppText>
-          <AppText variant="tag" color="textSecondary">
+          <AppText variant="tag" color="textTertiary">
             {to === today ? 'Today' : formatDate(to)}
           </AppText>
         </View>

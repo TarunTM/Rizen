@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     height: size.tile,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.tile,
+    borderRadius: radius.picture,
     backgroundImage: gradients.tile,
     overflow: 'hidden',
   },

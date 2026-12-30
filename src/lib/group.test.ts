@@ -4,8 +4,10 @@ import {
   describeYou,
   goalFor,
   leaderboard,
+  membersInRow,
   nudgeFrom,
   peopleToday,
+  searchGroups,
   shortNames,
   toCode,
   yourPlace,
@@ -205,8 +207,34 @@ describe('today', () => {
     expect(ids('c')).toEqual(['c', 'b', 'a', 'you']);
   });
 
+  test('fits everybody on one line, with you at the end', () => {
+    const row = (room: number, youId = 'you') => {
+      const { others, more, you } = membersInRow({ members, youId }, room);
+      return [...others.map(({ id }) => id), more, you?.id];
+    };
+    expect(row(4)).toEqual(['b', 'c', 'a', 0, 'you']);
+    // The number of the others takes a place too.
+    expect(row(3)).toEqual(['b', 2, 'you']);
+    expect(row(1)).toEqual([3, 'you']);
+    expect(row(4, 'gone')).toEqual(['b', 'c', 'a', 'you', 0, undefined]);
+  });
+
   test('counts who trained', () => {
     expect(countTrained(members)).toBe(2);
+  });
+});
+
+describe('searching your groups', () => {
+  const groups = [{ name: 'Iron Crew' }, { name: 'Office Lifters' }];
+
+  test('looks at any part of the name, big or small', () => {
+    expect(searchGroups(groups, ' LIFT ')).toEqual([groups[1]]);
+    expect(searchGroups(groups, 'r')).toEqual(groups);
+    expect(searchGroups(groups, 'gym')).toEqual([]);
+  });
+
+  test('shows all of them without a word', () => {
+    expect(searchGroups(groups, '  ')).toEqual(groups);
   });
 });
 

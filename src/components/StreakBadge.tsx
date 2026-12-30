@@ -1,11 +1,11 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Pressable } from '@/components/Pressable';
 import { FlameIcon } from '@/components/SolidIcons';
 import { plural } from '@/lib/format';
 import type { Streak } from '@/lib/streak';
-import { colors, radius, size } from '@/theme';
+import { colors, glass, size, spacing } from '@/theme';
 
 type StreakBadgeProps = {
   streak: Pick<Streak, 'current' | 'best'>;
@@ -25,9 +25,7 @@ export function StreakBadge({ streak: { current, best }, onPress }: StreakBadgeP
       onPress={onPress}
       style={({ pressed }) => [styles.badge, pressed && styles.pressed]}
     >
-      <View style={[styles.circle, !active && styles.quiet]}>
-        <FlameIcon size={size.iconSmall} color={flame} />
-      </View>
+      <FlameIcon size={size.iconSmall} color={flame} />
       {active || best === 0 ? (
         <AppText variant="stat">{current}</AppText>
       ) : (
@@ -39,25 +37,15 @@ export function StreakBadge({ streak: { current, best }, onPress }: StreakBadgeP
   );
 }
 
-const CIRCLE_SIZE = 32;
-
 const styles = StyleSheet.create({
   badge: {
+    ...glass.round,
     minHeight: size.tapTarget,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 9,
-  },
-  circle: {
-    width: CIRCLE_SIZE,
-    height: CIRCLE_SIZE,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.full,
-    backgroundColor: colors.flameFaint,
-  },
-  quiet: {
-    backgroundColor: colors.surface2,
+    gap: 6,
+    paddingLeft: spacing.ms,
+    paddingRight: spacing.md,
   },
   pressed: {
     opacity: 0.7,

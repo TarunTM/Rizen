@@ -19,8 +19,10 @@ type WeekStripProps = {
   onPress: () => void;
 };
 
-/** Monday to Sunday: what each day was or will be, with a dot above today. */
+/** Monday to Sunday on one line, white as far as the week is: what each day was or will be. */
 export function WeekStrip({ week: { done, goal, days }, onPress }: WeekStripProps) {
+  const today = days.findIndex(({ isToday }) => isToday);
+
   return (
     <Pressable
       role="button"
@@ -28,86 +30,101 @@ export function WeekStrip({ week: { done, goal, days }, onPress }: WeekStripProp
       onPress={onPress}
       style={({ pressed }) => [styles.strip, pressed && styles.pressed]}
     >
-      {days.map((day) => (
-        <DayMark key={day.day} {...day} />
-      ))}
+      <View style={styles.row}>
+        {days.map(({ day, isToday }) => (
+          <AppText
+            key={day}
+            variant="bodyStrong"
+            color={isToday ? 'text' : 'textTertiary'}
+            maxFontSizeMultiplier={1.4}
+            style={styles.letter}
+          >
+            {WEEKDAYS[weekdayOf(day)]?.charAt(0)}
+          </AppText>
+        ))}
+      </View>
+      <View style={styles.row}>
+        <View style={styles.line}>
+          <View style={[styles.soFar, { width: `${(today / (days.length - 1)) * 100}%` }]} />
+        </View>
+        {days.map((day) => (
+          <DayMark key={day.day} {...day} />
+        ))}
+      </View>
     </Pressable>
   );
 }
 
 type Look = { icon?: LucideIcon; iconColor?: ColorToken; fill?: ColorToken; line?: ColorToken };
 
-// The brand colour, as in Figma: showing up is what Rizen is about.
 const LOOKS: Record<WeekDay['state'], Look> = {
-  trained: { icon: Check, iconColor: 'onPrimary', fill: 'primary' },
+  trained: { icon: Check, iconColor: 'onPrimary', fill: 'progress', line: 'progress' },
   // Done, but on another day
-  'made up': { icon: Check, iconColor: 'primary', line: 'primary' },
-  rest: { icon: Moon, iconColor: 'textSecondary', fill: 'surface2' },
-  frozen: { icon: Snowflake, iconColor: 'info', fill: 'infoFaint' },
+  'made up': { icon: Check, iconColor: 'progress', line: 'progress' },
+  rest: { icon: Moon, iconColor: 'textSecondary' },
+  frozen: { icon: Snowflake, iconColor: 'info', line: 'info' },
   // Moved: you can still do it on your next rest day.
-  open: { icon: ArrowRight, iconColor: 'textSecondary', line: 'border' },
-  planned: { line: 'border' },
-  // Only a small dot. Nothing here blames you for a day.
+  open: { icon: ArrowRight, iconColor: 'textSecondary' },
+  planned: {},
+  // The same empty circle as a day to come. Nothing here blames you for a day.
   missed: {},
   free: {},
 };
 
-function DayMark({ day, state, isToday }: WeekDay) {
+function DayMark({ state, isToday }: WeekDay) {
   const { icon: Icon, iconColor = 'text', fill, line } = LOOKS[state];
 
   return (
-    <View style={styles.day}>
-      <View style={[styles.todayDot, isToday && styles.today]} />
-      <AppText
-        variant="bodyStrong"
-        color={isToday ? 'text' : 'textTertiary'}
-        maxFontSizeMultiplier={1.4}
-      >
-        {WEEKDAYS[weekdayOf(day)]?.charAt(0)}
-      </AppText>
-      <View
-        style={[
-          styles.circle,
-          line && { borderColor: colors[line] },
-          fill && { backgroundColor: colors[fill] },
-        ]}
-      >
-        {Icon ? (
-          <Icon
-            // A check fills less of its frame than the other icons do.
-            size={Icon === Check ? size.iconSmall : size.iconTiny}
-            color={colors[iconColor]}
-            strokeWidth={2.5}
-          />
-        ) : null}
-        {!Icon && !line ? <View style={styles.quietDot} /> : null}
-      </View>
+    <View
+      style={[
+        styles.circle,
+        line && { borderColor: colors[line] },
+        fill && { backgroundColor: colors[fill] },
+        isToday && styles.today,
+      ]}
+    >
+      {Icon ? (
+        <Icon
+          // A check fills less of its frame than the other icons do.
+          size={Icon === Check ? size.iconSmall : size.iconTiny}
+          color={colors[iconColor]}
+          strokeWidth={2.5}
+        />
+      ) : isToday ? (
+        <View style={styles.dot} />
+      ) : null}
     </View>
   );
 }
 
-const DAY_WIDTH = 38;
-const CIRCLE_SIZE = 28;
-const TODAY_DOT_SIZE = 5;
-const QUIET_DOT_SIZE = 6;
+const CIRCLE_SIZE = 32;
+const LINE_HEIGHT = 2;
+const DOT_SIZE = 8;
 
 const styles = StyleSheet.create({
   strip: {
+    gap: 9,
+  },
+  row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
-  day: {
-    width: DAY_WIDTH,
-    alignItems: 'center',
-    gap: 6,
+  letter: {
+    width: CIRCLE_SIZE,
+    textAlign: 'center',
   },
-  todayDot: {
-    width: TODAY_DOT_SIZE,
-    height: TODAY_DOT_SIZE,
-    borderRadius: radius.full,
+  /** From the middle of Monday to the middle of Sunday, behind the circles */
+  line: {
+    position: 'absolute',
+    top: (CIRCLE_SIZE - LINE_HEIGHT) / 2,
+    left: CIRCLE_SIZE / 2,
+    right: CIRCLE_SIZE / 2,
+    height: LINE_HEIGHT,
+    backgroundColor: colors.surface2,
   },
-  today: {
-    backgroundColor: colors.primary,
+  soFar: {
+    height: LINE_HEIGHT,
+    backgroundColor: colors.progress,
   },
   circle: {
     width: CIRCLE_SIZE,
@@ -116,13 +133,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.full,
     borderWidth: size.outline,
-    borderColor: 'transparent',
+    borderColor: colors.outline,
+    // Solid, so the line behind it doesn't shine through
+    backgroundColor: colors.surface,
   },
-  quietDot: {
-    width: QUIET_DOT_SIZE,
-    height: QUIET_DOT_SIZE,
+  today: {
+    borderWidth: 2,
+    borderColor: colors.progress,
+  },
+  dot: {
+    width: DOT_SIZE,
+    height: DOT_SIZE,
     borderRadius: radius.full,
-    backgroundColor: colors.textTertiary,
+    backgroundColor: colors.progress,
   },
   pressed: {
     opacity: 0.7,

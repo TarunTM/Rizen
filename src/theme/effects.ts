@@ -1,8 +1,7 @@
 import { radius } from './spacing';
 
-/** A diagonal gradient with a dark layer on top, so white drawings stay readable. */
-const tile = (from: string, to: string) =>
-  `linear-gradient(rgba(12, 13, 12, 0.3), rgba(12, 13, 12, 0.3)), linear-gradient(135deg, ${from} 14%, ${to} 86%)`;
+/** Calm colours, dark enough for a white icon */
+const tile = (from: string, to: string) => `linear-gradient(135deg, ${from}, ${to})`;
 
 /** White that gets fainter towards the bottom, a thin light line, and a soft shine on the edge */
 const GLASS = 'linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03))';
@@ -27,6 +26,13 @@ export const glass = {
     borderRadius: radius.card,
     borderWidth: 1,
     borderColor: GLASS_LINE,
+    backgroundImage: GLASS,
+  },
+  /** Lies over the page: the Record sheet, and a menu that opens from a button */
+  sheet: {
+    borderWidth: 1,
+    borderColor: GLASS_LINE,
+    backgroundColor: '#121312',
     backgroundImage: GLASS,
   },
   /** Round buttons and pills */
@@ -57,6 +63,8 @@ export const shadow = {
   sheet: '0px -14px 52px rgba(0, 0, 0, 0.72)',
   /** Under the navigation */
   navigation: '0px 8px 24px rgba(0, 0, 0, 0.4)',
+  /** Under a menu that opens from a button */
+  menu: '0px 12px 32px rgba(0, 0, 0, 0.5)',
 } as const;
 
 export const gradients = {
@@ -74,33 +82,27 @@ export const gradients = {
   columnFirst: 'linear-gradient(180deg, #E0A22A, #A87212)',
   columnOther: 'linear-gradient(180deg, #383A37, #242523)',
 
+  /** Over the cover of your profile: it fades into the page. */
+  cover:
+    'linear-gradient(180deg, rgba(12, 13, 12, 0.25) 0%, rgba(12, 13, 12, 0.1) 35%, #0C0D0C 100%)',
+
   /** Behind your initials */
   avatar: 'linear-gradient(135deg, #F2F3EF, #9A9D95)',
   /** Behind the drawing of an exercise */
   tile: 'linear-gradient(135deg, #4B4C4B, #242524)',
   // The pictures of the groups
-  tileTeal: tile('#2FD3B5', '#3B82F6'),
-  tileOrange: tile('#FF6B35', '#FFC93C'),
-  tilePurple: tile('#7C3AED', '#4DA3FF'),
-  tileBlue: tile('#5CC8FF', '#2B4FC7'),
-  tilePink: tile('#FF4D6D', '#7C3AED'),
-  tileYellow: tile('#FFC93C', '#FF6B35'),
+  tileTeal: tile('#2F8F7C', '#17493F'),
+  tileOrange: tile('#C2562C', '#7A3A12'),
+  tilePurple: tile('#5A55C9', '#24407F'),
+  tileBlue: tile('#3B7FB8', '#1F3F73'),
+  tilePink: tile('#B8405E', '#5E2547'),
+  tileYellow: tile('#B98A22', '#6B4A10'),
 } as const;
 
 export type GradientToken = keyof typeof gradients;
 
-/**
- * Rings and icons of the badges, from top to bottom. The first four are measured from the badges in
- * Figma, the others follow the same recipe with our own flame, amber and purple.
- */
-export const badgeTones = {
-  silver: ['#F8F8F9', '#A9B3C0', '#676D75'],
-  green: ['#F0FBE5', '#79E686', '#429D56'],
-  dawn: ['#F1F4FF', '#A9B8F5', '#5566B8'],
-  blue: ['#DAF4F9', '#3A9FF3', '#235086'],
-  flame: ['#FFEDE4', '#FF6B35', '#A33D17'],
-  amber: ['#FFF4DB', '#E0A22A', '#8A6116'],
-  purple: ['#EFEBFF', '#7C5CFF', '#45309E'],
+/** The ring and the icon of a badge you earned, from top to bottom */
+export const badgeGradients = {
+  ring: ['#F2F3EF', '#6F726A'],
+  icon: ['#F2F3EF', '#C4C7BE'],
 } as const;
-
-export type BadgeTone = keyof typeof badgeTones;

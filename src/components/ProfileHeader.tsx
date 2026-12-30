@@ -1,4 +1,3 @@
-import Search from 'lucide-react-native/icons/search';
 import Settings from 'lucide-react-native/icons/settings';
 import { Image, StyleSheet, View } from 'react-native';
 
@@ -8,7 +7,7 @@ import { IconButton } from '@/components/IconButton';
 import { Pressable } from '@/components/Pressable';
 import { PlansIcon } from '@/components/TabIcons';
 import { formatMonth, type Day } from '@/lib/date';
-import { colors, fonts, glass, radius, screenPadding, size, spacing } from '@/theme';
+import { colors, glass, gradients, radius, screenPadding, size, spacing } from '@/theme';
 
 type ProfileHeaderProps = {
   name: string | null;
@@ -16,7 +15,6 @@ type ProfileHeaderProps = {
   firstDay: Day | null;
   /** The plan you follow */
   plan?: { id: string; name: string };
-  onSearch: () => void;
   onSettings: () => void;
   onEdit: () => void;
   onHistory: () => void;
@@ -28,7 +26,6 @@ export function ProfileHeader({
   name,
   firstDay,
   plan,
-  onSearch,
   onSettings,
   onEdit,
   onHistory,
@@ -37,16 +34,16 @@ export function ProfileHeader({
   return (
     <View>
       <View style={styles.bar}>
-        <AppText variant="heading" style={styles.pageName}>
+        <AppText variant="display" style={styles.pageName}>
           Profile
         </AppText>
-        <View style={styles.icons}>
-          <IconButton icon={Search} label="Search exercises" onPress={onSearch} />
-          <IconButton icon={Settings} label="Settings" onPress={onSettings} />
-        </View>
+        <IconButton icon={Settings} label="Settings" onPress={onSettings} />
       </View>
 
-      <Image source={require('../../assets/cover.jpg')} aria-hidden style={styles.cover} />
+      <View aria-hidden style={styles.cover}>
+        <Image source={require('../../assets/cover.jpg')} style={styles.picture} />
+        <View style={styles.fade} />
+      </View>
       <View style={styles.avatar}>
         <Avatar name={name} size="large" />
       </View>
@@ -68,7 +65,12 @@ export function ProfileHeader({
         >
           <View style={styles.plan}>
             <PlansIcon size={size.iconTiny} color={colors.text} />
-            <AppText variant="captionStrong" numberOfLines={1} style={styles.planName}>
+            <AppText
+              variant="captionStrong"
+              color="textSecondary"
+              numberOfLines={1}
+              style={styles.planName}
+            >
               Current plan: {plan.name}
             </AppText>
           </View>
@@ -91,7 +93,7 @@ function ProfileButton({ label, onPress }: { label: string; onPress: () => void 
       style={({ pressed }) => [styles.buttonArea, pressed && styles.pressed]}
     >
       <View style={styles.button}>
-        <AppText variant="bodyStrong" numberOfLines={1}>
+        <AppText variant="bodyStrong" numberOfLines={1} maxFontSizeMultiplier={1.2}>
           {label}
         </AppText>
       </View>
@@ -109,25 +111,25 @@ const BUTTON_HEIGHT = 40;
 
 const styles = StyleSheet.create({
   bar: {
-    height: size.tapTarget,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    // As on Home, right below the clock of the phone
-    marginTop: -14,
+    gap: spacing.md,
+    paddingBottom: spacing.ms,
   },
   pageName: {
-    fontFamily: fonts.black,
-  },
-  icons: {
-    flexDirection: 'row',
-    gap: spacing.sm,
+    flex: 1,
   },
   cover: {
-    alignSelf: 'stretch',
-    width: 'auto',
     height: COVER_HEIGHT,
     marginHorizontal: -screenPadding.tab,
+  },
+  picture: {
+    width: '100%',
+    height: '100%',
+  },
+  fade: {
+    ...StyleSheet.absoluteFill,
+    backgroundImage: gradients.cover,
   },
   avatar: {
     alignSelf: 'flex-start',

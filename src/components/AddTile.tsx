@@ -31,12 +31,13 @@ const styles = StyleSheet.create({
     minHeight: 124,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: spacing.ms,
-    padding: spacing.md,
+    gap: 10,
+    // Not on the sides: it would make the tile wider than the card next to it.
+    paddingVertical: spacing.md,
     borderRadius: radius.card,
     borderWidth: size.outline,
     borderStyle: 'dashed',
-    borderColor: colors.chartMuted,
+    borderColor: colors.outline,
   },
   circle: {
     ...glass.round,
@@ -46,6 +47,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   label: {
+    paddingHorizontal: spacing.sm,
     textAlign: 'center',
   },
   pressed: {
